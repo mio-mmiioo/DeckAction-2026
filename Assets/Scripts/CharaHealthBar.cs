@@ -19,14 +19,20 @@ public class ChraHealthBar : MonoBehaviour
         rectTransform = GetComponent<RectTransform>();
         sliderImage = GetComponentsInChildren<Image>();
 
-        hpSlider.maxValue = charaHp.GetMaxHP();
+        
         originalScale= rectTransform.localScale;
         isSetBossHP = false;
+
+        if(charaHp)
+        {
+            hpSlider.maxValue = charaHp.GetMaxHP();
+        }
 
         if (isBoss)
         {
             SetSliderImage(false);
         }
+        
 
     }
 

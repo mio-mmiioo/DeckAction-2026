@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 2322959807441065537}
   - component: {fileID: 3417884265184553898}
   - component: {fileID: -1477790582994354679}
+  - component: {fileID: -5603891979987814247}
   - component: {fileID: -4496358784703117221}
   m_Layer: 5
   m_Name: BaseCard
@@ -157,6 +158,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharaSetAttackTurn
   isAttackTurn: 0
+--- !u!114 &-5603891979987814247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1244290155646016396}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a249925b2b609345b128c2a6c39ae47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardOut
 --- !u!114 &-4496358784703117221
 MonoBehaviour:
   m_ObjectHideFlags: 0

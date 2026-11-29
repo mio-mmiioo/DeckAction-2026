@@ -47,7 +47,11 @@ public class BaseCard : MonoBehaviour, IDragHandler,IBeginDragHandler,IEndDragHa
 
     private CardEffectExplainer cardEffectExplainer;
 
-    private CharaSetAttackTurn playerAttackTurn;
+    private TurnManager turnManager;
+
+    private CardOut cardOut;
+
+    private bool isEnemyTurnStart;
 
     private float enemyTurnHeight;
 
@@ -78,24 +82,24 @@ public class BaseCard : MonoBehaviour, IDragHandler,IBeginDragHandler,IEndDragHa
         isUsed = false;
         isPassive = false;
         isTrash = false;
+        isEnemyTurnStart = false;
         Debug.Log("BaseCard OK");// 確認用ログ
         localScale = transform.localScale;
-        playerAttackTurn = GetComponent<CharaSetAttackTurn>();
-
+        turnManager = FindAnyObjectByType<TurnManager>();
+        cardOut = GetComponent<CardOut>();
         //タグで説明欄を検索して取得する
         cardEffectExplainer = GameObject.FindGameObjectWithTag("Explainer").GetComponent<CardEffectExplainer>();
 
-        while (transform.position.y>startPos.y)
-        {
-            transform.position = Vector2.MoveTowards(transform.position, startPos, 10f);
-        }
 
         
     }
 
     void Update()
     {
-
+        if (!isUsed && turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.ENEMY_TURN&&!isEnemyTurnStart)
+        {
+            cardOut.OutCamera(gameObject);
+        }
     }
 
     /// <summary>
@@ -104,7 +108,7 @@ public class BaseCard : MonoBehaviour, IDragHandler,IBeginDragHandler,IEndDragHa
     /// <param name="eventData"></param>
     public void OnBeginDrag(PointerEventData eventData)
     {
-        if (!isUsed && playerAttackTurn.GetIsAttackTurn() == true)
+        if (!isUsed && turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
         {
             GetComponent<CanvasGroup>().blocksRaycasts = false;
             isDrag = true;
@@ -118,7 +122,7 @@ public class BaseCard : MonoBehaviour, IDragHandler,IBeginDragHandler,IEndDragHa
     /// <param name="eventData"></param>
     public void OnDrag(PointerEventData eventData)
     {
-        if(!isUsed && playerAttackTurn.GetIsAttackTurn() == true)
+        if(!isUsed && turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
         {
             transform.position = eventData.position;
         }
@@ -132,7 +136,7 @@ public class BaseCard : MonoBehaviour, IDragHandler,IBeginDragHandler,IEndDragHa
     /// <param name="eventData"></param>
     public void OnEndDrag(PointerEventData eventData)
     {
-        if (!isUsed && playerAttackTurn.GetIsAttackTurn() == true)
+        if (!isUsed && turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
         {
             GetComponent<CanvasGroup>().blocksRaycasts = true;
             isDrag = false;
@@ -167,7 +171,7 @@ public class BaseCard : MonoBehaviour, IDragHandler,IBeginDragHandler,IEndDragHa
     /// </summary>
     private void OnDoubleClick()
     {
-        if (!isUsed && playerAttackTurn.GetIsAttackTurn() == true)
+        if (!isUsed && turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
         {
             if (clickCount != 2)
             {
