@@ -77,6 +77,13 @@ public class IceManager : MonoBehaviour
     /// <returns>攻撃しているならtrue</returns>
     public bool GetIsAttaking()
     {
+        bool ret = false;
+
+        // 氷を生成し終えたらtrue
+        ret = isAttacking;
         return isAttacking;
+
+
+        //return ret;
     }
 }

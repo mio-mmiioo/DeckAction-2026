@@ -17,7 +17,7 @@ public class SwordManager : MonoBehaviour
     private const int MAX_SWORD_NUMBER = 7; // 剣の本数
     private const float WAIT_TIME = 2.0f; // 剣を配置してから飛ばすまでの時間
     private const float LAUNCH_INTERVAL = 0.8f; // 剣を飛ばしてから次の剣を飛ばすまでの時間
-    private List<GameObject> swords = new List<GameObject>(); // 剣を管理する
+    private List<GameObject> swords = new List<GameObject>(); // 剣の発射までを管理する
 
     void Start()
     {
@@ -46,17 +46,20 @@ public class SwordManager : MonoBehaviour
             Vector2 offset = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * 3.0f;
             Vector2 spawnPosition = (Vector2)viewportPosition + offset;
             GameObject sword = Instantiate(swordPrefab, spawnPosition, Quaternion.identity);
+            sword.GetComponent<Sword>().SetManager(this); // 剣単体に、管理者を伝える
             swords.Add(sword);
         }
 
         yield return new WaitForSeconds(WAIT_TIME);
 
+        List<GameObject> launchList = new List<GameObject>(swords);
+
         // 生成した剣をランダムに発射
-        while(swords.Count > 0)
+        while(launchList.Count > 0)
         {
-            int randomIndex = Random.Range(0, swords.Count);
-            GameObject selectedSword = swords[randomIndex];
-            swords.RemoveAt(randomIndex);
+            int randomIndex = Random.Range(0, launchList.Count);
+            GameObject selectedSword = launchList[randomIndex];
+            launchList.RemoveAt(randomIndex);
             if (selectedSword != null)
             {
                 Sword s = selectedSword.GetComponent<Sword>();
@@ -64,6 +67,15 @@ public class SwordManager : MonoBehaviour
             }
             yield return new WaitForSeconds(LAUNCH_INTERVAL);
         }
+    }
+
+    /// <summary>
+    /// 削除するswrodをリストから取り除く
+    /// </summary>
+    /// <param name="sword">削除するsword</param>
+    public void RemoveSword(GameObject sword)
+    {
+        swords.Remove(sword);
     }
 
     public int GetSwords()

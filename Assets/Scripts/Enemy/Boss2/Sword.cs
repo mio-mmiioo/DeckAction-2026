@@ -4,6 +4,8 @@ public class Sword : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5.0f; // 剣の移動速度
 
+    private SwordManager swordManager;
+
     private Vector2 direction; // 剣を飛ばす方向
     private Rigidbody2D rb;
     private SpriteRenderer sr;
@@ -18,8 +20,17 @@ public class Sword : MonoBehaviour
         // カメラに映らなくなった場合
         if (sr.isVisible == false)
         {
+            if (swordManager != null)
+            {
+                swordManager.RemoveSword(gameObject);
+            }
             Destroy(gameObject);
         }
+    }
+
+    public void SetManager(SwordManager manager)
+    {
+        swordManager = manager;
     }
 
     /// <summary>

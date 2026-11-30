@@ -5409,6 +5409,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46b63e3d864d27d4fa1f190ba590f12c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  isBoss: 0
 --- !u!114 &1522475434
 MonoBehaviour:
   m_ObjectHideFlags: 0
