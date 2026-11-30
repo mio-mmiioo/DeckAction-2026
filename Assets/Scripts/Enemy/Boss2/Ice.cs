@@ -1,4 +1,5 @@
 using System.Collections;
+using UnityEditor;
 using UnityEngine;
 
 public class Ice : MonoBehaviour
@@ -20,6 +21,7 @@ public class Ice : MonoBehaviour
 
     private const int MAX_FHASE = 3; // 成長の段階の最大数
 
+    private IceManager iceManager;
     private SpriteRenderer spriteRenderer;
     private Rigidbody2D rb;
 
@@ -77,6 +79,12 @@ public class Ice : MonoBehaviour
             charaHp.TakeDamage(attackPower);
         }
 
+        iceManager.RemoveIce(gameObject);
         Destroy(gameObject); // 何かに衝突した場合壊れる
+    }
+
+    public void SetManager(IceManager manager)
+    {
+        iceManager = manager;
     }
 }

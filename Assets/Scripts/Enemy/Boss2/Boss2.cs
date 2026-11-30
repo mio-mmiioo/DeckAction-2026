@@ -3,17 +3,22 @@ using UnityEngine;
 public class Boss2 : MonoBehaviour
 {
     private Boss2StateContext stateContext; // Boss2のStateを管理する
+    private BOSS_2_STATE currentState;
+    private CharaState boss2State;
 
     void Start()
     {
         stateContext = GetComponent<Boss2StateContext>();
-        stateContext.Init(this, BOSS_2_STATE.B_2_STATE_MOVE);
+        boss2State = GetComponent<CharaState>();
+        currentState = BOSS_2_STATE.B_2_STATE_MOVE;
+        stateContext.Init(this, currentState);
 
     }
 
     void Update()
     {
         stateContext.Update();
+        SetIsAttaking();
     }
 
     /// <summary>
@@ -21,7 +26,8 @@ public class Boss2 : MonoBehaviour
     /// </summary>
     public void Attack1()
     {
-        stateContext.ChangeState(BOSS_2_STATE.B_2_STATE_ATTACK_1);
+        currentState = BOSS_2_STATE.B_2_STATE_ATTACK_1;
+        stateContext.ChangeState(currentState);
     }
 
     /// <summary>
@@ -29,7 +35,8 @@ public class Boss2 : MonoBehaviour
     /// </summary>
     public void Attack3()
     {
-        stateContext.ChangeState(BOSS_2_STATE.B_2_STATE_ATTACK_3);
+        currentState = BOSS_2_STATE.B_2_STATE_ATTACK_3;
+        stateContext.ChangeState(currentState);
     }
 
     /// <summary>
@@ -37,11 +44,29 @@ public class Boss2 : MonoBehaviour
     /// </summary>
     public void Attack4()
     {
-        stateContext.ChangeState(BOSS_2_STATE.B_2_STATE_ATTACK_4);
+        currentState = BOSS_2_STATE.B_2_STATE_ATTACK_4;
+        stateContext.ChangeState(currentState);
     }
 
     public void Move()
     {
-        stateContext.ChangeState(BOSS_2_STATE.B_2_STATE_MOVE);
+        currentState = BOSS_2_STATE.B_2_STATE_MOVE;
+        stateContext.ChangeState(currentState);
+    }
+
+    /// <summary>
+    /// 攻撃中か否かを設定する
+    /// </summary>
+    private void SetIsAttaking()
+    {
+        bool flag = true;
+        switch (currentState)
+        {
+            case BOSS_2_STATE.B_2_STATE_MOVE:
+                flag = false;
+                break;
+        }
+
+        boss2State.SetIsAttackingState(flag);
     }
 }

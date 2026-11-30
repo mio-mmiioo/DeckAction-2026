@@ -19,6 +19,8 @@ public class IceManager : MonoBehaviour
     [Tooltip("生成する高さ")]
     [SerializeField] private float spawnHeight = 4.0f;
 
+    private List<GameObject> ices = new List<GameObject>(); // 氷柱を管理する
+
     private bool isAttacking = false; // 攻撃中の場合true
     private Vector3 centerPosition; // 生成の中心座標
     private const float CENTER_X = 0.5f; // 画面に対するx座標の割合
@@ -62,8 +64,10 @@ public class IceManager : MonoBehaviour
             float startX = centerPosition.x - ((tileCount - 1) * tileSize / 2.0f);
             float spawnX = startX + positionIndex * tileSize;
             Vector3 spawnPosition = new Vector3(spawnX, spawnHeight, 0.0f);
-            
-            Instantiate(icePrefab, spawnPosition, Quaternion.identity); // 生成
+
+            GameObject ice = Instantiate(icePrefab, spawnPosition, Quaternion.identity); // 生成
+            ice.GetComponent<Ice>().SetManager(this);
+            ices.Add(ice);
 
             yield return new WaitForSeconds(createInterval); // 生成後の待機時間
         }
@@ -79,11 +83,16 @@ public class IceManager : MonoBehaviour
     {
         bool ret = false;
 
-        // 氷を生成し終えたらtrue
-        ret = isAttacking;
-        return isAttacking;
+        if (ices.Count > 0)
+        {
+            ret = true;
+        }
 
+        return ret;
+    }
 
-        //return ret;
+    public void RemoveIce(GameObject ice)
+    {
+        ices.Remove(ice);
     }
 }

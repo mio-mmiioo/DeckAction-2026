@@ -274,6 +274,7 @@ GameObject:
   - component: {fileID: 6596383521352057769}
   - component: {fileID: 3940324242568075052}
   - component: {fileID: 6188536534581557582}
+  - component: {fileID: 8047517889835214459}
   - component: {fileID: 1862051885318700426}
   - component: {fileID: 4173425387287757921}
   - component: {fileID: 766987192971486778}
@@ -379,6 +380,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d3430c84b1d91048b03a5db8bc9509b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss2Float
+--- !u!114 &8047517889835214459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8571534523261014355}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7c1961883b58f8419a3fa230c666861, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharaState
 --- !u!212 &1862051885318700426
 SpriteRenderer:
   serializedVersion: 2

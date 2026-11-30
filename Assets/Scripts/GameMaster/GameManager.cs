@@ -1,6 +1,7 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.TextCore.Text;
 
 /// <summary>
 /// ゲーム全体を管理する
@@ -140,5 +141,35 @@ public class GameManager : MonoBehaviour
                 }
             }
         }
+    }
+
+    /// <summary>
+    /// 各キャラが攻撃中じゃないことを確認する
+    /// </summary>
+    /// <returns>攻撃中ならtrue</returns>
+    public bool GetIsCharaAttacking()
+    {
+        bool ret = false;
+        CharaState[] characters = GetComponentsInChildren<CharaState>();
+        if (turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.ENEMY_TURN)
+        {
+            bool flag = false;
+            // 状態を切り替えても良いか確認する
+            foreach (CharaState chara in characters)
+            {
+                if (chara.CompareTag("Enemy") || chara.CompareTag("Boss"))
+                {
+                    flag = chara.GetIsAttackingState();
+                }
+
+                if (flag == true)
+                {
+                    ret = flag;
+                    break;
+                }
+            }
+        }
+
+        return ret;
     }
 }

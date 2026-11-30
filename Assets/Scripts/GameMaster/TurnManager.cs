@@ -13,6 +13,8 @@ public class TurnManager : MonoBehaviour
 
     [SerializeField] private float playerTurnTime = 20.0f;
     [SerializeField] private float enemyTurnTime = 20.0f;
+
+    private GameManager gameManager;
     private float turnTimer = 0.0f;
 
     private TurnDisplay turnDisplay;
@@ -24,6 +26,7 @@ public class TurnManager : MonoBehaviour
 
     void Start()
     {
+        gameManager = GetComponent<GameManager>();
         turnDisplay = GetComponent<TurnDisplay>();
     }
 
@@ -57,17 +60,25 @@ public class TurnManager : MonoBehaviour
             currentTurn = TURN_TYPE.ENEMY_TURN;
         }
 
-        // 時間経過
-        turnTimer -= Time.deltaTime;
+        if (turnTimer > 0.0f)
+        {
+            turnTimer -= Time.deltaTime;
+        }
+
+        // 時間経過した場合
         if (turnTimer <= 0.0f)
         {
-            if (currentTurn == TURN_TYPE.ENEMY_TURN)
+            // どのキャラも攻撃をしている最中でない場合
+            if (gameManager.GetIsCharaAttacking() == false)
             {
-                currentTurn = TURN_TYPE.PLAYER_TURN;
-            }
-            else if (currentTurn == TURN_TYPE.PLAYER_TURN)
-            {
-                currentTurn = TURN_TYPE.ENEMY_TURN;
+                if (currentTurn == TURN_TYPE.ENEMY_TURN)
+                {
+                    currentTurn = TURN_TYPE.PLAYER_TURN;
+                }
+                else if (currentTurn == TURN_TYPE.PLAYER_TURN)
+                {
+                    currentTurn = TURN_TYPE.ENEMY_TURN;
+                }
             }
         }
 
@@ -104,21 +115,21 @@ public class TurnManager : MonoBehaviour
         return currentTurn;
     }
 
-    /// <summary>
-    /// プレイヤーターンにセットする( エネミーターン終了 )
-    /// </summary>
-    public void SetPlayerTurn()
-    {
-        currentTurn = TURN_TYPE.PLAYER_TURN;
-    }
+    ///// <summary>
+    ///// プレイヤーターンにセットする( エネミーターン終了 )
+    ///// </summary>
+    //public void SetPlayerTurn()
+    //{
+    //    currentTurn = TURN_TYPE.PLAYER_TURN;
+    //}
 
-    /// <summary>
-    /// エネミーターンにセットする( プレイヤーターン終了 )
-    /// </summary>
-    public void SetEnemyTurn()
-    {
-        currentTurn = TURN_TYPE.ENEMY_TURN;
-    }
+    ///// <summary>
+    ///// エネミーターンにセットする( プレイヤーターン終了 )
+    ///// </summary>
+    //public void SetEnemyTurn()
+    //{
+    //    currentTurn = TURN_TYPE.ENEMY_TURN;
+    //}
 
     /// <summary>
     /// ターンが切り替わった瞬間を返す
