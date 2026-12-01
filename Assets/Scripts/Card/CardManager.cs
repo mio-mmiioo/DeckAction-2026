@@ -55,7 +55,7 @@ public class CardManager : MonoBehaviour
 
     public int enemyTurnDrawCard;//エネミターンの間に集めたカードの枚数。プレイヤーターン開始時にドローする
 
-    private CharaSetAttackTurn charaSetAttackTurn;
+    private TurnManager turnManager;
     private bool turnStart;
     /// <summary>
     /// 変数の初期化
@@ -71,7 +71,7 @@ public class CardManager : MonoBehaviour
         AddHands(maxHands, false);
         Debug.Log("CardManager OK");
 
-        charaSetAttackTurn = GetComponent<CharaSetAttackTurn>();
+        turnManager = GetComponent<TurnManager>();
         enemyTurnDrawCard = 0;
     }
 
@@ -115,13 +115,13 @@ public class CardManager : MonoBehaviour
 
         }
 
-        if (charaSetAttackTurn.GetIsAttackTurn() == true && turnStart)
+        if (turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN && turnStart)
         {
             turnStart = false;
             AddHands(enemyTurnDrawCard,false);
             enemyTurnDrawCard = 0;
         }
-        else if (charaSetAttackTurn.GetIsAttackTurn() == false)
+        else if (turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.ENEMY_TURN)
         {
             turnStart = true;
         }
