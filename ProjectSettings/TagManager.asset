@@ -12,6 +12,8 @@ TagManager:
   - Item
   - Boss
   - Card
+  - PlayerTurn_UI
+  - GameManager_UI
   layers:
   - Default
   - TransparentFX

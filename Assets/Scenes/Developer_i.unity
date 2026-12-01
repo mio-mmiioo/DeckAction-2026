@@ -150,7 +150,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 383982286}
   - {fileID: 467050452}
   m_Father: {fileID: 2142319181}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -197,7 +196,7 @@ GameObject:
   - component: {fileID: 104250988}
   m_Layer: 5
   m_Name: Fill
-  m_TagString: Untagged
+  m_TagString: PlayerTurn_UI
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -527,7 +526,7 @@ GameObject:
   - component: {fileID: 221515549}
   m_Layer: 5
   m_Name: StaminaText
-  m_TagString: Untagged
+  m_TagString: PlayerTurn_UI
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -956,7 +955,7 @@ GameObject:
   - component: {fileID: 360703050}
   m_Layer: 5
   m_Name: Fill Area
-  m_TagString: Untagged
+  m_TagString: PlayerTurn_UI
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -981,11 +980,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!4 &383982286 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6424780385368191512, guid: 3cf642356184d9440a4be5fd2a49bb89, type: 3}
-  m_PrefabInstance: {fileID: 787250135}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &402037292
 GameObject:
   m_ObjectHideFlags: 0
@@ -1725,7 +1719,7 @@ GameObject:
   - component: {fileID: 631201874}
   m_Layer: 5
   m_Name: Background
-  m_TagString: Untagged
+  m_TagString: PlayerTurn_UI
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1836,7 +1830,7 @@ GameObject:
   - component: {fileID: 737987539}
   m_Layer: 0
   m_Name: TurnTimer
-  m_TagString: Untagged
+  m_TagString: GameManager_UI
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1960,67 +1954,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 737987537}
   m_CullTransparentMesh: 1
---- !u!1001 &787250135
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 38478103}
-    m_Modifications:
-    - target: {fileID: 6424780385368191512, guid: 3cf642356184d9440a4be5fd2a49bb89, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 9.86341
-      objectReference: {fileID: 0}
-    - target: {fileID: 6424780385368191512, guid: 3cf642356184d9440a4be5fd2a49bb89, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.59026
-      objectReference: {fileID: 0}
-    - target: {fileID: 6424780385368191512, guid: 3cf642356184d9440a4be5fd2a49bb89, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6424780385368191512, guid: 3cf642356184d9440a4be5fd2a49bb89, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6424780385368191512, guid: 3cf642356184d9440a4be5fd2a49bb89, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6424780385368191512, guid: 3cf642356184d9440a4be5fd2a49bb89, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6424780385368191512, guid: 3cf642356184d9440a4be5fd2a49bb89, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6424780385368191512, guid: 3cf642356184d9440a4be5fd2a49bb89, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6424780385368191512, guid: 3cf642356184d9440a4be5fd2a49bb89, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6424780385368191512, guid: 3cf642356184d9440a4be5fd2a49bb89, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8571534523261014355, guid: 3cf642356184d9440a4be5fd2a49bb89, type: 3}
-      propertyPath: m_Name
-      value: Boss2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8571534523261014355, guid: 3cf642356184d9440a4be5fd2a49bb89, type: 3}
-      propertyPath: m_TagString
-      value: Boss
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 3cf642356184d9440a4be5fd2a49bb89, type: 3}
 --- !u!1 &811568014
 GameObject:
   m_ObjectHideFlags: 0
@@ -2206,6 +2139,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   isBoss: 0
+  isSetBossHP: 0
 --- !u!114 &945863950
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2690,7 +2624,7 @@ GameObject:
   - component: {fileID: 1190330052}
   m_Layer: 5
   m_Name: StaminaBar
-  m_TagString: Untagged
+  m_TagString: PlayerTurn_UI
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3357,7 +3291,7 @@ GameObject:
   - component: {fileID: 1577885215}
   m_Layer: 5
   m_Name: Background
-  m_TagString: Untagged
+  m_TagString: PlayerTurn_UI
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3432,7 +3366,7 @@ GameObject:
   - component: {fileID: 1604560764}
   m_Layer: 0
   m_Name: DebugTurnText
-  m_TagString: Untagged
+  m_TagString: GameManager_UI
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3569,7 +3503,7 @@ GameObject:
   - component: {fileID: 1792072966}
   m_Layer: 5
   m_Name: Fill
-  m_TagString: Untagged
+  m_TagString: PlayerTurn_UI
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3858,7 +3792,7 @@ GameObject:
   - component: {fileID: 1956518574}
   m_Layer: 5
   m_Name: BossHP
-  m_TagString: Untagged
+  m_TagString: PlayerTurn_UI
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3897,6 +3831,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChraHealthBar
   isBoss: 1
+  isSetBossHP: 0
 --- !u!114 &1956518575
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4073,7 +4008,7 @@ GameObject:
   - component: {fileID: 1964993247}
   m_Layer: 0
   m_Name: TurnText
-  m_TagString: Untagged
+  m_TagString: GameManager_UI
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4211,7 +4146,7 @@ GameObject:
   - component: {fileID: 1971641754}
   m_Layer: 5
   m_Name: TrashBox
-  m_TagString: Untagged
+  m_TagString: PlayerTurn_UI
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4709,6 +4644,7 @@ GameObject:
   - component: {fileID: 2142319182}
   - component: {fileID: 2142319179}
   - component: {fileID: 2142319177}
+  - component: {fileID: 2142319183}
   m_Layer: 0
   m_Name: GameMaster
   m_TagString: Untagged
@@ -4780,6 +4716,18 @@ MonoBehaviour:
   character: {fileID: 38478102}
   waveManager: {fileID: 38478105}
   playerHp: {fileID: 467050465}
+--- !u!114 &2142319183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2142319176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 201d6448a32856a4f99beac6b775d9fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIManager
 --- !u!1 &2144109096
 GameObject:
   m_ObjectHideFlags: 0

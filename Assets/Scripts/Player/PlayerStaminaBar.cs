@@ -31,8 +31,11 @@ public class PlayerStaminaBar : MonoBehaviour
         staminaSlider.value = playerStamina.GetCurrentStamina();
         if(staminaText)
         {
+
             string text = playerStamina.GetCurrentStamina().ToString();
             staminaText.text = text;
+            staminaText.enabled = staminaSlider.enabled;
+            
         }
         
     }
