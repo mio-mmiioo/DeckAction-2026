@@ -119,7 +119,7 @@ public class GameManager : MonoBehaviour
                 {
                     chara.SetIsAttackTurn(true); // 敵は攻撃ターンtrue
                 }
-                else if (chara.CompareTag("Player"))
+                else if (chara.CompareTag("Player")||chara.CompareTag("Card"))
                 {
                     chara.SetIsAttackTurn(false); // プレイヤーは攻撃ターンfalse
                 }
