@@ -13,7 +13,7 @@ public class PlayerStaminaBar : MonoBehaviour
     private RectTransform rectTransform;
     private TextMeshProUGUI staminaText;
     private Vector3 originalScale;
-    
+    private Image image;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -23,6 +23,7 @@ public class PlayerStaminaBar : MonoBehaviour
         staminaText = GetComponentInChildren<TextMeshProUGUI>();
         staminaSlider.maxValue = playerStamina.GetMaxStamina();
         originalScale= rectTransform.localScale;
+        image= GetComponentInChildren<Image>();
     }
 
     // Update is called once per frame
@@ -31,10 +32,9 @@ public class PlayerStaminaBar : MonoBehaviour
         staminaSlider.value = playerStamina.GetCurrentStamina();
         if(staminaText)
         {
-
             string text = playerStamina.GetCurrentStamina().ToString();
             staminaText.text = text;
-            staminaText.enabled = staminaSlider.enabled;
+            staminaText.enabled = image.enabled;
             
         }
         
