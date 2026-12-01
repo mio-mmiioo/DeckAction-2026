@@ -68,7 +68,6 @@ public class CardManager : MonoBehaviour
         maxHands = 4;
         labelCount = 1;
         handsSort = GetComponent<HandsSort>();
-        AddHands(maxHands, false);
         Debug.Log("CardManager OK");
 
         turnManager = FindAnyObjectByType<TurnManager>();
@@ -118,6 +117,7 @@ public class CardManager : MonoBehaviour
         if (turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN && turnStart)
         {
             turnStart = false;
+            DestroyHands();
             AddHands(enemyTurnDrawCard,false);
             enemyTurnDrawCard = 0;
         }
@@ -349,7 +349,17 @@ public class CardManager : MonoBehaviour
         AddHands(obj);
     }
 
-   
+   private void DestroyHands()
+    {
+        for(int i = 0; i < hands.Count; i++)
+        {
+            Destroy(hands[i].gameObject);
+            hands.RemoveAt(i);
+        }
+    }
+
+
+
 }
 
 
