@@ -115,22 +115,6 @@ public class TurnManager : MonoBehaviour
         return currentTurn;
     }
 
-    ///// <summary>
-    ///// プレイヤーターンにセットする( エネミーターン終了 )
-    ///// </summary>
-    //public void SetPlayerTurn()
-    //{
-    //    currentTurn = TURN_TYPE.PLAYER_TURN;
-    //}
-
-    ///// <summary>
-    ///// エネミーターンにセットする( プレイヤーターン終了 )
-    ///// </summary>
-    //public void SetEnemyTurn()
-    //{
-    //    currentTurn = TURN_TYPE.ENEMY_TURN;
-    //}
-
     /// <summary>
     /// ターンが切り替わった瞬間を返す
     /// </summary>

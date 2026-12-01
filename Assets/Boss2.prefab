@@ -278,6 +278,7 @@ GameObject:
   - component: {fileID: 1862051885318700426}
   - component: {fileID: 4173425387287757921}
   - component: {fileID: 766987192971486778}
+  - component: {fileID: 6571192539312533788}
   m_Layer: 9
   m_Name: Boss2
   m_TagString: Boss
@@ -315,7 +316,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 598993d20772b834fb88e847e71d4bf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharaHp
-  maxHP: 100
+  maxHP: 1000
   currentHP: 0
   invincibleTime: 0.01
   invincibleTimer: 0
@@ -524,6 +525,28 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.6389027, y: 2.1603346}
   m_EdgeRadius: 0
+--- !u!95 &6571192539312533788
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8571534523261014355}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8843415402200732340
 GameObject:
   m_ObjectHideFlags: 0

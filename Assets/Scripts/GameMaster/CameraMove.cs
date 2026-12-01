@@ -12,9 +12,14 @@ public class CameraMove : MonoBehaviour
     [Tooltip("プレイヤーのCharaSetAttackTurnを設定してください")]
     [SerializeField] private CharaSetAttackTurn playerAttackTurn;
 
+    [Tooltip("プレイヤーターン時のカメラのサイズを設定してください")]
     [SerializeField] private float playerSize = 6.0f;
+
+    [Tooltip("エネミーターン時のカメラのサイズを設定してください")]
     [SerializeField] private float enemySize = 4.3f;
-    [SerializeField] private float zoomDuration = 0.5f;
+
+    [Tooltip("カメラ拡縮にかける時間")]
+    [SerializeField] private float zoomDurationTime = 0.5f;
 
     private Camera targetCamera;
     private Vector3 defaultPosition; // カメラの初期位置
@@ -47,21 +52,9 @@ public class CameraMove : MonoBehaviour
     }
 
     /// <summary>
-    /// エネミーターン時のカメラに設定する
+    /// カメラの描画サイズを変更する
     /// </summary>
-    public void SetEnemyTurnCamera()
-    {
-
-    }
-
-    /// <summary>
-    /// プレイヤーターン時のカメラに設定する
-    /// </summary>
-    public void SetPlayerTurnCamera()
-    {
-
-    }
-
+    /// <param name="targetSize">変更後のサイズ</param>
     public void ChangeCameraSize(float targetSize)
     {
         if (zoomCoroutine != null)
@@ -72,15 +65,19 @@ public class CameraMove : MonoBehaviour
         zoomCoroutine = StartCoroutine(ZoomCamera(targetSize));
     }
 
+    /// <summary>
+    /// カメラの画面を映すサイズを変更する
+    /// </summary>
+    /// <param name="targetSize">描画サイズ</param>
     private IEnumerator ZoomCamera(float targetSize)
     {
         float startSize = targetCamera.orthographicSize;
-        float timer = zoomDuration;
+        float timer = zoomDurationTime;
 
         while(timer > 0.0f)
         {
             timer -= Time.deltaTime;
-            float t = 1 - (timer / zoomDuration);
+            float t = 1 - (timer / zoomDurationTime);
             t = Mathf.SmoothStep(0.0f, 1.0f, t);
 
             targetCamera.orthographicSize = Mathf.Lerp(startSize, targetSize, t);
