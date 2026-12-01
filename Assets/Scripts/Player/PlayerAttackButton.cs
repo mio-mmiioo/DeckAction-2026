@@ -1,11 +1,23 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerAttackButton : MonoBehaviour
 {
-    private bool isClicked = false;
+    private TextMeshProUGUI attackText;
+    private Image image;
 
-    public void OnAttackButtonClicked()
+    void Start()
     {
+        attackText = GetComponentInChildren<TextMeshProUGUI>();
+        image = GetComponent<Image>();
+    }
 
+    void LateUpdate()
+    {
+        if (attackText)
+        {
+            attackText.enabled = image.enabled;
+        }
     }
 }

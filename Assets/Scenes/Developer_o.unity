@@ -3274,6 +3274,7 @@ GameObject:
   - component: {fileID: 1741611030}
   - component: {fileID: 1741611029}
   - component: {fileID: 1741611028}
+  - component: {fileID: 1741611031}
   m_Layer: 0
   m_Name: AttackButton
   m_TagString: PlayerTurn_UI
@@ -3395,6 +3396,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1741611026}
   m_CullTransparentMesh: 1
+--- !u!114 &1741611031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1741611026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4872ad31048129b40979c68e5d2d8428, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttackButton
 --- !u!1 &1749729305
 GameObject:
   m_ObjectHideFlags: 0
@@ -9309,7 +9322,7 @@ GameObject:
   - component: {fileID: 1958748496}
   - component: {fileID: 1958748495}
   m_Layer: 0
-  m_Name: Text (TMP)
+  m_Name: AttackText
   m_TagString: PlayerTurn_UI
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9341,7 +9354,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1958748493}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
