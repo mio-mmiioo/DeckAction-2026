@@ -655,8 +655,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ed6ba985c8b468840842aa42626f0eba, type: 2}
-  m_sharedMaterial: {fileID: 8794037331241161812, guid: ed6ba985c8b468840842aa42626f0eba, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -924,9 +924,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TurnDisplay
   turnText: {fileID: 1260506449}
   turnTimer: {fileID: 469258398}
-  debugTurnText: {fileID: 790877645}
-  MoveTime: 0.8
-  StayTime: 0.8
+  moveTime: 0.8
+  stayTime: 0.8
 --- !u!114 &210386526
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1164,8 +1163,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ed6ba985c8b468840842aa42626f0eba, type: 2}
-  m_sharedMaterial: {fileID: 8794037331241161812, guid: ed6ba985c8b468840842aa42626f0eba, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2729,8 +2728,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -388.2323, y: -200.54828}
-  m_SizeDelta: {x: 776.4742, y: 483.6901}
+  m_AnchoredPosition: {x: -364.09, y: -608.52}
+  m_SizeDelta: {x: 728.173, y: 393.987}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1022878193
 GameObject:
@@ -8448,8 +8447,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ed6ba985c8b468840842aa42626f0eba, type: 2}
-  m_sharedMaterial: {fileID: 8794037331241161812, guid: ed6ba985c8b468840842aa42626f0eba, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8796,8 +8795,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ed6ba985c8b468840842aa42626f0eba, type: 2}
-  m_sharedMaterial: {fileID: 8794037331241161812, guid: ed6ba985c8b468840842aa42626f0eba, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9586,7 +9585,7 @@ MonoBehaviour:
   playerAttackTurn: {fileID: 6823388}
   playerSize: 6
   enemySize: 4.3
-  zoomDuration: 0.03
+  zoomDurationTime: 0.5
 --- !u!114 &1920817872
 MonoBehaviour:
   m_ObjectHideFlags: 0

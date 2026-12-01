@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
 
@@ -26,7 +27,7 @@ public class CardManager : MonoBehaviour
 
 
     List<BaseCard> hands = new List<BaseCard>();// プレイヤーの手札のリスト
-    Queue<BaseCard> useCards = new Queue<BaseCard>();// 使用済みカードのリスト
+    [SerializeField]List<BaseCard> useCards = new List<BaseCard>();// 使用済みカードのリスト
 
     [Tooltip("手札の最大枚数")]
     [SerializeField] private int maxHands;
@@ -101,8 +102,8 @@ public class CardManager : MonoBehaviour
             {
                 if (useCards.Count < MAX_USE_CARD)
                 {
-                    useCards.Enqueue(hands[i]);
-                    hands[i].transform.SetParent(useCardView.transform);
+                    useCards.Add(hands[i]);
+                    hands[i].transform.SetParent(useCardView.transform,false);
                     hands.RemoveAt(i);
                     CardSort();
                 }
@@ -112,6 +113,18 @@ public class CardManager : MonoBehaviour
                 }
             }
 
+        }
+
+        for(int i=0;i<useCards.Count; i++)
+        {
+            if (!useCards[i].isUsed)
+            {
+                hands.Add(useCards[i]);
+                useCards[i].transform.SetParent(this.transform);
+                useCards.RemoveAt(i);
+                CardSort();
+                Debug.Log("使用済みカードを破棄しました");
+            }
         }
 
         if (turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN && turnStart)
@@ -182,7 +195,8 @@ public class CardManager : MonoBehaviour
         CardParameterData param=new CardParameterData(0,0,0,0);
         if (useCards.Count != 0)
         {
-            BaseCard card = useCards.Dequeue();
+            BaseCard card = useCards[0];
+            useCards.RemoveAt(0);
 
             param = card.GetCardParameter();
 

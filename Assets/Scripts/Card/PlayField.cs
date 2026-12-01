@@ -25,7 +25,7 @@ public class PlayField : MonoBehaviour,IDropHandler
                 BaseCard card = droppedObject.GetComponent<BaseCard>();
                 if (card != null)
                 {
-                    card.isUsed = true;
+                   // card.isUsed = true;
                     Debug.Log("カードが使用されました");
                 }
             }

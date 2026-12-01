@@ -10,7 +10,7 @@ using TMPro;
 /// BaseCardクラス。基本的なカードの挙動を定義するクラス。
 /// </summary>
 
-public class BaseCard : MonoBehaviour, IDragHandler,IBeginDragHandler,IEndDragHandler,IPointerClickHandler,IPointerEnterHandler,IPointerExitHandler
+public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler,IPointerExitHandler
 {
 
     // カードの状態を表すフラグ
@@ -116,50 +116,7 @@ public class BaseCard : MonoBehaviour, IDragHandler,IBeginDragHandler,IEndDragHa
         
     }
 
-    /// <summary>
-    /// ドラッグ開始時にレイキャストの判定をオフにする
-    /// </summary>
-    /// <param name="eventData"></param>
-    public void OnBeginDrag(PointerEventData eventData)
-    {
-        if (!isUsed && turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
-        {
-            GetComponent<CanvasGroup>().blocksRaycasts = false;
-            isDrag = true;
-        }
-    }
-
-
-    /// <summary>
-    /// ドラッグ中はマウスポインターと同じ座標にする
-    /// </summary>
-    /// <param name="eventData"></param>
-    public void OnDrag(PointerEventData eventData)
-    {
-        if(!isUsed && turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
-        {
-            transform.position = eventData.position;
-        }
-        
-
-    }
-
-    /// <summary>
-    /// ドラッグ終了時にカードを使用したか、初期位置に戻すかを判定し、レイキャストもオンにする
-    /// </summary>
-    /// <param name="eventData"></param>
-    public void OnEndDrag(PointerEventData eventData)
-    {
-        if (!isUsed && turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
-        {
-            GetComponent<CanvasGroup>().blocksRaycasts = true;
-            isDrag = false;
-            OnPointerExit(eventData);
-        }
-        
-    }
-
-
+   
     /// <summary>
     /// デバッグ用破壊時のメッセージ
     /// </summary>
@@ -170,37 +127,21 @@ public class BaseCard : MonoBehaviour, IDragHandler,IBeginDragHandler,IEndDragHa
 
 
     /// <summary>
-    /// 一回のクリックで0.3秒後にダブルクリックかどうかを判定する関数
-    /// </summary>
+    /// クリックでカードを使用
     /// <param name="eventData"></param>
     public void OnPointerClick(PointerEventData eventData)
     {
-        clickCount++;
-        float clickTime = 0.3f;
-        Invoke("OnDoubleClick", clickTime);
-    }
 
-    /// <summary>
-    /// ダブルクリックされた場合にカードを使用済みにする関数
-    /// </summary>
-    private void OnDoubleClick()
-    {
-        if (!isUsed && turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
+        if(!isUsed && turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
         {
-            if (clickCount != 2)
-            {
-                clickCount = 0;
-            }
-
-            if (clickCount >= 2)
-            {
-                Debug.Log("カードがダブルクリックされました");
-                isUsed = true;
-                clickCount = 0;
-            }
+            isUsed = true;
         }
-        
+        else
+        {
+            isUsed = false;
+        }
     }
+
 
     /// <summary>
     ///  カードの上にマウスを乗せた時に拡大表示する
@@ -209,12 +150,12 @@ public class BaseCard : MonoBehaviour, IDragHandler,IBeginDragHandler,IEndDragHa
     public void OnPointerEnter(PointerEventData eventData)
     {
         
-        if (!isUsed && turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
+        if (turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
         {
             localPosition = transform.position;
             Vector2 checkPos =new Vector2(localPosition.x, localPosition.y*2.0f);
             
-            if (!Input.GetMouseButton(0))
+            if (!Input.GetMouseButton(0)&&!isUsed)
             {
                 transform.localScale = localScale * 1.3f;
                 transform.position = checkPos;
@@ -241,7 +182,7 @@ public class BaseCard : MonoBehaviour, IDragHandler,IBeginDragHandler,IEndDragHa
     /// <param name="eventData"></param>
     public void OnPointerExit(PointerEventData eventData)
     {
-        if (!isUsed && turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
+        if (turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
         {
             transform.localScale = localScale;
             transform.position = localPosition;

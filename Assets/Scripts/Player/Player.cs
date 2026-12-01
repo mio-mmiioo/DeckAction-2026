@@ -42,10 +42,7 @@ public class Player : MonoBehaviour
             return;
         }
 
-        if (attackTurn.GetIsAttackTurn() == true)
-        {
-            playerUseCard.UseCard();
-        }
+      
         else
         {
             Walk();
