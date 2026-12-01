@@ -393,6 +393,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7c1961883b58f8419a3fa230c666861, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharaState
+  isAttackingState: 0
 --- !u!212 &1862051885318700426
 SpriteRenderer:
   serializedVersion: 2
@@ -535,7 +536,7 @@ Animator:
   m_GameObject: {fileID: 8571534523261014355}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 56849a2d6e672614487e3230124ec8f1, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

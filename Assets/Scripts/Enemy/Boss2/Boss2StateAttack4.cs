@@ -9,7 +9,6 @@ public class Boss2StateAttack4 : IBoss2State
     public BOSS_2_STATE state => BOSS_2_STATE.B_2_STATE_ATTACK_4;
 
     private GameObject boss2Attack;
-    private Vector3 createPosition;
     private Vector3 offset1 = new Vector3(-2.0f, -2.0f, 0.0f);
     private Vector3 offset2 = new Vector3(-2.5f, -2.5f, 0.0f);
 
