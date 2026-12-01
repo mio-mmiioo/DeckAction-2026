@@ -22,6 +22,8 @@ public class EnemySetTarget : MonoBehaviour
 
     private bool turnStart;
 
+    private int childCount;
+
     void Start()
     {
         turnManager = FindAnyObjectByType<TurnManager>();
@@ -56,7 +58,9 @@ public class EnemySetTarget : MonoBehaviour
         else if(turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.ENEMY_TURN)
         {
             turnStart = true;
-        }    
+        }
+
+        
     }
 
     private void SetEnemyList()
@@ -77,6 +81,20 @@ public class EnemySetTarget : MonoBehaviour
         // リストの先頭の敵をデフォルトのターゲットに指定。ヒエラルキー上で一番上
         if (enemyList.Count > 0)
             attackTarget.SetTarget(enemyList[currentTarget]);
+    }
+
+    
+
+    public void AddEnemyList(Transform target)
+    {
+        for(int i=0;i<enemyList.Count;i++)
+        {
+            if(enemyList[i]==target)
+            {
+                return;
+            }
+        }
+        enemyList.Add(target);
     }
 
     public void sssm()
