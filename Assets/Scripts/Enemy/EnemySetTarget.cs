@@ -55,11 +55,17 @@ public class EnemySetTarget : MonoBehaviour
             turnStart = false;
             SetEnemyList();
         }
+
         else if(turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.ENEMY_TURN)
         {
             turnStart = true;
         }
 
+        if(attackTarget.GetTargetHP()==null&&enemyList.Count>0)
+        {
+            currentTarget = 0;
+            attackTarget.SetTarget(enemyList[currentTarget]);
+        }
         
     }
 

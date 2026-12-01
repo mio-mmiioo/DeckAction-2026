@@ -9,12 +9,16 @@ public class ChraHealthBar : MonoBehaviour
     private RectTransform rectTransform;// スライダーのトランスフォーム
     private Vector3 originalScale;// 基準の大きさ
     [SerializeField] private bool isBoss;// ボス用のHPバーならtrue
-    private bool isSetBossHP;// ボスのHPがセットされたならtrue
+    [SerializeField] private bool isSetBossHP;// ボスのHPがセットされたならtrue
     Image[] sliderImage;// スライダーの画像
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        charaHp = GetComponentInParent<CharaHp>();
+        if(!isBoss)
+        {
+            charaHp = GetComponentInParent<CharaHp>();
+        }
+
         hpSlider = GetComponent<Slider>();
         rectTransform = GetComponent<RectTransform>();
         sliderImage = GetComponentsInChildren<Image>();
@@ -43,8 +47,8 @@ public class ChraHealthBar : MonoBehaviour
     {
         if(isBoss)
         {
-            SetBossHP();
-
+            if(!isSetBossHP)
+                SetBossHP();
         }
 
         if(charaHp==null)
@@ -52,6 +56,7 @@ public class ChraHealthBar : MonoBehaviour
             SetSliderImage(false);
             isSetBossHP = false;
         }
+
         else
         {
             // キャラクターが反転したときに向きをそのままにするため、マイナスを入れる
@@ -74,16 +79,23 @@ public class ChraHealthBar : MonoBehaviour
     {
         if (!isSetBossHP)
         {
-            CharaHp[] chara = GetComponents<CharaHp>();
+            CharaHp[] chara = FindObjectsByType<CharaHp>();
 
             foreach (CharaHp hp in chara)
             {
                 if (hp.CompareTag("Boss"))
                 {
                     charaHp = hp;
-
+                    break;
                 }
             }
+            
+        }
+
+        if(charaHp != null)
+        {
+            hpSlider.maxValue = charaHp.GetMaxHP();
+            hpSlider.value = charaHp.GetHP();
             SetSliderImage(true);
             isSetBossHP = true;
         }
