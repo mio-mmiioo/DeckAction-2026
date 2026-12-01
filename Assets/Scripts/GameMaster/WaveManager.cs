@@ -7,6 +7,8 @@ public class WaveManager : MonoBehaviour
     [SerializeField] GameObject enemyBPrefab;
     [SerializeField] GameObject boss2Prefab;
 
+    private EnemySetTarget enemySetTarget;
+
     public struct SpawnEnemyData
     {
         public GameObject prefab;
@@ -23,6 +25,8 @@ public class WaveManager : MonoBehaviour
 
     void Start()
     {
+        enemySetTarget = FindAnyObjectByType<EnemySetTarget>();
+
         wave2 = new SpawnEnemyData[]
         {
             new SpawnEnemyData(enemyBPrefab, new Vector3(4.0f, 0.0f, 0.0f)),
@@ -43,7 +47,16 @@ public class WaveManager : MonoBehaviour
     public GameObject CreateWave2Boss()
     {
         GameObject ret;
-        ret = Instantiate(boss2Prefab, new Vector3(4.0f, 0.0f, 0.0f), Quaternion.identity, transform);
+        ret = Instantiate(boss2Prefab, new Vector3(4.0f, 2.0f, 0.0f), Quaternion.identity, transform);
+        
+        if (enemySetTarget != null)
+        {
+            enemySetTarget.AddEnemyList(ret.transform);
+        }
+        else
+        {
+            Debug.Log("EnemySetTargetがWaveManagerで設定されていません");
+        }
         return ret;
     }
 

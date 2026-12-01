@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 3181751889296328275}
   - component: {fileID: 8651178252925461821}
   - component: {fileID: 5039478840492805059}
+  - component: {fileID: 5151946997730417783}
   - component: {fileID: 7035153920887267667}
   - component: {fileID: 2441061962329052871}
   - component: {fileID: 4625146880154096953}
@@ -127,6 +128,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60b9d12f6a7312a4d9e95e6e722bcd75, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharaColor
+--- !u!114 &5151946997730417783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2527810663538078344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7c1961883b58f8419a3fa230c666861, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharaState
 --- !u!212 &7035153920887267667
 SpriteRenderer:
   serializedVersion: 2
@@ -458,6 +471,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46b63e3d864d27d4fa1f190ba590f12c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChraHealthBar
+  isBoss: 0
 --- !u!1 &7581616697441772913
 GameObject:
   m_ObjectHideFlags: 0
