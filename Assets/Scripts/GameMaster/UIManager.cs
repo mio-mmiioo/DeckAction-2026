@@ -16,20 +16,19 @@ public class UIManager : MonoBehaviour
     void Start()
     {
         turnManager= GetComponent<TurnManager>();
+        isPlayerTurn = false;
     }
 
-    // Update is called once per frame
+    
     void Update()
     {
-        if(turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN&&!isPlayerTurn)
+        if(turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
         {
             SetPlayerUI(true);
-            isPlayerTurn = true;
         }
-        else if(turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.ENEMY_TURN&&isPlayerTurn)
+        else if(turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.ENEMY_TURN)
         {
             SetPlayerUI(false);
-            isPlayerTurn = false;
         }
 
     }

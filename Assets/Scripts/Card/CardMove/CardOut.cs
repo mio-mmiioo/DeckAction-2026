@@ -14,7 +14,7 @@ public class CardOut : MonoBehaviour
     
     void Start()
     {
-        outHeight = -85.0f;
+        outHeight = -130.0f;
         outSpeed = 0.5f;
     }
 

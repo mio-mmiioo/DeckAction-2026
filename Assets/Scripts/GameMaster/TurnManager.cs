@@ -35,11 +35,9 @@ public class TurnManager : MonoBehaviour
     /// </summary>
     public void Init()
     {
-        Debug.Log("最初のプレイヤーターン呼び出し");
-        // 最初はプレイヤーターンに設定する
-        currentTurn = TURN_TYPE.PLAYER_TURN;
-        turnDisplay.SetTurnText(PLAYER_TURN_MESSAGE);
-        turnDisplay.ShowPlayerTurn(PLAYER_TURN_MESSAGE);
+        currentTurn = TURN_TYPE.ENEMY_TURN;
+        turnDisplay.SetTurnText(ENEMY_TURN_MESSAGE);
+        turnDisplay.ShowPlayerTurn(ENEMY_TURN_MESSAGE);
         turnTimer = playerTurnTime;
 
         prevTurn = currentTurn;

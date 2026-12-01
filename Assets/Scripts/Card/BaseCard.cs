@@ -195,7 +195,7 @@ public class BaseCard : MonoBehaviour, IDragHandler,IBeginDragHandler,IEndDragHa
     public void OnPointerEnter(PointerEventData eventData)
     {
         localPosition = transform.position;
-        if (!isUsed)
+        if (!isUsed && turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
         {
             localPosition = transform.position;
             Vector2 checkPos =new Vector2(localPosition.x, localPosition.y*2.0f);
