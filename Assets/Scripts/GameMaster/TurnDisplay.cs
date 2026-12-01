@@ -13,14 +13,14 @@ public class TurnDisplay : MonoBehaviour
     [Tooltip("TrunTimerを設定してください")]
     [SerializeField] private TextMeshProUGUI turnTimer;
 
-    [Tooltip("DebugTrunTextを設定してください")]
-    [SerializeField] private TextMeshProUGUI debugTurnText;
+    //[Tooltip("DebugTrunTextを設定してください")]
+    //[SerializeField] private TextMeshProUGUI debugTurnText;
 
     [Tooltip("文字を移動させている時間")]
-    [SerializeField] private float MoveTime = 0.8f;
+    [SerializeField] private float moveTime = 0.8f;
 
     [Tooltip("文字を中央に表示させている時間")]
-    [SerializeField] private float StayTime = 0.8f;
+    [SerializeField] private float stayTime = 0.8f;
 
     private const int START_X = 1500; // 文字の移動開始位置のx座標
 
@@ -78,11 +78,11 @@ public class TurnDisplay : MonoBehaviour
 
         float timer = 0.0f;
 
-        while (timer < MoveTime)
+        while (timer < moveTime)
         {
             timer += Time.deltaTime;
 
-            float t = Mathf.Clamp01(timer / MoveTime);
+            float t = Mathf.Clamp01(timer / moveTime);
             t = Mathf.SmoothStep(0.0f, 1.0f, t);
 
             rect.anchoredPosition = Vector2.Lerp(start, center, t);
@@ -93,9 +93,9 @@ public class TurnDisplay : MonoBehaviour
         rect.anchoredPosition = center;
 
         // 中央で停止
-        yield return new WaitForSeconds(StayTime);
+        yield return new WaitForSeconds(stayTime);
 
-        turnText.gameObject.SetActive(false);
+        turnText.gameObject.SetActive(false); // 消す
     }
 
     /// <summary>
@@ -104,17 +104,25 @@ public class TurnDisplay : MonoBehaviour
     /// <param name="timer">時間</param>
     public void SetTurnTimer(float timer)
     {
+        turnTimer.enabled = true;
         string str = timer.ToString("F0"); // 小数点以下を無視して表示
         turnTimer.text = str;
     }
 
+    /// <summary>
+    /// ターンタイマーを非表示にする
+    /// </summary>
+    public void SetHideTurnTimer()
+    {
+        turnTimer.enabled = false;
+    }
 
     /// <summary>
     /// デバッグ用、ターンを表示し続ける
     /// </summary>
     /// <param name="turnMessage">表示したいメッセージ</param>
-    public void SetTurnText(string turnMessage)
-    {
-        debugTurnText.text = turnMessage;
-    }
+    //public void SetTurnText(string turnMessage)
+    //{
+    //    debugTurnText.text = turnMessage;
+    //}
 }

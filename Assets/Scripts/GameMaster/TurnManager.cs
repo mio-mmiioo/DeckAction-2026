@@ -24,7 +24,7 @@ public class TurnManager : MonoBehaviour
     private const string PLAYER_TURN_MESSAGE = "PLAYER TURN"; // プレイヤーターン時に表示するメッセージ
     private const string ENEMY_TURN_MESSAGE = "ENEMY TURN"; // エネミーターン時に表示するメッセージ
 
-    void Start()
+    void Awake()
     {
         gameManager = GetComponent<GameManager>();
         turnDisplay = GetComponent<TurnDisplay>();
@@ -36,7 +36,7 @@ public class TurnManager : MonoBehaviour
     public void Init()
     {
         currentTurn = TURN_TYPE.ENEMY_TURN;
-        turnDisplay.SetTurnText(ENEMY_TURN_MESSAGE);
+        //turnDisplay.SetTurnText(ENEMY_TURN_MESSAGE);
         turnDisplay.ShowPlayerTurn(ENEMY_TURN_MESSAGE);
         turnTimer = playerTurnTime;
 
@@ -58,9 +58,14 @@ public class TurnManager : MonoBehaviour
             currentTurn = TURN_TYPE.ENEMY_TURN;
         }
 
-        if (turnTimer > 0.0f)
+        // エネミーターン時はタイマーを動かす
+        if (currentTurn == TURN_TYPE.ENEMY_TURN)
         {
-            turnTimer -= Time.deltaTime;
+            if (turnTimer > 0.0f)
+            {
+                turnTimer -= Time.deltaTime;
+            }
+            turnDisplay.SetTurnTimer(turnTimer); // 秒数をセット
         }
 
         // 時間経過した場合
@@ -73,29 +78,24 @@ public class TurnManager : MonoBehaviour
                 {
                     currentTurn = TURN_TYPE.PLAYER_TURN;
                 }
-                else if (currentTurn == TURN_TYPE.PLAYER_TURN)
-                {
-                    currentTurn = TURN_TYPE.ENEMY_TURN;
-                }
             }
         }
-
-        turnDisplay.SetTurnTimer(turnTimer); // 秒数の表示
 
         // ターンが切り替わった演出
         if (IsChangeTurn() == true)
         {
             if (currentTurn == TURN_TYPE.PLAYER_TURN)
             {
+                turnDisplay.SetHideTurnTimer();
                 Debug.Log("プレイヤーターン開始");
-                turnDisplay.SetTurnText(PLAYER_TURN_MESSAGE);
+                //turnDisplay.SetTurnText(PLAYER_TURN_MESSAGE);
                 turnDisplay.ShowPlayerTurn(PLAYER_TURN_MESSAGE);
                 turnTimer = playerTurnTime;
             }
             else if (currentTurn == TURN_TYPE.ENEMY_TURN)
             {
                 Debug.Log("エネミーターン開始");
-                turnDisplay.SetTurnText(ENEMY_TURN_MESSAGE);
+                //turnDisplay.SetTurnText(ENEMY_TURN_MESSAGE);
                 turnDisplay.ShowEnemyTurn(ENEMY_TURN_MESSAGE);
                 turnTimer = enemyTurnTime;
             }
