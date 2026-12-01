@@ -24,6 +24,8 @@ public class TurnManager : MonoBehaviour
     private const string PLAYER_TURN_MESSAGE = "PLAYER TURN"; // プレイヤーターン時に表示するメッセージ
     private const string ENEMY_TURN_MESSAGE = "ENEMY TURN"; // エネミーターン時に表示するメッセージ
 
+    private bool isClicked;
+
     void Awake()
     {
         gameManager = GetComponent<GameManager>();
@@ -41,6 +43,7 @@ public class TurnManager : MonoBehaviour
         turnTimer = playerTurnTime;
 
         prevTurn = currentTurn;
+        isClicked = false;
     }
 
     /// <summary>
@@ -68,15 +71,25 @@ public class TurnManager : MonoBehaviour
             turnDisplay.SetTurnTimer(turnTimer); // 秒数をセット
         }
 
-        // 時間経過した場合
-        if (turnTimer <= 0.0f)
+
+        // どのキャラも攻撃をしている最中でない場合
+        if (gameManager.GetIsCharaAttacking() == false)
         {
-            // どのキャラも攻撃をしている最中でない場合
-            if (gameManager.GetIsCharaAttacking() == false)
+            // 時間経過した場合
+            if (turnTimer <= 0.0f)
             {
                 if (currentTurn == TURN_TYPE.ENEMY_TURN)
                 {
                     currentTurn = TURN_TYPE.PLAYER_TURN;
+                }
+            }
+
+            if (currentTurn == TURN_TYPE.PLAYER_TURN)
+            {
+                if (isClicked == true)
+                {
+                    isClicked = false;
+                    currentTurn = TURN_TYPE.ENEMY_TURN;
                 }
             }
         }
@@ -134,5 +147,11 @@ public class TurnManager : MonoBehaviour
     public float GetTimer()
     {
         return turnTimer;
+    }
+
+    public void OnAttackButtonClicked()
+    {
+        Debug.Log("攻撃ボタンが押されました");
+        isClicked = true;
     }
 }
