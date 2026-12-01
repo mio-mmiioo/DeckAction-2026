@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CharaState : MonoBehaviour
 {
-    private bool isAttackingState = false; // 攻撃中の状態ならtrue
+    [SerializeField] private bool isAttackingState = false; // 攻撃中の状態ならtrue
 
     /// <summary>
     /// 攻撃中の状態か否かを設定する

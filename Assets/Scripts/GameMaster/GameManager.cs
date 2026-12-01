@@ -151,6 +151,8 @@ public class GameManager : MonoBehaviour
     {
         bool ret = false;
         CharaState[] characters = GetComponentsInChildren<CharaState>();
+
+        // 敵の攻撃演出が終了していることの確認
         if (turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.ENEMY_TURN)
         {
             bool flag = false;
@@ -169,6 +171,8 @@ public class GameManager : MonoBehaviour
                 }
             }
         }
+
+        // プレイヤーの攻撃演出が終了しているかの確認
 
         return ret;
     }
