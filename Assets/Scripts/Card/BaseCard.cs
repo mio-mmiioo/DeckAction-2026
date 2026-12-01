@@ -4,6 +4,7 @@ using UnityEngine.EventSystems;
 using System.Collections.Generic;
 using UnityEngine.UI;
 using JetBrains.Annotations;
+using TMPro;
 
 /// <summary>
 /// BaseCardクラス。基本的なカードの挙動を定義するクラス。
@@ -53,6 +54,8 @@ public class BaseCard : MonoBehaviour, IDragHandler,IBeginDragHandler,IEndDragHa
 
     private bool isEnemyTurnStart;
 
+    private bool isTurnStart;
+
     private float enemyTurnHeight;
 
     Vector2 startPos;
@@ -83,23 +86,34 @@ public class BaseCard : MonoBehaviour, IDragHandler,IBeginDragHandler,IEndDragHa
         isPassive = false;
         isTrash = false;
         isEnemyTurnStart = false;
+        isTurnStart = false;
         Debug.Log("BaseCard OK");// 確認用ログ
         localScale = transform.localScale;
         turnManager = FindAnyObjectByType<TurnManager>();
         cardOut = GetComponent<CardOut>();
         //タグで説明欄を検索して取得する
         cardEffectExplainer = GameObject.FindGameObjectWithTag("Explainer").GetComponent<CardEffectExplainer>();
-
-
-        
     }
 
     void Update()
     {
+        // エネミーターンになった最初にカードの位置とサイズを元に戻す
+        if (!isUsed && turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.ENEMY_TURN && !isTurnStart)
+        {
+            isTurnStart = true;
+            transform.localScale = localScale;
+            transform.position = localPosition;
+            transform.SetSiblingIndex(prevSiblingIndex);
+        }
+
+        // カードをフレームアウトさせる処理
         if (!isUsed && turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.ENEMY_TURN&&!isEnemyTurnStart)
         {
             cardOut.OutCamera(gameObject);
+
         }
+
+        
     }
 
     /// <summary>
