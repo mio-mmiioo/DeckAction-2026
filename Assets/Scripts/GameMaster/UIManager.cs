@@ -17,6 +17,7 @@ public class UIManager : MonoBehaviour
     {
         turnManager= GetComponent<TurnManager>();
         isPlayerTurn = false;
+        SetPlayerUI(false);
     }
 
     
@@ -25,10 +26,12 @@ public class UIManager : MonoBehaviour
         if(turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
         {
             SetPlayerUI(true);
+            isPlayerTurn = true;
         }
         else if(turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.ENEMY_TURN)
         {
             SetPlayerUI(false);
+            isPlayerTurn = false;
         }
 
     }

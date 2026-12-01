@@ -194,7 +194,7 @@ public class BaseCard : MonoBehaviour, IDragHandler,IBeginDragHandler,IEndDragHa
     /// <param name="eventData"></param>
     public void OnPointerEnter(PointerEventData eventData)
     {
-        localPosition = transform.position;
+        
         if (!isUsed && turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
         {
             localPosition = transform.position;
@@ -207,14 +207,16 @@ public class BaseCard : MonoBehaviour, IDragHandler,IBeginDragHandler,IEndDragHa
                 prevSiblingIndex = transform.GetSiblingIndex();
                 transform.SetAsLastSibling();
             }
-            
+
+            if (cardEffectExplainer)
+            {
+                //マウスを乗せたとき、説明欄に情報を送る
+                cardEffectExplainer.SetCardParameter(cardParameterData);
+            }
+
         }
 
-        if(cardEffectExplainer)
-        {
-            //マウスを乗せたとき、説明欄に情報を送る
-            cardEffectExplainer.SetCardParameter(cardParameterData);
-        }
+        
         
         
     }
@@ -225,7 +227,7 @@ public class BaseCard : MonoBehaviour, IDragHandler,IBeginDragHandler,IEndDragHa
     /// <param name="eventData"></param>
     public void OnPointerExit(PointerEventData eventData)
     {
-        if (!isDrag)
+        if (!isUsed && turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
         {
             transform.localScale = localScale;
             transform.position = localPosition;
