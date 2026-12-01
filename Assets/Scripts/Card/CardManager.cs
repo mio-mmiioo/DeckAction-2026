@@ -71,7 +71,7 @@ public class CardManager : MonoBehaviour
         AddHands(maxHands, false);
         Debug.Log("CardManager OK");
 
-        turnManager = GetComponent<TurnManager>();
+        turnManager = FindAnyObjectByType<TurnManager>();
         enemyTurnDrawCard = 0;
     }
 
