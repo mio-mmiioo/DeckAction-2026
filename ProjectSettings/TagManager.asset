@@ -11,6 +11,7 @@ TagManager:
   - Explainer
   - Item
   - Boss
+  - Card
   layers:
   - Default
   - TransparentFX
