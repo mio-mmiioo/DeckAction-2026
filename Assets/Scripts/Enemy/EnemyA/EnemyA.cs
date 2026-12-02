@@ -18,6 +18,7 @@ public class EnemyA : MonoBehaviour
     void Update()
     {
         stateContext.Update();
+        SetIsAttaking();
     }
 
     public void Attack()

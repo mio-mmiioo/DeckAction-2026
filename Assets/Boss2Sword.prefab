@@ -61,6 +61,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 921388ac3090c764fa44892a0f3adef9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sword
+  moveSpeed: 5
+  rotateSpeed: 360
+  rotateCount: 1
+  waitTime: 0.5
+  rotateTime: 0
 --- !u!61 &7295572339203956852
 BoxCollider2D:
   m_ObjectHideFlags: 0
