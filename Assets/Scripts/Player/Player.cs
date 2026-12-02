@@ -34,6 +34,7 @@ public class Player : MonoBehaviour
         attackTurn = GetComponentInParent<CharaSetAttackTurn>();
         playerUseCard = GetComponentInParent<PlayerUseCard>();
         playerAnimator = GetComponent<Animator>();
+        //playerAnimator.Play("Idle");
         dushToIdle = DUSH_TIME;
     }
 
@@ -55,14 +56,23 @@ public class Player : MonoBehaviour
             }
         }
 
-        if(checkOnGround.onGround==true)
+        // ジャンプアニメーション
         {
-            playerAnimator.SetBool("IsJump", false);
+            if (checkOnGround.onGround == true)
+            {
+                playerAnimator.SetBool("IsJump", false);
+            }
+            else
+            {
+                playerAnimator.SetBool("IsJump", true);
+            }
         }
-        else
-        {
-            GetComponent<Animator>().SetBool("IsJump", true);
-        }
+
+        //if (!Input.anyKey && checkOnGround.onGround == true)
+        //{
+        //    playerAnimator.SetTrigger("Idle");
+        //}
+
 
         if (!Input.anyKey)
         {
@@ -72,8 +82,8 @@ public class Player : MonoBehaviour
         {
             dushToIdle = DUSH_TIME;
         }
-        
-        if(dushToIdle<0)
+
+        if (dushToIdle < 0)
         {
             playerAnimator.SetBool("IsDush", false);
         }
@@ -96,15 +106,17 @@ public class Player : MonoBehaviour
         {
             direction = -1.0f;
             isRight = false;
-            if(!isJump&&checkOnGround.onGround)
-            GetComponent<Animator>().SetBool("IsDush", true);
+            if (!isJump && checkOnGround.onGround)
+                playerAnimator.SetBool("IsDush", true);
+            //playerAnimator.SetTrigger("Move");
         }
         else if (Keyboard.current.dKey.isPressed)
         {
             direction = 1.0f;
             isRight = true;
-            if (!isJump&&checkOnGround.onGround)
-            GetComponent<Animator>().SetBool("IsDush", true);
+            if (!isJump && checkOnGround.onGround)
+                playerAnimator.SetBool("IsDush", true);
+            //playerAnimator.SetTrigger("Move");
         }
         rb.linearVelocity = new Vector2(direction * moveSpeed, rb.linearVelocity.y);
 
