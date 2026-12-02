@@ -33,7 +33,10 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
     [Tooltip("カードが選択状態かどうか true:選択中 false:未選択")]
     public bool isPick;
 
-    private int clickCount;// クリックされた回数をカウントする
+    [Tooltip("カードを選ぶ時間かどうか true：選ぶ時間 false：通常")]
+    public bool isSelectTime;
+
+    private bool isSelect;// 選ばれたカードかどうか
 
     //[HideInInspector]
     public int cardID;//カードの種類を決定するID
@@ -55,6 +58,8 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
     private bool isEnemyTurnStart;
 
     private bool isTurnStart;
+
+    
 
     private float enemyTurnHeight;
 
@@ -87,6 +92,7 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
         isTrash = false;
         isEnemyTurnStart = false;
         isTurnStart = false;
+        isSelectTime = true;
         Debug.Log("BaseCard OK");// 確認用ログ
         localScale = transform.localScale;
         turnManager = FindAnyObjectByType<TurnManager>();
@@ -131,15 +137,25 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
     /// <param name="eventData"></param>
     public void OnPointerClick(PointerEventData eventData)
     {
+        if(turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
+        {
+            if (!isUsed)
+            {
+                isUsed = true;
+            }
+            else
+            {
+                isUsed = false;
+            }
 
-        if(!isUsed && turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
-        {
-            isUsed = true;
+            if(isSelectTime)
+            {
+                isSelect = true;
+            }
+
         }
-        else
-        {
-            isUsed = false;
-        }
+
+        
     }
 
 
@@ -150,7 +166,7 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
     public void OnPointerEnter(PointerEventData eventData)
     {
         
-        if (turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
+        if (turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN&&!isSelectTime)
         {
             
             if (!Input.GetMouseButton(0)&&!isUsed)
@@ -165,7 +181,7 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
                 transform.SetAsLastSibling();
             }
 
-            if (cardEffectExplainer)
+            if (cardEffectExplainer&&!isSelectTime)
             {
                 //マウスを乗せたとき、説明欄に情報を送る
                 cardEffectExplainer.SetCardParameter(cardParameterData);
@@ -184,7 +200,7 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
     /// <param name="eventData"></param>
     public void OnPointerExit(PointerEventData eventData)
     {
-        if (turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN&&!isUsed)
+        if (turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN&&!isUsed&&!isSelectTime)
         {
             transform.localScale = localScale;
             transform.position = localPosition;
@@ -209,11 +225,6 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
     public CardParameterData GetCardParameter()
     {
         return cardParameterData;
-    }
-
-    public void CardGoPlayer()
-    {
-
     }
 
 
