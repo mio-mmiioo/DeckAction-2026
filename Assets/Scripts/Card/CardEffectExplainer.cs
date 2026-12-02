@@ -6,7 +6,6 @@ using UnityEngine.UI;
 /// </summary>
 public class CardEffectExplainer : MonoBehaviour
 {
-
     private CardParameterData cardParameterData;
     [SerializeField] private CardAbilityTable cardAbilityTable;
     [SerializeField] private CardDataBase cardDataBase;

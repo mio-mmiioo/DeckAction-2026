@@ -5,7 +5,7 @@ public class Ability_5 : CardAbility
 {
     public override void Execute(PlayerUseCard user, CardManager cardManager)
     {
-        cardManager.AddCardTypeSet(CardType.PHYSICAL);
+        //cardManager.AddCardTypeSet(CardType.PHYSICAL);
     }
 }
 

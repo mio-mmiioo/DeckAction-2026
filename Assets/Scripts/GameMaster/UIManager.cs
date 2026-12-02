@@ -11,12 +11,14 @@ public class UIManager : MonoBehaviour
 
     private bool isPlayerTurn; // プレイヤーターンならtrue
 
+    private bool isSelectTurn;
 
     void Start()
     {
         turnManager= GetComponent<TurnManager>();
         isPlayerTurn = false;
         SetPlayerUI(false);
+        isSelectTurn = false;
     }
 
     
@@ -24,8 +26,17 @@ public class UIManager : MonoBehaviour
     {
         if(turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
         {
-            SetPlayerUI(true);
-            isPlayerTurn = true;
+            if(!isPlayerTurn)
+            {
+                isSelectTurn = true;
+                SetPlayerUI(false);
+                isPlayerTurn = true;
+            }
+            else if(!isSelectTurn)
+            {
+                SetPlayerUI(true);
+            }
+            
         }
         else if(turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.ENEMY_TURN)
         {
@@ -48,5 +59,10 @@ public class UIManager : MonoBehaviour
             }
         }
 
+    }
+
+    public void SetSelectTurn(bool enable)
+    {
+        isSelectTurn = enable;
     }
 }

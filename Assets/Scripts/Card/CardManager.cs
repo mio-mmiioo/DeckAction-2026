@@ -9,12 +9,6 @@ using Random = UnityEngine.Random;
 
 public class CardManager : MonoBehaviour
 {
-    [Tooltip("カード情報のデーターベース")]
-    [SerializeField] CardDataBase cardDataBase;
-
-    [Tooltip("アビリティ情報のデータベース")]
-    [SerializeField] CardAbilityTable cardAbilityTable;
-
 
     [Tooltip("BaseCardのプレハブ")]
     [SerializeField] private BaseCard baseCard;
@@ -24,7 +18,6 @@ public class CardManager : MonoBehaviour
 
     [Tooltip("使用したカードの表示領域")]
     [SerializeField] GameObject useCardView;
-
 
     List<BaseCard> hands = new List<BaseCard>();// プレイヤーの手札のリスト
     [SerializeField]List<BaseCard> useCards = new List<BaseCard>();// 使用済みカードのリスト
@@ -39,22 +32,8 @@ public class CardManager : MonoBehaviour
 
     private HandsSort handsSort;// プレイヤーの手札を並べる
 
-    // カードのパラメーターの確率用の変数
-    private float[] cardPopRate;// カードの出現率
-
-    private float[] cardRarityRate = { 55, 30, 10, 5 };// カードのレアリティの出現率
-
-    [SerializeField]
-    private float maxRarityRate;// カードのレアリティの最大値
-
-    private float maxRate;
-
-    CardParameterData cardParameterData = new CardParameterData();// カードのパラメータを格納する構造体
-
     [HideInInspector] public bool isAllPhysical;//手札がすべて物理の時 true
     [HideInInspector] public bool isAllMagic;//手札がすべて魔法の時 true
-
-    public int enemyTurnDrawCard;//エネミターンの間に集めたカードの枚数。プレイヤーターン開始時にドローする
 
     private TurnManager turnManager;
     private bool turnStart;
@@ -63,16 +42,13 @@ public class CardManager : MonoBehaviour
     /// </summary>
     void Start()
     {
-        CalculationCardRarity();
-        CalculationCardRate();
-
+       
         maxHands = 4;
         labelCount = 1;
         handsSort = GetComponent<HandsSort>();
         Debug.Log("CardManager OK");
 
         turnManager = FindAnyObjectByType<TurnManager>();
-        enemyTurnDrawCard = 0;
     }
 
     /// <summary>
@@ -82,7 +58,7 @@ public class CardManager : MonoBehaviour
     {
             if (Input.GetKeyDown(KeyCode.U))
             {
-                AddHands(1, false);
+                //AddHands(1, false);
             }
 
         // 手札の状態を確認するfor文
@@ -122,52 +98,12 @@ public class CardManager : MonoBehaviour
         {
             turnStart = false;
             DestroyHands();
-            AddHands(enemyTurnDrawCard,false);
-            enemyTurnDrawCard = 0;
         }
         else if (turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.ENEMY_TURN)
         {
             turnStart = true;
         }
 
-    }
-
-    /// <summary>
-    /// 基本的な手札の増加関数　
-    /// value 増やしたい手札の枚数 
-    /// trash 捨てたことでのドローかどうか true:捨てたことでのドロー false:通常のドロー
-    /// </summary>
-    /// <param name="value"></param>
-    public void AddHands(int value, bool trash)
-    {
-        for (int i = 0; i < value; i++)
-        {
-            BaseCard obj = Instantiate(baseCard, playerHand, false);
-            CardLabel label = obj.GetComponent<CardLabel>();
-            string text = labelCount.ToString();
-
-            SetCardParametor();
-            obj.Initialize(cardParameterData);
-
-
-            label.SetName(text);
-
-            labelCount++;
-
-            if (trash)
-            {
-                obj.canTrash = false;
-            }
-            else
-            {
-                obj.canTrash = true;
-            }
-
-            hands.Add(obj);
-        }
-        Debug.Log("CardSort呼び出し前");
-        CardSort();
-        Debug.Log("CardSort呼び出し後");
     }
 
     public void AddHands(BaseCard card)
@@ -215,113 +151,7 @@ public class CardManager : MonoBehaviour
     }
 
 
-    /// <summary>
-    /// カードのパラメーターを決める
-    /// </summary>
-    private void SetCardParametor()
-    {
-        cardParameterData.cardType = DetermineCardType();
-        cardParameterData.cardDamage = SetCardRandomDamage(cardParameterData.cardType);
-        cardParameterData.cardRarity = DetermineCardRarity();
-        cardParameterData.cardAbility = DetermineCardAbility(cardParameterData.cardType, cardParameterData.cardRarity);
-    }
-
-
-    /// <summary>
-    /// カードタイプの確率を事前に計算する
-    /// </summary>
-    private void CalculationCardRate()
-   {
-        maxRate = 0;
-        cardPopRate = new float[cardDataBase.CardData.Count-1];
-        for (int i = 1; i < cardDataBase.CardData.Count; i++)
-        {
-            maxRate += cardDataBase.CardData[i].rate;
-            cardPopRate[i-1] = maxRate;
-        }
-    }
-
-
-    /// <summary>
-    /// カードのレア度を計算する
-    /// </summary>
-    private void CalculationCardRarity()
-    {
-        maxRarityRate = 0;
-        for (int i = 0; i < cardRarityRate.Length; i++)
-        {
-            maxRarityRate += cardRarityRate[i];
-            cardRarityRate[i] = maxRarityRate;
-        }
-    }
-
-    /// <summary>
-    /// 確率からカードタイプを決定する
-    /// </summary>
-    /// <returns></returns>
-    private int DetermineCardType()
-    {
-        float random = Random.Range(0, maxRate);
-        for (int i = 0; i < cardPopRate.Length; i++)
-        {
-            if (random < cardPopRate[i])
-            {
-                return i+1;
-            }
-        }
-
-        return 0;
-    }
-
-    /// <summary>
-    /// カードの攻撃力をランダムに決定する
-    /// 最低値と最大値の間からランダムに決定する
-    /// </summary>
-    /// <param name="cardType"></param>
-    /// <returns></returns>
-    private int SetCardRandomDamage(int cardType)
-    {
-        int random = Random.Range(cardDataBase.CardData[cardType].minDamage, cardDataBase.CardData[cardType].maxDamage);
-        return random;
-    }
-
-
-    /// <summary>
-    /// カードのレア度を決定する
-    /// </summary>
-    /// <returns></returns>
-    private int DetermineCardRarity()
-    {
-        float random = Random.Range(0, maxRarityRate);
-        for (int i = 0; i < cardRarityRate.Length; i++)
-        {
-            if (random < cardRarityRate[i])
-            {
-                return i;
-            }
-        }
-        return 0;
-    }
-
-    /// <summary>
-    /// カードタイプとレアリティからアビリティをランダムで決める
-    /// もし、特定のカードにしか付かない能力の時は再帰
-    /// </summary>
-    /// <param name="cardType"></param>
-    /// <param name="cardRarity"></param>
-    /// <returns></returns>
-    private int DetermineCardAbility(int cardType,int cardRarity)
-    {
-        int random = Random.Range(0, cardAbilityTable.CardAbilityList[cardRarity].CardAbilities.Count());
-        if(cardType!=1)
-        {
-            if(random==2)
-            {
-                DetermineCardAbility(cardType, cardRarity);
-            }
-        }
-        return random;
-    }
+   
 
     /// <summary>
     /// 使用中のカードを手札に戻す
@@ -332,27 +162,14 @@ public class CardManager : MonoBehaviour
         for(int i=0;i<useCards.Count;i++)
         {
             BaseCard obj = Instantiate(baseCard, playerHand, false);
-            cardParameterData = GetUseCard();
+            CardParameterData cardParameterData = GetUseCard();
             obj.Initialize(cardParameterData);
             hands.Add(obj);
             CardSort();
         }
     }
     
-    /// <summary>
-    /// カードタイプを指定してドローする
-    /// </summary>
-    /// <param name="i"></param>
-    public void AddCardTypeSet(CardType i)
-    {
-        BaseCard obj = Instantiate(baseCard, playerHand, false);
-        cardParameterData.cardType = (int)i;
-        cardParameterData.cardDamage = SetCardRandomDamage(cardParameterData.cardType);
-        cardParameterData.cardRarity = DetermineCardRarity();
-        cardParameterData.cardAbility = DetermineCardAbility(cardParameterData.cardType, cardParameterData.cardRarity);
-        obj.Initialize(cardParameterData);
-        AddHands(obj);
-    }
+   
 
    private void DestroyHands()
     {
