@@ -84,7 +84,7 @@ public class PlayerUseCard : MonoBehaviour
             // ターゲットがいないなら、手札に戻す
             if (!attackTarget.GetTargetHP())
             {
-                cardManager.UseCardReturn();
+                cardManager.UseCardReturn();                
             }
             else if (limitTime < 0)
             {
@@ -131,7 +131,13 @@ public class PlayerUseCard : MonoBehaviour
         float power = 0;
         float cardPower = cardDataBase.CardData[cardParameterData.cardType].damage;
 
-        power = (cardPower)*comboPower[currentCombo];
+        if(currentCombo <=0)
+        {
+            currentCombo = 1;
+        }
+
+        power = (cardPower)*comboPower[currentCombo-1];
+
         power += nextAttack;
         if(isNextMagicPower&&cardParameterData.cardType==(int)CardType.MAGIC)        
         {
@@ -155,7 +161,11 @@ public class PlayerUseCard : MonoBehaviour
         return power;
     }
 
-    
+    public void ResetCombo()
+    {
+        playerCombo.ResetCombo();
+        comboCount.SetComboCount(0);
+    }
     
 
 

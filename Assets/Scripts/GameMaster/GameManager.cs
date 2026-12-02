@@ -173,6 +173,17 @@ public class GameManager : MonoBehaviour
         }
 
         // プレイヤーの攻撃演出が終了しているかの確認
+        if(turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
+        {
+            //攻撃が終了したか確認する
+            bool flag = false;
+            flag = FindAnyObjectByType<PlayerAttackManager>().GetIsPlayerAttack();
+
+            if(flag==true)
+            {
+                ret = flag;
+            }
+        }
 
         return ret;
     }

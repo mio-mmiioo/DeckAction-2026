@@ -86,7 +86,7 @@ public class TurnManager : MonoBehaviour
 
             if (currentTurn == TURN_TYPE.PLAYER_TURN)
             {
-                if (isClicked == true)
+                if (isClicked == true&&gameManager.GetIsCharaAttacking()==false)
                 {
                     isClicked = false;
                     currentTurn = TURN_TYPE.ENEMY_TURN;

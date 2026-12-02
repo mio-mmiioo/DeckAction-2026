@@ -24,6 +24,8 @@ public class Player : MonoBehaviour
 
     private Animator playerAnimator;
 
+    private bool isAttack = false; // 攻撃中ならtrue
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -130,4 +132,6 @@ public class Player : MonoBehaviour
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
         }
     }
+
+  
 }
