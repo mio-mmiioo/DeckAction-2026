@@ -10,7 +10,7 @@ public class Boss2StateMove : IBoss2State
     private Boss2Float boss2Float;
     private CharaSetAttackTurn attackTurn; // ターン管理
 
-    private const float ATTACK_INTERVAL_TIME = 2.0f;
+    private const float ATTACK_INTERVAL_TIME = 0.0f; // 攻撃に間隔を持たせたい場合は使用する
     private float attackIntervalTimer;
 
     /// <summary>

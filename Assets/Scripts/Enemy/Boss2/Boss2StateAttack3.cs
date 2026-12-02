@@ -27,7 +27,7 @@ public class Boss2StateAttack3 : IBoss2State
     public void Update()
     {
         boss2.transform.position = boss2Float.GetMovePosition();
-        if (boss2Attack.GetComponent<IceManager>().GetIsAttaking() == false)
+        if (boss2Attack.GetComponent<IceManager>().GetIsAttaking() <= 0)
         {
             Debug.Log("攻撃3終了");
             boss2.Move();

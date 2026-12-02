@@ -101,19 +101,6 @@ public class SwordManager : MonoBehaviour
 
             yield return null;
         }
-        //// 生成した剣をランダムに発射
-        //while(launchList.Count > 0)
-        //{
-        //    int randomIndex = Random.Range(0, launchList.Count);
-        //    GameObject selectedSword = launchList[randomIndex];
-        //    launchList.RemoveAt(randomIndex);
-        //    if (selectedSword != null)
-        //    {
-        //        Sword s = selectedSword.GetComponent<Sword>();
-        //        s.LaunchSword(player.position); // プレイヤーのいる場所へ飛ばす
-        //    }
-        //    yield return new WaitForSeconds(LAUNCH_INTERVAL);
-        //}
     }
 
     /// <summary>

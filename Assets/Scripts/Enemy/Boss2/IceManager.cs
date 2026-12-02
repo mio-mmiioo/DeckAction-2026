@@ -79,16 +79,9 @@ public class IceManager : MonoBehaviour
     /// 攻撃中かを取得する
     /// </summary>
     /// <returns>攻撃しているならtrue</returns>
-    public bool GetIsAttaking()
+    public int GetIsAttaking()
     {
-        bool ret = false;
-
-        if (ices.Count > 0)
-        {
-            ret = true;
-        }
-
-        return ret;
+        return ices.Count;
     }
 
     public void RemoveIce(GameObject ice)

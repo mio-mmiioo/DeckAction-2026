@@ -9,6 +9,8 @@ public class Boss2StateAttack1 : IBoss2State
     private GameObject boss2Attack;
     private Boss2Float boss2Float;
 
+    private const int STATE_CHANGE_SWQORD_COUNT = 2; // 状態遷移させる剣の本数
+
     /// <summary>
     /// 敵を設定
     /// </summary>
@@ -31,7 +33,7 @@ public class Boss2StateAttack1 : IBoss2State
         boss2.transform.position = boss2Float.GetMovePosition();
         if (boss2Attack.GetComponent<SwordManager>().GetSwords() <= 0)
         {
-            Debug.Log("攻撃1終了");
+            Debug.Log("攻撃1を終了");
             boss2.Move();
         }
     }

@@ -5,13 +5,16 @@ public class Boss2 : MonoBehaviour
     private Boss2StateContext stateContext; // Boss2のStateを管理する
     private BOSS_2_STATE currentState;
     private CharaState boss2State;
+    private Animator animator;
 
     void Start()
     {
         stateContext = GetComponent<Boss2StateContext>();
         boss2State = GetComponent<CharaState>();
+        animator = GetComponent<Animator>();
         currentState = BOSS_2_STATE.B_2_STATE_MOVE;
         stateContext.Init(this, currentState);
+        animator.Play("Idle");
 
     }
 
@@ -26,6 +29,7 @@ public class Boss2 : MonoBehaviour
     /// </summary>
     public void Attack1()
     {
+        animator.SetTrigger("SwordAttack");
         currentState = BOSS_2_STATE.B_2_STATE_ATTACK_1;
         stateContext.ChangeState(currentState);
     }
@@ -35,6 +39,7 @@ public class Boss2 : MonoBehaviour
     /// </summary>
     public void Attack3()
     {
+        animator.SetTrigger("IceAttack");
         currentState = BOSS_2_STATE.B_2_STATE_ATTACK_3;
         stateContext.ChangeState(currentState);
     }
@@ -50,6 +55,7 @@ public class Boss2 : MonoBehaviour
 
     public void Move()
     {
+        animator.SetTrigger("Idle");
         currentState = BOSS_2_STATE.B_2_STATE_MOVE;
         stateContext.ChangeState(currentState);
     }

@@ -2260,6 +2260,7 @@ MonoBehaviour:
   baseCard: {fileID: 9022132023511262334, guid: 5e4d812bf3540e746b4f53a943eca822, type: 3}
   playerHand: {fileID: 1383645160}
   useCardView: {fileID: 1600048018}
+  useCards: []
   maxHands: 0
   maxRarityRate: 0
   isAllPhysical: 0
@@ -2325,6 +2326,7 @@ GameObject:
   - component: {fileID: 1405169779}
   - component: {fileID: 1405169778}
   - component: {fileID: 1405169777}
+  - component: {fileID: 1405169790}
   - component: {fileID: 1405169776}
   - component: {fileID: 1405169775}
   - component: {fileID: 1405169774}
@@ -2705,6 +2707,21 @@ Transform:
   - {fileID: 1451371101}
   m_Father: {fileID: 1687642131}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1405169790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1405169771}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea51ebd50240f9847a90e291f56d5f38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttackManager
+  isPlayerAttack: 0
+  attackStartTime: 0
+  cardCount: 0
 --- !u!1 &1436346210
 GameObject:
   m_ObjectHideFlags: 0
@@ -3349,6 +3366,18 @@ MonoBehaviour:
       - m_Target: {fileID: 418631690}
         m_TargetAssemblyTypeName: TurnManager, Assembly-CSharp
         m_MethodName: OnAttackButtonClicked
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1405169790}
+        m_TargetAssemblyTypeName: PlayerAttackManager, Assembly-CSharp
+        m_MethodName: OnButtonPush
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
