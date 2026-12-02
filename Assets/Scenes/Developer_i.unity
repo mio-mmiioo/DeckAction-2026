@@ -1107,6 +1107,7 @@ GameObject:
   - component: {fileID: 467050458}
   - component: {fileID: 467050457}
   - component: {fileID: 467050456}
+  - component: {fileID: 467050470}
   - component: {fileID: 467050455}
   - component: {fileID: 467050454}
   - component: {fileID: 467050453}
@@ -1487,6 +1488,21 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &467050470
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 467050451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea51ebd50240f9847a90e291f56d5f38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttackManager
+  attackStartTime: 0
+  attackCount: 0
+  cardCount: 0
 --- !u!4 &473238841 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4075287457829773162, guid: c1ec0936850a1ff469bd487228cfb3d4, type: 3}
@@ -2486,6 +2502,7 @@ GameObject:
   - component: {fileID: 1083720735}
   - component: {fileID: 1083720734}
   - component: {fileID: 1083720733}
+  - component: {fileID: 1083720736}
   m_Layer: 0
   m_Name: AttackButton
   m_TagString: PlayerTurn_UI
@@ -2557,9 +2574,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: TurnManager, Assembly-CSharp
-        m_MethodName: OnAttackButtonClicked
+      - m_Target: {fileID: 1083720736}
+        m_TargetAssemblyTypeName: StartPlayerAttack, Assembly-CSharp
+        m_MethodName: OnButtonPush
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2607,6 +2624,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1083720731}
   m_CullTransparentMesh: 1
+--- !u!114 &1083720736
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1083720731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd85890f0abc9924cb23839ffb76c75d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StartPlayerAttack
+  isAttackStart: 0
 --- !u!1 &1128524705
 GameObject:
   m_ObjectHideFlags: 0
@@ -2885,7 +2915,7 @@ MonoBehaviour:
     m_Right: 0
     m_Top: 0
     m_Bottom: 0
-  m_ChildAlignment: 0
+  m_ChildAlignment: 2
   m_StartCorner: 0
   m_StartAxis: 0
   m_CellSize: {x: 100, y: 200}

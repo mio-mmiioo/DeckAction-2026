@@ -88,17 +88,8 @@ public class CardManager : MonoBehaviour
         // 手札の状態を確認するfor文
         for (int i = 0; i < hands.Count; i++)
         {
-            // カードが破棄可能かつ破棄された場合の処理
-            if (hands[i].isTrash && hands[i].canTrash)
-            {
-                Destroy(hands[i].gameObject);
-                hands.RemoveAt(i);
-                AddHands(1, true);
-                Debug.Log("カードを破棄しました");
-            }
-
             // カードが使用されたの場合の処理
-            else if (hands[i].isUsed)
+            if (hands[i].isUsed)
             {
                 if (useCards.Count < MAX_USE_CARD)
                 {
@@ -122,10 +113,10 @@ public class CardManager : MonoBehaviour
                 hands.Add(useCards[i]);
                 useCards[i].transform.SetParent(this.transform);
                 useCards.RemoveAt(i);
-                CardSort();
-                Debug.Log("使用済みカードを破棄しました");
             }
         }
+
+        CardSort();
 
         if (turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN && turnStart)
         {
@@ -372,7 +363,10 @@ public class CardManager : MonoBehaviour
         }
     }
 
-
+    public int GetUseCardCount()
+    {
+        return useCards.Count;
+    }
 
 }
 

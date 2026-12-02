@@ -152,11 +152,13 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
         
         if (turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
         {
-            localPosition = transform.position;
-            Vector2 checkPos =new Vector2(localPosition.x, localPosition.y*2.0f);
             
             if (!Input.GetMouseButton(0)&&!isUsed)
             {
+                localPosition = transform.position;
+                Vector2 checkPos = new Vector2(localPosition.x, localPosition.y * 2.0f);
+
+
                 transform.localScale = localScale * 1.3f;
                 transform.position = checkPos;
                 prevSiblingIndex = transform.GetSiblingIndex();
@@ -182,7 +184,7 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
     /// <param name="eventData"></param>
     public void OnPointerExit(PointerEventData eventData)
     {
-        if (turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
+        if (turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN&&!isUsed)
         {
             transform.localScale = localScale;
             transform.position = localPosition;

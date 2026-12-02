@@ -45,7 +45,6 @@ public class ComboCount : MonoBehaviour
         comboCount.rectTransform.localScale = textTransform.localScale;
     }
 
-    // Update is called once per frame
     public void SetComboCount(int count)
     {
         if(count>0)
