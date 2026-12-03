@@ -127,7 +127,7 @@ public class Player : MonoBehaviour
             //    playerAnimator.SetBool("IsDush", true);
             //playerAnimator.SetTrigger("Move");
         }
-        else if (Keyboard.current.dKey.isPressed)
+        if (Keyboard.current.dKey.isPressed)
         {
             direction = 1.0f;
             isRight = true;
