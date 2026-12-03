@@ -14,26 +14,21 @@ public class CardOut : MonoBehaviour
     
     void Start()
     {
-        outHeight = -150.0f;
         outSpeed = 1.5f;
+
     }
 
     /// <summary>
     /// カメラの外へ移動させる関数
     /// </summary>
     /// <param name="gameObject"></param>
-   public bool OutCamera(GameObject gameObject)
+   public void OutCamera(GameObject gameObject)
     {
-        Vector2 outPosition = new Vector2(gameObject.transform.position.x, outHeight);
-
-        gameObject.transform.position = Vector2.MoveTowards(gameObject.transform.position, outPosition, outSpeed);
-
-        if(gameObject.transform.position.y > outHeight)
+        outHeight=
+        if(GetComponent<SpriteRenderer>().isVisible)
         {
-            return false;
+            transform.position=new Vector3(transform.position.x,)
         }
-
-        return true;
 
         
     }
