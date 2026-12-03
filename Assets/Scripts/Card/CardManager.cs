@@ -29,9 +29,10 @@ public class CardManager : MonoBehaviour
     List<BaseCard> hands = new List<BaseCard>();// プレイヤーの手札のリスト
     [SerializeField]List<BaseCard> useCards = new List<BaseCard>();// 使用済みカードのリスト
 
+    [SerializeField] List<BaseCard> selectCard = new List<BaseCard>();
+
     [Tooltip("手札の最大枚数")]
     [SerializeField] private int maxHands;
-
 
     private int labelCount; //カードの仮の数字
 
@@ -47,6 +48,10 @@ public class CardManager : MonoBehaviour
     [SerializeField]
     private float maxRarityRate;// カードのレアリティの最大値
 
+    [SerializeField]
+    private Transform selectField;//選ぶ場所
+
+
     private float maxRate;
 
     CardParameterData cardParameterData = new CardParameterData();// カードのパラメータを格納する構造体
@@ -58,6 +63,11 @@ public class CardManager : MonoBehaviour
 
     private TurnManager turnManager;
     private bool turnStart;
+
+    private bool isSelectTime;
+
+    private bool isSetCard;
+
     /// <summary>
     /// 変数の初期化
     /// </summary>
@@ -73,6 +83,8 @@ public class CardManager : MonoBehaviour
 
         turnManager = FindAnyObjectByType<TurnManager>();
         enemyTurnDrawCard = 0;
+        isSelectTime = false;
+        isSetCard = false;
     }
 
     /// <summary>
@@ -80,41 +92,64 @@ public class CardManager : MonoBehaviour
     /// </summary>
     void Update()
     {
-            if (Input.GetKeyDown(KeyCode.U))
-            {
-                AddHands(1, false);
-            }
 
-        // 手札の状態を確認するfor文
-        for (int i = 0; i < hands.Count; i++)
+
+        if (Input.GetKeyDown(KeyCode.U))
         {
-            // カードが使用されたの場合の処理
-            if (hands[i].isUsed)
-            {
-                if (useCards.Count < MAX_USE_CARD)
-                {
-                    useCards.Add(hands[i]);
-                    hands[i].transform.SetParent(useCardView.transform,false);
-                    hands.RemoveAt(i);
-                    CardSort();
-                }
-                else
-                {
-                    hands[i].isUsed = false;
-                }
-            }
-
+            AddHands(1, false);
         }
 
-        for(int i=0;i<useCards.Count; i++)
+
+        if (!isSelectTime)
         {
-            if (!useCards[i].isUsed)
+            // 手札の状態を確認するfor文
+            for (int i = 0; i < hands.Count; i++)
             {
-                hands.Add(useCards[i]);
-                useCards[i].transform.SetParent(this.transform);
-                useCards.RemoveAt(i);
+                // カードが使用されたの場合の処理
+                if (hands[i].isUsed)
+                {
+                    if (useCards.Count < MAX_USE_CARD)
+                    {
+                        useCards.Add(hands[i]);
+                        hands[i].transform.SetParent(useCardView.transform, false);
+                        hands.RemoveAt(i);
+                        CardSort();
+                    }
+                    else
+                    {
+                        hands[i].isUsed = false;
+                    }
+                }
+
+            }
+
+            for (int i = 0; i < useCards.Count; i++)
+            {
+                if (!useCards[i].isUsed)
+                {
+                    hands.Add(useCards[i]);
+                    useCards[i].transform.SetParent(this.transform);
+                    useCards.RemoveAt(i);
+                }
             }
         }
+
+
+        if (isSelectTime)
+        {
+            if (isSetCard)
+            {
+                CreateSelectCard();
+            }
+
+            isSetCard = CheckSelectCard();
+
+            if (enemyTurnDrawCard<=0&&isSetCard)
+            {
+                isSelectTime = false;
+            }
+        }
+
 
         CardSort();
 
@@ -122,8 +157,9 @@ public class CardManager : MonoBehaviour
         {
             turnStart = false;
             DestroyHands();
-            AddHands(enemyTurnDrawCard,false);
-            enemyTurnDrawCard = 0;
+            isSetCard = true;
+            isSelectTime = true;
+            //enemyTurnDrawCard = 0;
         }
         else if (turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.ENEMY_TURN)
         {
@@ -363,9 +399,60 @@ public class CardManager : MonoBehaviour
         }
     }
 
+    private void DestroySelect()
+    {
+        for (int i =selectCard.Count-1; i>=0 ; i--)
+        {
+            Destroy(selectCard[i].gameObject);
+            selectCard.RemoveAt(i);
+            Debug.Log("削除" + i);
+        }
+
+        
+        
+    }
+
     public int GetUseCardCount()
     {
         return useCards.Count;
+    }
+
+
+    private void CreateSelectCard()
+    {
+        if(enemyTurnDrawCard>0&&selectCard.Count<=0)
+        {
+            for(int i=0;i<3;i++)
+            {
+                BaseCard obj = Instantiate(baseCard, selectField, false);
+                SetCardParametor();
+                obj.Initialize(cardParameterData);
+                obj.isSelectTime = true;
+                obj.SelectScale();
+                selectCard.Add(obj);
+            }
+            enemyTurnDrawCard--;
+        }
+        
+
+    }
+
+    private bool CheckSelectCard()
+    {
+        for(int i=0;i<selectCard.Count;i++)
+        {
+            if (selectCard[i].isSelect)
+            {
+                selectCard[i].isSelectTime = false;
+                selectCard[i].transform.SetParent(this.transform, false);
+                AddHands(selectCard[i]);
+                selectCard.RemoveAt(i);
+                DestroySelect();
+                return true;
+            }
+        }
+
+        return false;
     }
 
 }

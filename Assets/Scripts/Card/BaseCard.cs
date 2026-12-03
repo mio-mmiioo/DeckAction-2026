@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using UnityEngine.UI;
 using JetBrains.Annotations;
 using TMPro;
+using Unity.VisualScripting;
 
 /// <summary>
 /// BaseCardクラス。基本的なカードの挙動を定義するクラス。
@@ -32,6 +33,10 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
 
     [Tooltip("カードが選択状態かどうか true:選択中 false:未選択")]
     public bool isPick;
+
+    public bool isSelect;
+
+    public bool isSelectTime;
 
     private int clickCount;// クリックされた回数をカウントする
 
@@ -113,10 +118,11 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
 
         }
 
-        
+
+
     }
 
-   
+
     /// <summary>
     /// デバッグ用破壊時のメッセージ
     /// </summary>
@@ -134,12 +140,22 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
 
         if(!isUsed && turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
         {
-            isUsed = true;
+            if (!isSelectTime)
+            {
+                isUsed = true;
+            } 
+            else
+            {
+                isSelect = true;
+            }
+            
         }
         else
         {
             isUsed = false;
         }
+
+
     }
 
 
@@ -153,7 +169,7 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
         if (turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
         {
             
-            if (!Input.GetMouseButton(0)&&!isUsed)
+            if (!Input.GetMouseButton(0)&&!isUsed&&!isSelectTime)
             {
                 localPosition = transform.position;
                 Vector2 checkPos = new Vector2(localPosition.x, localPosition.y * 2.0f);
@@ -184,7 +200,7 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
     /// <param name="eventData"></param>
     public void OnPointerExit(PointerEventData eventData)
     {
-        if (turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN&&!isUsed)
+        if (turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN&&!isUsed&&!isSelectTime)
         {
             transform.localScale = localScale;
             transform.position = localPosition;
@@ -211,10 +227,16 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
         return cardParameterData;
     }
 
-    public void CardGoPlayer()
-    {
+  
 
+    public void SelectScale()
+    {
+        //transform.localScale = localScale * 1.3f;
     }
 
+    public void HandScale()
+    {
+        transform.localScale = localScale;
+    }
 
 }
