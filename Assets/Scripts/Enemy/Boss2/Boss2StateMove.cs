@@ -37,7 +37,8 @@ public class Boss2StateMove : IBoss2State
         if (attackTurn.GetIsAttackTurn() == true)
         {
             attackIntervalTimer -= Time.deltaTime;
-            if (attackIntervalTimer <= 0.0f)
+            // 攻撃インターバルと残り時間が満たしている場合、攻撃をする
+            if (attackIntervalTimer <= 0.0f && boss2.IsAttackTimeRemaining() == true)
             {
                 Debug.Log("ボス2が攻撃を選択");
                 int randomNumber = Random.Range(0, 2);
