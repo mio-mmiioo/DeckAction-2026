@@ -17,6 +17,7 @@ public class Player : MonoBehaviour
     private PlayerUseCard playerUseCard;
 
     private bool isJump = false; // ジャンプするならtrue
+    public bool isFalling = false;
     private bool isRight = true; // 右方向を向いているならtrue
 
     private float DUSH_TIME = 0.1f;
@@ -35,6 +36,7 @@ public class Player : MonoBehaviour
         playerUseCard = GetComponentInParent<PlayerUseCard>();
         playerAnimator = GetComponent<Animator>();
         playerAnimator.Play("Idle");
+        isFalling = false;
         //dushToIdle = DUSH_TIME;
     }
 
@@ -45,7 +47,12 @@ public class Player : MonoBehaviour
             return;
         }
 
-      
+        if (attackTurn.GetIsAttackTurn() == true)
+        {
+            playerAnimator.SetTrigger("Idle");
+            return;
+        }
+
         else
         {
             Walk();
@@ -56,21 +63,31 @@ public class Player : MonoBehaviour
             }
         }
 
-        //// ジャンプアニメーション
-        //{
-        //    if (checkOnGround.onGround == true)
-        //    {
-        //        playerAnimator.SetBool("IsJump", false);
-        //    }
-        //    else
-        //    {
-        //        playerAnimator.SetBool("IsJump", true);
-        //    }
-        //}
+        if (isFalling == false)
+        {
+            if (rb.linearVelocity.y < 0.0f)
+            {
+                isFalling = true;
+                playerAnimator.SetTrigger("Landing");
+            }
+        }
+
+        // ジャンプアニメーション
+        {
+            if (checkOnGround.onGround == true)
+            {
+                //playerAnimator.SetBool("IsJump", false);
+                
+            }
+            else
+            {
+                //playerAnimator.SetBool("IsJump", true);
+            }
+        }
 
         if (!Input.anyKey && checkOnGround.onGround == true)
         {
-            playerAnimator.SetTrigger("Idle");
+            //playerAnimator.SetTrigger("Idle");
         }
 
 
@@ -152,7 +169,9 @@ public class Player : MonoBehaviour
         if (isJump == true)
         {
             isJump = false;
+            isFalling = false;
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            playerAnimator.SetTrigger("Jump");
         }
     }
 
