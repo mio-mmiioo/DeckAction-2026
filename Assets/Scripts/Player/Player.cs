@@ -20,7 +20,7 @@ public class Player : MonoBehaviour
     private bool isRight = true; // 右方向を向いているならtrue
 
     private float DUSH_TIME = 0.1f;
-    private float dushToIdle;//ダッシュからアイドルに移行するまでの時間
+    //private float dushToIdle;//ダッシュからアイドルに移行するまでの時間
 
     private Animator playerAnimator;
 
@@ -34,8 +34,8 @@ public class Player : MonoBehaviour
         attackTurn = GetComponentInParent<CharaSetAttackTurn>();
         playerUseCard = GetComponentInParent<PlayerUseCard>();
         playerAnimator = GetComponent<Animator>();
-        //playerAnimator.Play("Idle");
-        dushToIdle = DUSH_TIME;
+        playerAnimator.Play("Idle");
+        //dushToIdle = DUSH_TIME;
     }
 
     void Update()
@@ -56,37 +56,37 @@ public class Player : MonoBehaviour
             }
         }
 
-        // ジャンプアニメーション
-        {
-            if (checkOnGround.onGround == true)
-            {
-                playerAnimator.SetBool("IsJump", false);
-            }
-            else
-            {
-                playerAnimator.SetBool("IsJump", true);
-            }
-        }
-
-        //if (!Input.anyKey && checkOnGround.onGround == true)
+        //// ジャンプアニメーション
         //{
-        //    playerAnimator.SetTrigger("Idle");
+        //    if (checkOnGround.onGround == true)
+        //    {
+        //        playerAnimator.SetBool("IsJump", false);
+        //    }
+        //    else
+        //    {
+        //        playerAnimator.SetBool("IsJump", true);
+        //    }
         //}
 
-
-        if (!Input.anyKey)
+        if (!Input.anyKey && checkOnGround.onGround == true)
         {
-            dushToIdle -= Time.deltaTime;
-        }
-        else
-        {
-            dushToIdle = DUSH_TIME;
+            playerAnimator.SetTrigger("Idle");
         }
 
-        if (dushToIdle < 0)
-        {
-            playerAnimator.SetBool("IsDush", false);
-        }
+
+        //if (!Input.anyKey)
+        //{
+        //    dushToIdle -= Time.deltaTime;
+        //}
+        //else
+        //{
+        //    dushToIdle = DUSH_TIME;
+        //}
+
+        //if (dushToIdle < 0)
+        //{
+        //    playerAnimator.SetBool("IsDush", false);
+        //}
 
 
     }
@@ -106,19 +106,30 @@ public class Player : MonoBehaviour
         {
             direction = -1.0f;
             isRight = false;
-            if (!isJump && checkOnGround.onGround)
-                playerAnimator.SetBool("IsDush", true);
+            //if (!isJump && checkOnGround.onGround)
+            //    playerAnimator.SetBool("IsDush", true);
             //playerAnimator.SetTrigger("Move");
         }
         else if (Keyboard.current.dKey.isPressed)
         {
             direction = 1.0f;
             isRight = true;
-            if (!isJump && checkOnGround.onGround)
-                playerAnimator.SetBool("IsDush", true);
+            //if (!isJump && checkOnGround.onGround)
+            //    playerAnimator.SetBool("IsDush", true);
             //playerAnimator.SetTrigger("Move");
         }
         rb.linearVelocity = new Vector2(direction * moveSpeed, rb.linearVelocity.y);
+
+        // 移動アニメーションをセットする
+        float x = Input.GetAxisRaw("Horizontal");
+        if (x != 0)
+        {
+            playerAnimator.SetTrigger("Move");
+        }
+        else
+        {
+            playerAnimator.SetTrigger("Idle");
+        }
 
         // 体の向きに関する部分
         Vector3 scale = transform.localScale;
