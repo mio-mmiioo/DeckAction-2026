@@ -115,7 +115,6 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
         if (!isUsed && turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.ENEMY_TURN&&!isEnemyTurnStart)
         {
             cardOut.OutCamera(gameObject);
-
         }
 
 

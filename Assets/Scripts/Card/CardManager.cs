@@ -392,7 +392,7 @@ public class CardManager : MonoBehaviour
 
    private void DestroyHands()
     {
-        for(int i = 0; i < hands.Count; i++)
+        for(int i = hands.Count - 1; i >= 0; i--)
         {
             Destroy(hands[i].gameObject);
             hands.RemoveAt(i);

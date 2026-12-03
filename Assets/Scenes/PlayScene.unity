@@ -284,8 +284,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
+  m_sharedMaterial: {fileID: 4338850570578586441, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6681,8 +6681,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
+  m_sharedMaterial: {fileID: 4338850570578586441, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7613,12 +7613,12 @@ RectTransform:
   - {fileID: 896269847}
   - {fileID: 1662709278}
   - {fileID: 874003052}
-  - {fileID: 2062013022}
-  - {fileID: 1628475940}
   - {fileID: 1156565195}
   - {fileID: 2075271001}
+  - {fileID: 2062013022}
   - {fileID: 1867519806}
   - {fileID: 1326438665}
+  - {fileID: 1628475940}
   m_Father: {fileID: 253697172}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -9327,8 +9327,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
+  m_sharedMaterial: {fileID: 4338850570578586441, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9956,7 +9956,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -388.2323, y: -200.54828}
+  m_AnchoredPosition: {x: -388.24, y: -677.96}
   m_SizeDelta: {x: 776.4742, y: 483.6901}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2075271000
