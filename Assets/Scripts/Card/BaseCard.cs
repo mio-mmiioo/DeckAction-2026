@@ -63,12 +63,9 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
 
     private float enemyTurnHeight;
 
-    Vector2 startPos;
-
     void Awake()
     {
-        startPos = new Vector2(transform.position.x, transform.position.y);
-        transform.position=new Vector2(startPos.x, startPos.y+100);
+        
     }
 
     /// <summary>
@@ -107,17 +104,17 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
         {
             isTurnStart = true;
             transform.localScale = localScale;
-            transform.position = localPosition;
+            //transform.position = localPosition;
             transform.SetSiblingIndex(prevSiblingIndex);
         }
 
         // カードをフレームアウトさせる処理
-        if (!isUsed && turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.ENEMY_TURN&&!isEnemyTurnStart)
+        if (!isUsed && turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.ENEMY_TURN)
         {
             cardOut.OutCamera(gameObject);
         }
 
-
+        
 
     }
 
@@ -230,12 +227,17 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
 
     public void SelectScale()
     {
-        //transform.localScale = localScale * 1.3f;
+        transform.localScale = Vector3.one * 3f;
     }
 
     public void HandScale()
     {
         transform.localScale = localScale;
+    }
+
+    public void SetLocalPosition()
+    {
+        localPosition = transform.position;
     }
 
 }

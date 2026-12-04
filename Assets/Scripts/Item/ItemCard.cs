@@ -8,7 +8,7 @@ using Unity.VisualScripting;
 /// </summary>
 public class ItemCard : MonoBehaviour
 {
-    private CardManager cardManager;
+    private CardSelect cardSelect;
 
     private float DELETE_TIME = 5.0f;
 
@@ -21,7 +21,7 @@ public class ItemCard : MonoBehaviour
     private bool isEnter;// プレイヤーと接触していたらtrue:
     void Start()
     {
-        cardManager = FindAnyObjectByType<CardManager>();
+        cardSelect = FindAnyObjectByType<CardSelect>();
         deleteTimer = DELETE_TIME;
         startPos = transform.position.y;
         updownSpeed = 2.0f;
@@ -52,7 +52,7 @@ public class ItemCard : MonoBehaviour
         if(collision.gameObject.tag==("Player")&&!isEnter)
         {
             isEnter = true;
-            cardManager.enemyTurnDrawCard += 1;
+            cardSelect.enemyTurnDrawCard += 1;
 
             Destroy(gameObject);
         }

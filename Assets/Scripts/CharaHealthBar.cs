@@ -7,34 +7,31 @@ public class ChraHealthBar : MonoBehaviour
     private Slider hpSlider;// スライダー
     private CharaHp charaHp;// キャラクターのHPの数値
     private RectTransform rectTransform;// スライダーのトランスフォーム
+    private TurnManager turnManager;// ターンマネージャー
+
     private Vector3 originalScale;// 基準の大きさ
     [SerializeField] private bool isBoss;// ボス用のHPバーならtrue
     [SerializeField] private bool isSetBossHP;// ボスのHPがセットされたならtrue
+
     Image[] sliderImage;// スライダーの画像
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        if(!isBoss)
-        {
-            charaHp = GetComponentInParent<CharaHp>();
-        }
-
         hpSlider = GetComponent<Slider>();
         rectTransform = GetComponent<RectTransform>();
         sliderImage = GetComponentsInChildren<Image>();
-
         
         originalScale= rectTransform.localScale;
         isSetBossHP = false;
 
-        if(charaHp)
-        {
-            hpSlider.maxValue = charaHp.GetMaxHP();
-        }
-
         if (isBoss)
         {
             SetSliderImage(false);
+        }
+        else
+        {
+            charaHp = GetComponentInParent<CharaHp>();
+            hpSlider.maxValue = charaHp.GetMaxHP();
         }
         
 
@@ -96,7 +93,6 @@ public class ChraHealthBar : MonoBehaviour
         {
             hpSlider.maxValue = charaHp.GetMaxHP();
             hpSlider.value = charaHp.GetHP();
-            SetSliderImage(true);
             isSetBossHP = true;
         }
     }

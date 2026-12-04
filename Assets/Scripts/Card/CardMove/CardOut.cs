@@ -11,9 +11,12 @@ public class CardOut : MonoBehaviour
     private float outHeight;
 
     private float outSpeed;
-    
+   
+
+
     void Start()
     {
+        outHeight = -150;
         outSpeed = 1.5f;
 
     }
@@ -24,12 +27,10 @@ public class CardOut : MonoBehaviour
     /// <param name="gameObject"></param>
    public void OutCamera(GameObject gameObject)
     {
-        outHeight=
-        if(GetComponent<SpriteRenderer>().isVisible)
+        if(transform.position.y>outHeight)
         {
-            transform.position=new Vector3(transform.position.x,)
+            transform.position = new Vector3(transform.position.x, transform.position.y - outSpeed, transform.position.z);
         }
-
         
     }
 
