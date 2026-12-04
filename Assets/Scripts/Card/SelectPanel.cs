@@ -11,7 +11,7 @@ public class SelectPanel : MonoBehaviour
     void Start()
     {
         originPos = this.transform.position;
-        panelHeight = 50;
+        panelHeight = 0;
     }
 
     
@@ -32,7 +32,7 @@ public class SelectPanel : MonoBehaviour
         if (this.transform.position.y > panelHeight)
         {
             Vector3 pos = this.transform.position;
-            this.transform.position = new Vector3(pos.x, pos.y - 5, pos.z);
+           // this.transform.position = new Vector3(pos.x, pos.y - 4, pos.z);
         }
     }
 
