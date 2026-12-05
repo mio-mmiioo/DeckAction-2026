@@ -26,11 +26,14 @@ public class Boss2StateAttack1 : IBoss2State
     {
         boss2Attack.GetComponent<SwordManager>().CreateSword();
         boss2Float.Init(boss2.transform.position);
+
+        Vector3 targetPosition = new Vector3(-3.0f, boss2.transform.position.y, 0.0f);
+        boss2Float.Move(targetPosition, boss2.transform.position);
     }
 
     public void Update()
     {
-        boss2.transform.position = boss2Float.GetMovePosition();
+        //boss2.transform.position = boss2Float.GetMovePosition();
         if (boss2Attack.GetComponent<SwordManager>().GetSwords() <= 0)
         {
             Debug.Log("攻撃1を終了");

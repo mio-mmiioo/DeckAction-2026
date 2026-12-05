@@ -40,7 +40,7 @@ public class TurnManager : MonoBehaviour
         currentTurn = TURN_TYPE.ENEMY_TURN;
         //turnDisplay.SetTurnText(ENEMY_TURN_MESSAGE);
         turnDisplay.ShowPlayerTurn(ENEMY_TURN_MESSAGE);
-        turnTimer = playerTurnTime;
+        turnTimer = enemyTurnTime;
 
         prevTurn = currentTurn;
         isClicked = false;

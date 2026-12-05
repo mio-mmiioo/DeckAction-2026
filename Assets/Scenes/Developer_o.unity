@@ -1356,7 +1356,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurnManager
   playerTurnTime: 20
-  enemyTurnTime: 20
+  enemyTurnTime: 500
 --- !u!114 &418631691
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2255,17 +2255,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5608bef5f0194634d97806e82b33496d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardManager
-  cardDataBase: {fileID: 11400000, guid: 01c76f0181f30eb44b31e2a55de9daf9, type: 2}
-  cardAbilityTable: {fileID: 11400000, guid: c03eb6658d489b14894c836ad06c02ed, type: 2}
-  baseCard: {fileID: 9022132023511262334, guid: 5e4d812bf3540e746b4f53a943eca822, type: 3}
   playerHand: {fileID: 1383645160}
   useCardView: {fileID: 1600048018}
   useCards: []
   maxHands: 0
-  maxRarityRate: 0
   isAllPhysical: 0
   isAllMagic: 0
-  enemyTurnDrawCard: 0
 --- !u!114 &1383645164
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2689,6 +2684,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   moveSpeed: 5
   jumpForce: 5
+  isFalling: 0
 --- !u!4 &1405169789
 Transform:
   m_ObjectHideFlags: 0
