@@ -12,8 +12,10 @@ public class Boss2Float : MonoBehaviour
 
     // 現在地から指定地点への移動
     private const float PARABOLA_HEIGHT_FACTOR = 4.0f; // 放物線の高さを計算するための係数
-    private const float MOVE_TIME = 5.0f; // 移動時間
+    private const float MOVE_TIME = 3.0f; // 移動時間
     private const float MOVE_FLOAT_HEIGHT = 1.0f;
+
+    private bool isIdleMove; // 動きをIdleにする場合true
 
 
     private Vector3 startPosition; // 初期位置
@@ -21,6 +23,15 @@ public class Boss2Float : MonoBehaviour
     void Start()
     {
         boss2Transform = GetComponent<Transform>();
+        isIdleMove = true;
+    }
+
+    void Update()
+    {
+        if (isIdleMove == true)
+        {
+            boss2Transform.position = GetIdleMovePosition();
+        }
     }
 
     public void Init(Vector3 position)
@@ -28,7 +39,7 @@ public class Boss2Float : MonoBehaviour
         startPosition = position;
     }
 
-    public Vector3 GetMovePosition()
+    public Vector3 GetIdleMovePosition()
     {
         Vector3 ret;
         // 上下の揺れ
@@ -38,13 +49,41 @@ public class Boss2Float : MonoBehaviour
         return ret;
     }
 
-    public void Move(Vector3 targetPosition, Vector3 startPosition)
+    /// <summary>
+    /// 放物線上に移動する
+    /// </summary>
+    /// <param name="targetPosition">移動後の位置</param>
+    /// <param name="startPosition">開始の位置</param>
+    public void Move1(Vector3 targetPosition, Vector3 startPosition)
     {
-        StartCoroutine(Move1Coroutine(targetPosition, startPosition));
+        StartCoroutine(Move1Coroutine(targetPosition, startPosition, false));
     }
 
-    private IEnumerator Move1Coroutine(Vector3 targetPosition, Vector3 startPosition)
+    public void Move2(Vector3 targetPosition, Vector3 startPosition)
     {
+        StartCoroutine(Move2Coroutine(targetPosition, startPosition, false));
+    }
+
+
+    /// <summary>
+    /// 放物線上に移動する
+    /// </summary>
+    /// <param name="targetPosition">移動先の座標</param>
+    /// <param name="startPosition">開始位置</param>
+    /// <param name="isUpwardConvex">上に凸の放物線ならtrue</param>
+    private IEnumerator Move1Coroutine(Vector3 targetPosition, Vector3 startPosition, bool isUpwardConvex)
+    {
+        Debug.Log("Move1Coroutine開始");
+        isIdleMove = false;
+        float direction = 0.0f;
+        if (isUpwardConvex == true)
+        {
+            direction = 1.0f;
+        }
+        else
+        {
+            direction = -1.0f;
+        }
         float t = 0;
         while (t < 1.0f)
         {
@@ -53,10 +92,30 @@ public class Boss2Float : MonoBehaviour
             t = Mathf.Clamp01(t);
             Vector3 position = Vector3.Lerp(startPosition, targetPosition, t); // 視点から終点までの直線移動
             float height = PARABOLA_HEIGHT_FACTOR * MOVE_FLOAT_HEIGHT * t * (1.0f - t);
-            position.y -= height;
+            position.y += direction * height;
             boss2Transform.position = position;
             yield return null;
         }
         boss2Transform.position = targetPosition;
+        Init(targetPosition);
+        isIdleMove = true;
+        Debug.Log("Move1Coroutine終了");
+    }
+
+    private IEnumerator Move2Coroutine(Vector3 targetPosition, Vector3 startPosition, bool isUpwardConvex)
+    {
+        Vector3 midPos = (targetPosition + startPosition) / 2.0f;
+
+        yield return StartCoroutine(Move1Coroutine(midPos, startPosition, true));
+        yield return StartCoroutine(Move1Coroutine(targetPosition, midPos, false));
+    }
+
+    /// <summary>
+    /// 移動処理がIdleか否かを返す
+    /// </summary>
+    /// <returns>Idleならtrue</returns>
+    public bool IsGetIdleMove()
+    {
+        return isIdleMove;
     }
 }

@@ -32,7 +32,7 @@ public class Boss2StateMove : IBoss2State
 
     public void Update()
     {
-        boss2.transform.position = boss2Float.GetMovePosition();
+        boss2.transform.position = boss2Float.GetIdleMovePosition();
         
         if (attackTurn.GetIsAttackTurn() == true)
         {

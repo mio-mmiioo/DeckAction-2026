@@ -9,7 +9,8 @@ public class Boss2StateAttack1 : IBoss2State
     private GameObject boss2Attack;
     private Boss2Float boss2Float;
 
-    private const int STATE_CHANGE_SWQORD_COUNT = 2; // 状態遷移させる剣の本数
+    private const float TARGET_X = 8.0f; // 移動後のx座標
+    private const float START_X = 3.0f; // 開始前のx座標
 
     /// <summary>
     /// 敵を設定
@@ -27,13 +28,24 @@ public class Boss2StateAttack1 : IBoss2State
         boss2Attack.GetComponent<SwordManager>().CreateSword();
         boss2Float.Init(boss2.transform.position);
 
-        Vector3 targetPosition = new Vector3(-3.0f, boss2.transform.position.y, 0.0f);
-        boss2Float.Move(targetPosition, boss2.transform.position);
+        float direction = 0.0f;
+        if (boss2.transform.position.x > 0.0f)
+        {
+            direction = -1.0f;
+        }
+        else
+        {
+            direction = 1.0f;
+        }
+
+        Vector3 targetPosition = new Vector3(direction * TARGET_X, boss2.transform.position.y, 0.0f);
+        Vector3 startPosition = new Vector3((direction * -1.0f) * START_X, boss2.transform.position.y, 0.0f);
+        boss2Float.Move2(targetPosition, startPosition);
     }
 
     public void Update()
     {
-        //boss2.transform.position = boss2Float.GetMovePosition();
+        //boss2.transform.position = boss2Float.GetIdleMovePosition();
         if (boss2Attack.GetComponent<SwordManager>().GetSwords() <= 0)
         {
             Debug.Log("攻撃1を終了");

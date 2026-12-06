@@ -41,11 +41,22 @@ public class SwordManager : MonoBehaviour
     private IEnumerator SwordAttack()
     {
         Transform player = GameObject.FindGameObjectWithTag("Player").GetComponent<Transform>();
-        
+        Vector3 parentPosition = transform.parent.position;
+        int offsetCount;
+
         // 剣を生成する
         for (int count = 0; count < MAX_SWORD_COUNT; count++)
         {
-            float angle = -angleRange / 2.0f + angleRange / (MAX_SWORD_COUNT - 1) * count + 90.0f;
+            if (parentPosition.x > 0.0f)
+            {
+                offsetCount = count;
+            }
+            else
+            {
+                offsetCount = (MAX_SWORD_COUNT - 1) - count;
+            }
+
+            float angle = -angleRange / 2.0f + angleRange / (MAX_SWORD_COUNT - 1) * offsetCount + 90.0f;
             float rad = angle * Mathf.Deg2Rad;
 
             Vector2 offset = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * 3.0f;
