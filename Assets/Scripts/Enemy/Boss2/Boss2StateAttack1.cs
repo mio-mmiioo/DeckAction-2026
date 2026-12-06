@@ -45,7 +45,6 @@ public class Boss2StateAttack1 : IBoss2State
 
     public void Update()
     {
-        //boss2.transform.position = boss2Float.GetIdleMovePosition();
         if (boss2Attack.GetComponent<SwordManager>().GetSwords() <= 0)
         {
             Debug.Log("攻撃1を終了");
