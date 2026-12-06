@@ -3,7 +3,11 @@ using UnityEngine;
 
 public class Boss2Float : MonoBehaviour
 {
+    [Header("残像関連")]
+    [Tooltip("FadeBoss2を設定してください")]
     [SerializeField] private GameObject afterImagePrefab;
+
+    [Tooltip("次の残像を生成するまでの時間を指定してください")]
     [SerializeField] private float afterImageInterval = 0.05f;
 
     private Transform boss2Transform;

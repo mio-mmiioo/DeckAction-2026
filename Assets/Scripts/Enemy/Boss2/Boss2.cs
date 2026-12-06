@@ -56,6 +56,12 @@ public class Boss2 : MonoBehaviour
         stateContext.ChangeState(currentState);
     }
 
+    public void Attack5()
+    {
+        currentState = BOSS_2_STATE.B_2_STATE_ATTACK_5;
+        stateContext.ChangeState(currentState);
+    }
+
     public void Move()
     {
         animator.SetTrigger("Idle");

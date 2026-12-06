@@ -38,21 +38,21 @@ public class Boss2StateMove : IBoss2State
         {
             attackIntervalTimer -= Time.deltaTime;
             // 攻撃インターバルと残り時間が満たしている場合、攻撃をする
-            if (attackIntervalTimer <= 0.0f && boss2.IsAttackTimeRemaining() == true)
-            {
-                Debug.Log("ボス2が攻撃を選択");
-                int randomNumber = Random.Range(0, 2);
-                if (randomNumber == 0)
-                {
-                    Debug.Log("ボス2が攻撃1を開始");
-                    boss2.Attack1();
-                }
-                if (randomNumber == 1)
-                {
-                    boss2.Attack3();
-                    Debug.Log("ボス2が攻撃3を開始");
-                }
-            }
+            //if (attackIntervalTimer <= 0.0f && boss2.IsAttackTimeRemaining() == true)
+            //{
+            //    Debug.Log("ボス2が攻撃を選択");
+            //    int randomNumber = Random.Range(0, 2);
+            //    if (randomNumber == 0)
+            //    {
+            //        Debug.Log("ボス2が攻撃1を開始");
+            //        boss2.Attack1();
+            //    }
+            //    if (randomNumber == 1)
+            //    {
+            //        boss2.Attack3();
+            //        Debug.Log("ボス2が攻撃3を開始");
+            //    }
+            //}
 
             if (Keyboard.current.nKey.wasPressedThisFrame)
             {
@@ -62,10 +62,10 @@ public class Boss2StateMove : IBoss2State
             {
                 boss2.Attack3();
             }
-            //if (Keyboard.current.mKey.wasPressedThisFrame)
-            //{
-            //    boss2.Attack4();
-            //}
+            if (Keyboard.current.mKey.wasPressedThisFrame)
+            {
+                boss2.Attack5();
+            }
         }
     }
 
