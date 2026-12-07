@@ -397,6 +397,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Boss2Float
   afterImagePrefab: {fileID: 8360593422998305051, guid: 3850476e52044224882878be56c544bd, type: 3}
   afterImageInterval: 0.05
+  floatHeight: 0.3
+  floatWidth: 0.2
+  moveSpeed: 1.5
+  horizontalSpeedFactor: 0.7
+  moveTime: 2
+  moveFloatHeight: 1
 --- !u!114 &8047517889835214459
 MonoBehaviour:
   m_ObjectHideFlags: 0

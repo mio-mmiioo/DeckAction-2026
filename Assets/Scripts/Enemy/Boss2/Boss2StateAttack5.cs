@@ -20,6 +20,7 @@ public class Boss2StateAttack5 : IBoss2State
 
     public void Update()
     {
+        boss2.Move();
     }
 
     public void Exit()

@@ -10,7 +10,6 @@ public class WarpPortal : MonoBehaviour
     /// <param name="maxScaleY">スケールyの最大値</param>
     public void Create(float appearTime, float maxScaleY, Vector3 position, Vector3 rotation)
     {
-        Debug.Log("ワープホール作成開始");
         transform.position = position;
         transform.Rotate(rotation);
         StartCoroutine(CreatePortal(appearTime, maxScaleY));
