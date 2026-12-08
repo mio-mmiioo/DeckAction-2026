@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4512895056234955139}
   - component: {fileID: 391774030755889964}
   - component: {fileID: 705695988146955808}
+  - component: {fileID: 3398280728973075443}
   - component: {fileID: 6853786209181373970}
   - component: {fileID: 6681055396198602284}
   - component: {fileID: 2080915416241568387}
@@ -62,8 +63,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FireBall
   chaseTime: 5
-  moveSpeed: 400
-  rotateSpeed: 60
+  moveSpeed: 500
+  rotateSpeed: 120
+  offsetY: 0.32
+--- !u!114 &3398280728973075443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8244689975581404929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41757b1edc35c8b43a4dbddc42b5b4ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FireBallOrbit
+  radius: 1.5
+  rotateSpeed: 180
+  scaleY: 0.3
 --- !u!212 &6853786209181373970
 SpriteRenderer:
   serializedVersion: 2

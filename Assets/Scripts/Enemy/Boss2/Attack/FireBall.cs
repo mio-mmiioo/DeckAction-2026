@@ -11,6 +11,9 @@ public class FireBall : MonoBehaviour
     [Tooltip("回転速度、値が小さいほど大きくカーブします")]
     [SerializeField] private float rotateSpeed = 180.0f;
 
+    [Tooltip("数値が大きいほどプレイヤーの足元を狙います")]
+    [SerializeField] private float offsetY = 0.32f;
+
     private Rigidbody2D rb;
     private Vector2 moveDirection; // 移動方向
     private FireBallManager fireManager;
@@ -21,7 +24,7 @@ public class FireBall : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         chaseTimer = chaseTime;
-        isLaunch = true;
+        isLaunch = false;
     }
 
     void Update()
@@ -41,10 +44,10 @@ public class FireBall : MonoBehaviour
         moveDirection = direction.normalized;
     }
 
-    public void SetPosition(Vector3 pos)
+    public void SetPlayerPosition(Vector3 pos)
     {
         //transform.position = pos;
-
+        pos -= new Vector3(0.0f, offsetY, 0.0f);
         // 移動方向もここでセット
         Vector2 targetDirection = ((Vector2)pos - rb.position).normalized;
         float angle = Vector2.SignedAngle(moveDirection, targetDirection);
@@ -62,13 +65,21 @@ public class FireBall : MonoBehaviour
         return chaseTimer;
     }
 
+    public void Launched()
+    {
+        isLaunch = true;
+    }
 
     // プレイヤーか地面に当たった場合は消す
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (isLaunch == false)
+        {
+            return;
+        }
+
         if (other.CompareTag("Player") || other.CompareTag("Ground"))
         {
-            Debug.Log("火の玉は地面かプレイヤーとぶつかった");
             if (fireManager != null)
             {
                 fireManager.RemoveFireBall(gameObject);

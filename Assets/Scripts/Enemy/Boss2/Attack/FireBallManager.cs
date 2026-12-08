@@ -1,0 +1,123 @@
+using NUnit.Framework;
+using NUnit.Framework.Constraints;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+public class FireBallManager : MonoBehaviour
+{
+    [Tooltip("FireBallのPrefabを設定してください")]
+    [SerializeField] private GameObject fireBallPrefab;
+
+    [SerializeField] private float orbitTime = 20.0f;
+
+    [SerializeField] private int maxFireBall = 4;
+
+    [Tooltip("火の玉を発射する間隔")]
+    [SerializeField] private float launchIntervalTime = 0.5f;
+    
+    private Transform player;
+    private List<GameObject> fireBalls = new List<GameObject>();
+
+    private void Start()
+    {
+        player = FindAnyObjectByType<Player>().GetComponent<Transform>();
+    }
+
+    public void CreateFireBall1()
+    {
+        StartCoroutine(FireBall1());
+    }
+
+    public void CreateFireBall2()
+    {
+        StartCoroutine(FireBall2());
+    }
+
+    private IEnumerator FireBall1()
+    {
+        Vector3 spawnPosition = new Vector3(0.0f, 0.0f, 0.0f);
+        // 火の玉を生成する
+        GameObject fireBall = Instantiate(fireBallPrefab, spawnPosition, Quaternion.identity);
+        fireBall.GetComponent<FireBall>().SetManager(this);
+        fireBalls.Add(fireBall);
+
+        // 飛ばす方向を指定する
+        Vector2 direction = ((Vector2)player.position - (Vector2)spawnPosition).normalized;
+        fireBall.GetComponent<FireBall>().Init(direction);
+        fireBall.GetComponent<FireBall>().Launched();
+        
+
+        // 火の玉の追跡時間が有効な間、プレイヤーの座標を渡す
+        while (fireBalls.Count > 0)
+        {
+            if (fireBall.GetComponent<FireBall>().GetChaseTimer() > 0.0f)
+            {
+                fireBall.GetComponent<FireBall>().SetPlayerPosition(player.position);
+            }
+            yield return null;
+        }
+    }
+
+    private IEnumerator FireBall2()
+    {
+        float timer = orbitTime;
+        Vector3 spawnPosition = new Vector3(0.0f, 0.0f, 0.0f);
+        // 火の玉を生成する
+        float angle = 0.0f;
+        for (int count = 0; count < maxFireBall; count++)
+        {
+            GameObject fireBall = Instantiate(fireBallPrefab, spawnPosition, Quaternion.identity);
+            fireBall.GetComponent<FireBall>().SetManager(this);
+            fireBalls.Add(fireBall);
+            fireBalls[count].GetComponent<FireBallOrbit>().SetManager(this);
+            angle = (360.0f / maxFireBall) * count;
+            fireBalls[count].GetComponent<FireBallOrbit>().SetAngle(angle);
+            fireBalls[count].GetComponent<FireBallOrbit>().Init();
+        }
+
+        // 一定時間敵の周りで回転させる
+        while (timer > 0.0f && fireBalls.Count > 0)
+        {
+            timer -= Time.deltaTime;
+            for (int count = 0; count < maxFireBall; count++)
+            {
+                fireBalls[count].GetComponent<FireBallOrbit>().Orbit();
+            }
+            yield return null;
+        }
+
+        int launchedCount = 0;
+        float intervalTimer = launchIntervalTime;
+        intervalTimer -= Time.deltaTime;
+        if (intervalTimer <= 0.0f)
+        {
+            // 飛ばす方向を指定する
+            Vector2 direction = ((Vector2)player.position - (Vector2)spawnPosition).normalized;
+            fireBalls[launchedCount].GetComponent<FireBall>().Init(direction);
+            fireBalls[launchedCount].GetComponent<FireBall>().Launched();
+
+            launchedCount += 1;
+            intervalTimer += launchIntervalTime;
+        }
+
+        // 火の玉の追跡時間が有効な間、プレイヤーの座標を渡す
+        while (fireBalls.Count > 0)
+        {
+            for (int count = 0; count < maxFireBall; count++)
+            {
+                if (fireBalls[count].GetComponent<FireBall>().GetChaseTimer() > 0.0f)
+                {
+                    fireBalls[count].GetComponent<FireBall>().SetPlayerPosition(player.position);
+                }
+            }
+            yield return null;
+        }
+    }
+
+    public void RemoveFireBall(GameObject fireBall)
+    {
+        fireBalls.Remove(fireBall);
+    }
+}
