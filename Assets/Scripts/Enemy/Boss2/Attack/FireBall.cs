@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 
 public class FireBall : MonoBehaviour
@@ -68,6 +69,14 @@ public class FireBall : MonoBehaviour
     public void Launched()
     {
         isLaunch = true;
+    }
+
+    public void SetFireInfo(FireBallManager.FireInfo fireInfo)
+    {
+        transform.localScale = fireInfo.scale;
+        chaseTime = fireInfo.chaseTime;
+        moveSpeed = fireInfo.moveSpeed;
+        rotateSpeed = fireInfo.rotateSpeed;
     }
 
     // プレイヤーか地面に当たった場合は消す

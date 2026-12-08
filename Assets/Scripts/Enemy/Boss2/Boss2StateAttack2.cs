@@ -15,7 +15,7 @@ public class Boss2StateAttack2 : IBoss2State
 
     public void Entry()
     {
-        boss2Attack.GetComponent<FireBallManager>().CreateFireBall2();
+        boss2Attack.GetComponent<FireBallManager>().CreateFireBall1();
     }
 
     public void Update()

@@ -184,6 +184,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FireBallManager
   fireBallPrefab: {fileID: 8244689975581404929, guid: d4eb38c8ceba3864ba1306cd3e2b4874, type: 3}
+  orbitTime: 20
+  maxFireBall: 4
+  launchIntervalTime: 0.5
+  fireInfo1:
+    scale: {x: 2, y: 2, z: 1}
+    chaseTime: 1
+    moveSpeed: 500
+    rotateSpeed: 180
+  fireInfo2:
+    scale: {x: 0.32, y: 0.32, z: 1}
+    chaseTime: 5
+    moveSpeed: 500
+    rotateSpeed: 180
 --- !u!1 &7024855212058456012
 GameObject:
   m_ObjectHideFlags: 0

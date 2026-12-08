@@ -28,7 +28,7 @@ public class Boss2 : MonoBehaviour
     }
 
     /// <summary>
-    /// 攻撃パターン1
+    /// 剣を画面中央に生成して飛ばす
     /// </summary>
     public void Attack1()
     {
@@ -37,6 +37,9 @@ public class Boss2 : MonoBehaviour
         stateContext.ChangeState(currentState);
     }
 
+    /// <summary>
+    /// 大きな火の玉を飛ばす
+    /// </summary>
     public void Attack2()
     {
         currentState = BOSS_2_STATE.B_2_STATE_ATTACK_2;
@@ -44,7 +47,7 @@ public class Boss2 : MonoBehaviour
     }
 
     /// <summary>
-    /// 攻撃パターン3
+    /// 天井から複数の氷柱を生成する
     /// </summary>
     public void Attack3()
     {
@@ -54,7 +57,7 @@ public class Boss2 : MonoBehaviour
     }
 
     /// <summary>
-    /// 攻撃パターン4
+    /// 雑魚を二体生成する
     /// </summary>
     public void Attack4()
     {
@@ -62,9 +65,21 @@ public class Boss2 : MonoBehaviour
         stateContext.ChangeState(currentState);
     }
 
+    /// <summary>
+    /// ワープホールを作成して攻撃を生成する
+    /// </summary>
     public void Attack5()
     {
         currentState = BOSS_2_STATE.B_2_STATE_ATTACK_5;
+        stateContext.ChangeState(currentState);
+    }
+
+    /// <summary>
+    /// 火の玉を自身の周りに公転させた後に、プレイヤーの方へ飛ばす
+    /// </summary>
+    public void Attack6()
+    {
+        currentState = BOSS_2_STATE.B_2_STATE_ATTACK_6;
         stateContext.ChangeState(currentState);
     }
 

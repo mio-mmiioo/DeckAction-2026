@@ -25,5 +25,6 @@ public enum BOSS_2_STATE
     B_2_STATE_ATTACK_3,
     B_2_STATE_ATTACK_4,
     B_2_STATE_ATTACK_5,
+    B_2_STATE_ATTACK_6,
     MAX_B_2_STATE
 }

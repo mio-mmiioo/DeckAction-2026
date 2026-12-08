@@ -24,7 +24,8 @@ public class Boss2StateContext : MonoBehaviour
             { BOSS_2_STATE.B_2_STATE_ATTACK_2, new Boss2StateAttack2(boss2) },
             { BOSS_2_STATE.B_2_STATE_ATTACK_3, new Boss2StateAttack3(boss2) },
             { BOSS_2_STATE.B_2_STATE_ATTACK_4, new Boss2StateAttack4(boss2) },
-            { BOSS_2_STATE.B_2_STATE_ATTACK_5, new Boss2StateAttack5(boss2) }
+            { BOSS_2_STATE.B_2_STATE_ATTACK_5, new Boss2StateAttack5(boss2) },
+            { BOSS_2_STATE.B_2_STATE_ATTACK_6, new Boss2StateAttack6(boss2) }
         };
         stateTable = table;
         Debug.Log("ボス2のステートの初期化");

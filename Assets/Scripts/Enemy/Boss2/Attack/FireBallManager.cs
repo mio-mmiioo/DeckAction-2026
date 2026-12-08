@@ -1,21 +1,33 @@
-using NUnit.Framework;
-using NUnit.Framework.Constraints;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public class FireBallManager : MonoBehaviour
 {
+    [Serializable] public struct FireInfo
+    {
+        public Vector3 scale; // 大きさ
+        public float chaseTime; // 追跡時間
+        public float moveSpeed; // 移動速度
+        public float rotateSpeed; // 回転速度、値が小さいほど大きく曲がる
+    }
+
     [Tooltip("FireBallのPrefabを設定してください")]
     [SerializeField] private GameObject fireBallPrefab;
 
+    [Tooltip("公転させる時間")]
     [SerializeField] private float orbitTime = 20.0f;
 
+    [Tooltip("回転させる火の玉の数")]
     [SerializeField] private int maxFireBall = 4;
 
     [Tooltip("火の玉を発射する間隔")]
     [SerializeField] private float launchIntervalTime = 0.5f;
+
+    [Header("各攻撃に使用する火の情報をセットしてください")]
+    [SerializeField] FireInfo fireInfo1 = new FireInfo();
+    [SerializeField] FireInfo fireInfo2 = new FireInfo();
     
     private Transform player;
     private List<GameObject> fireBalls = new List<GameObject>();
@@ -46,6 +58,7 @@ public class FireBallManager : MonoBehaviour
         // 飛ばす方向を指定する
         Vector2 direction = ((Vector2)player.position - (Vector2)spawnPosition).normalized;
         fireBall.GetComponent<FireBall>().Init(direction);
+        fireBall.GetComponent<FireBall>().SetFireInfo(fireInfo1);
         fireBall.GetComponent<FireBall>().Launched();
         
 
@@ -71,8 +84,9 @@ public class FireBallManager : MonoBehaviour
             GameObject fireBall = Instantiate(fireBallPrefab, spawnPosition, Quaternion.identity);
             fireBall.GetComponent<FireBall>().SetManager(this);
             fireBalls.Add(fireBall);
+            fireBalls[count].GetComponent<FireBall>().SetFireInfo(fireInfo2);
             fireBalls[count].GetComponent<FireBallOrbit>().SetManager(this);
-            angle = (360.0f / maxFireBall) * count;
+            angle = (360.0f / maxFireBall) * count; // 角度を計算
             fireBalls[count].GetComponent<FireBallOrbit>().SetAngle(angle);
             fireBalls[count].GetComponent<FireBallOrbit>().Init();
         }

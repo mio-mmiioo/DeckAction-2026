@@ -66,6 +66,10 @@ public class Boss2StateMove : IBoss2State
             {
                 boss2.Attack5();
             }
+            if (Keyboard.current.vKey.wasPressedThisFrame)
+            {
+                boss2.Attack6();
+            }
         }
     }
 
