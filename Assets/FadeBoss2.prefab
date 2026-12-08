@@ -45,8 +45,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6108cfdf2eb4034fa1c3ae8086fa0c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss2FadeImage
-  fadeTime: 0.3
-  initialAlpha: 0.5
+  fadeTime: 0.2
+  initialAlpha: 0.3
 --- !u!212 &8107811370824069363
 SpriteRenderer:
   serializedVersion: 2

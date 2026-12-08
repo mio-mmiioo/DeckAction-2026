@@ -37,6 +37,12 @@ public class Boss2 : MonoBehaviour
         stateContext.ChangeState(currentState);
     }
 
+    public void Attack2()
+    {
+        currentState = BOSS_2_STATE.B_2_STATE_ATTACK_2;
+        stateContext.ChangeState(currentState);
+    }
+
     /// <summary>
     /// 攻撃パターン3
     /// </summary>

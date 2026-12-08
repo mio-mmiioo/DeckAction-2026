@@ -60,7 +60,7 @@ public class Boss2StateMove : IBoss2State
             }
             if (Keyboard.current.bKey.wasPressedThisFrame)
             {
-                boss2.Attack3();
+                boss2.Attack2();
             }
             if (Keyboard.current.mKey.wasPressedThisFrame)
             {

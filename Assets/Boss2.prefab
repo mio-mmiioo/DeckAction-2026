@@ -91,6 +91,7 @@ GameObject:
   - component: {fileID: 8159331118970530987}
   - component: {fileID: 1933243317071628923}
   - component: {fileID: 3832605325596336818}
+  - component: {fileID: 4594610310310408508}
   m_Layer: 9
   m_Name: Boss2Attack
   m_TagString: Untagged
@@ -170,6 +171,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarpPortalManager
   warpPortalPrefab: {fileID: 8203170243790190078, guid: 99a16517cb009b84eac765075fd8cf10, type: 3}
+--- !u!114 &4594610310310408508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5626636972172563187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c88390dc82cac4d4897a24955d9c8460, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FireBallManager
+  fireBallPrefab: {fileID: 8244689975581404929, guid: d4eb38c8ceba3864ba1306cd3e2b4874, type: 3}
 --- !u!1 &7024855212058456012
 GameObject:
   m_ObjectHideFlags: 0

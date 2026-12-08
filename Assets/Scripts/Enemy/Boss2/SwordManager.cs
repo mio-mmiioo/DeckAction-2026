@@ -123,6 +123,10 @@ public class SwordManager : MonoBehaviour
         swords.Remove(sword);
     }
 
+    /// <summary>
+    /// 現在管理している剣の数を取得する
+    /// </summary>
+    /// <returns>剣の数</returns>
     public int GetSwords()
     {
         return swords.Count;
