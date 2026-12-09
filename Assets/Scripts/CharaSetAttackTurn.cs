@@ -5,7 +5,13 @@ using UnityEngine;
 /// </summary>
 public class CharaSetAttackTurn : MonoBehaviour
 {
-    public bool isAttackTurn; // 攻撃ターンならtrue
+    private bool isAttackTurn = false; // 攻撃ターンならtrue
+    private bool isPrevAttackTurn = false; // 前回が攻撃ターンならtrue
+
+    void LateUpdate()
+    {
+        isPrevAttackTurn = isAttackTurn;
+    }
 
     /// <summary>
     /// 攻撃ターンかセットする
@@ -23,5 +29,14 @@ public class CharaSetAttackTurn : MonoBehaviour
     public bool GetIsAttackTurn()
     {
         return isAttackTurn;
+    }
+
+    /// <summary>
+    /// ターンが切り替わった瞬間か取得する
+    /// </summary>
+    /// <returns>ターンが切り替わった瞬間の場合true</returns>
+    public bool GetIsChangeTurn()
+    {
+        return (isAttackTurn != isPrevAttackTurn);
     }
 }
