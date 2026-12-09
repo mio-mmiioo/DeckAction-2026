@@ -92,7 +92,7 @@ public class CardSelect : MonoBehaviour
             isPanelSet = false;
         }
 
-        if(Input.GetKeyDown(KeyCode.J))
+        if(Input.GetKeyDown(KeyCode.J)&&!isSetCard)
         {
             enemyTurnDrawCard++;
             CreateSelectCard();
