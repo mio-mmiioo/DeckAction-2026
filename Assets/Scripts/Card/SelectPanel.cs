@@ -1,4 +1,5 @@
 using UnityEngine;
+using static UnityEditor.PlayerSettings;
 
 public class SelectPanel : MonoBehaviour
 {
@@ -11,7 +12,7 @@ public class SelectPanel : MonoBehaviour
     void Start()
     {
         originPos = this.transform.position;
-        panelHeight = 0;
+        panelHeight = 230;
     }
 
     
@@ -32,7 +33,13 @@ public class SelectPanel : MonoBehaviour
         if (this.transform.position.y > panelHeight)
         {
             Vector3 pos = this.transform.position;
-           // this.transform.position = new Vector3(pos.x, pos.y - 4, pos.z);
+            this.transform.position = new Vector3(pos.x, pos.y - 3, pos.z);
+        }
+
+        if(this.transform.position.y < panelHeight)
+        {
+            Vector3 pos = this.transform.position;
+            this.transform.position = new Vector3(pos.x, panelHeight, pos.z);
         }
     }
 

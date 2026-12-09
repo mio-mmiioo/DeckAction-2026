@@ -38,7 +38,7 @@ public class CardSelect : MonoBehaviour
 
     private float setTimer;
 
-    private float SET_TIME=1.0f;//パネルが上から降ってくる秒数
+    private float SET_TIME=0.1f;//パネルが上から降ってくる秒数
 
     void Start()
     {
@@ -62,26 +62,23 @@ public class CardSelect : MonoBehaviour
         {
             curtain.enabled = true;
 
-            if (panelCount < panelList.Count && !isPanelSet)
-            {
-                SetPanelPos(panelCount);
-            }
-            else
-            {
-                isPanelSet = true;
-            }
-
+            
             if (!isSetCard)
             {
-                CreateSelectCard();
-                isSetCard = true;
+                isSetCard = CreateSelectCard();
             }
             else
             {
                 isSetCard = CheckSelectCard();
             }
 
-            if (enemyTurnDrawCard < 0 && !isSetCard)
+            if (panelCount < panelList.Count)
+            {
+                SetPanelPos(panelCount,isSetCard);
+            }
+
+
+            if (enemyTurnDrawCard <= 0 && !isSetCard)
             {
                 curtain.enabled = false;
                 isSelectTurn = false;
@@ -97,13 +94,17 @@ public class CardSelect : MonoBehaviour
 
         if(Input.GetKeyDown(KeyCode.J))
         {
+            enemyTurnDrawCard++;
             CreateSelectCard();
+            isSelectTurn = true;
+            curtain.enabled = true;
+            isSetCard = true;
         }
 
 
     }
 
-    private void CreateSelectCard()
+    private bool CreateSelectCard()
     {
         if (enemyTurnDrawCard > 0)
         {
@@ -113,10 +114,11 @@ public class CardSelect : MonoBehaviour
                 obj.isSelectTime = true;
                 obj.SelectScale();
                 CreateSelectText(i);
-               
             }
-            enemyTurnDrawCard--;
+            return true;
         }
+
+        return false;
     }
 
     private void CreateSelectText(int i)
@@ -125,8 +127,6 @@ public class CardSelect : MonoBehaviour
         CardParameterData data = panelList[i].GetComponentInChildren<BaseCard>().GetCardParameter();
         text.text= cardAbilityTable.CardAbilityList[data.cardRarity].CardAbilities[data.cardAbility].explation;
     }
-
-
 
 
     private void DestroySelectCard()
@@ -140,32 +140,37 @@ public class CardSelect : MonoBehaviour
                 Destroy(selectCard.gameObject);
             }
         }
+        panelCount = 0;
     }
 
     private bool CheckSelectCard()
     {
-        for (int i = 0; i < panelList.Count; i++)
+        if(enemyTurnDrawCard>=0)
         {
-            BaseCard selectCard= panelList[i].GetComponentInChildren<BaseCard>();
-            if (selectCard.isSelect)
+            for (int i = 0; i < panelList.Count; i++)
             {
-                selectCard.isSelectTime = false;
-                selectCard.HandScale();
-                cardManager.AddHands(selectCard);
-                DestroySelectCard();
-                return false;
+                BaseCard selectCard = panelList[i].GetComponentInChildren<BaseCard>();
+                if (selectCard.isSelect&&selectCard)
+                {
+                    selectCard.isSelectTime = false;
+                    selectCard.HandScale();
+                    cardManager.AddHands(selectCard);
+                    DestroySelectCard();
+                    enemyTurnDrawCard--;
+                    return false;
+                }
             }
         }
 
         return true;
     }
 
-    private void SetPanelPos(int i)
+    private void SetPanelPos(int i,bool enable)
     {
         setTimer -= Time.deltaTime;
         if (setTimer < 0)
         {
-            panelList[i].GetComponent<SelectPanel>().isSelectTurn = true;
+            panelList[i].GetComponent<SelectPanel>().isSelectTurn = enable;
             panelCount++;
             setTimer = SET_TIME;
         }

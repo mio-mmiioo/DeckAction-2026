@@ -198,8 +198,8 @@ public class CardManager : MonoBehaviour
 
     public void AddCardTypeSet(CardType cardType)
     {
-        BaseCard obj = cardCreator.AddCardTypeSet(cardType);
-        AddHands(obj);
+        //BaseCard obj = cardCreator.AddCardTypeSet(cardType);
+        //AddHands(obj);
     }
 
 }

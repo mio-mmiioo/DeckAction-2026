@@ -65,7 +65,7 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
 
     void Awake()
     {
-        
+        localScale = transform.localScale;
     }
 
     /// <summary>
@@ -90,7 +90,6 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
         isEnemyTurnStart = false;
         isTurnStart = false;
         Debug.Log("BaseCard OK");// 確認用ログ
-        localScale = transform.localScale;
         turnManager = FindAnyObjectByType<TurnManager>();
         cardOut = GetComponent<CardOut>();
         //タグで説明欄を検索して取得する
@@ -177,7 +176,7 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
                 transform.SetAsLastSibling();
             }
 
-            if (cardEffectExplainer)
+            if (cardEffectExplainer&&!isSelectTime)
             {
                 //マウスを乗せたとき、説明欄に情報を送る
                 cardEffectExplainer.SetCardParameter(cardParameterData);
