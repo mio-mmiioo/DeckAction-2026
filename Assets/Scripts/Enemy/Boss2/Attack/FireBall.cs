@@ -3,17 +3,10 @@ using UnityEngine;
 
 public class FireBall : MonoBehaviour
 {
-    [Tooltip("追跡時間")]
-    [SerializeField] private float chaseTime = 2.0f;
-
-    [Tooltip("移動速度")]
-    [SerializeField] private float moveSpeed = 0.01f;
-
-    [Tooltip("回転速度、値が小さいほど大きくカーブします")]
-    [SerializeField] private float rotateSpeed = 180.0f;
-
-    [Tooltip("数値が大きいほどプレイヤーの足元を狙います")]
-    [SerializeField] private float offsetY = 0.32f;
+    private float chaseTime = 2.0f; // 追跡時間
+    private float moveSpeed = 0.01f; // 移動速度
+    private float rotateSpeed = 180.0f; // 回転速度
+    private float offsetY = 0.32f; // プレイヤーを狙う時のyの補正値
 
     private Rigidbody2D rb;
     private Vector2 moveDirection; // 移動方向

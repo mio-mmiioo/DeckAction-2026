@@ -12,6 +12,8 @@ public class Boss2StateMove : IBoss2State
 
     private const float ATTACK_INTERVAL_TIME = 0.0f; // 攻撃に間隔を持たせたい場合は使用する
     private float attackIntervalTimer;
+    private const int ATTACK_PATTERN_COUNT = 3;
+    private bool isFirstAttack = true;
 
     /// <summary>
     /// 敵を設定
@@ -28,6 +30,11 @@ public class Boss2StateMove : IBoss2State
     {
         boss2Float.Init(boss2.transform.position);
         attackIntervalTimer = ATTACK_INTERVAL_TIME;
+        if (isFirstAttack == true)
+        {
+            attackIntervalTimer = 2.0f;
+        }
+        //isFirstAttack = true;
     }
 
     public void Update()
@@ -38,21 +45,28 @@ public class Boss2StateMove : IBoss2State
         {
             attackIntervalTimer -= Time.deltaTime;
             // 攻撃インターバルと残り時間が満たしている場合、攻撃をする
-            //if (attackIntervalTimer <= 0.0f && boss2.IsAttackTimeRemaining() == true)
-            //{
-            //    Debug.Log("ボス2が攻撃を選択");
-            //    int randomNumber = Random.Range(0, 2);
-            //    if (randomNumber == 0)
-            //    {
-            //        Debug.Log("ボス2が攻撃1を開始");
-            //        boss2.Attack1();
-            //    }
-            //    if (randomNumber == 1)
-            //    {
-            //        boss2.Attack3();
-            //        Debug.Log("ボス2が攻撃3を開始");
-            //    }
-            //}
+            if (attackIntervalTimer <= 0.0f && boss2.IsAttackTimeRemaining() == true)
+            {
+                Debug.Log("ボス2が攻撃を選択");
+                int randomNumber = Random.Range(0, ATTACK_PATTERN_COUNT);
+                if (isFirstAttack == true)
+                {
+                    randomNumber = 1;
+                    isFirstAttack = false;
+                }
+                if (randomNumber == 0)
+                {
+                    boss2.Attack1();
+                }
+                if (randomNumber == 1)
+                {
+                    boss2.Attack2();
+                }
+                if (randomNumber == 2)
+                {
+                    boss2.Attack3();
+                }
+            }
 
             if (Keyboard.current.nKey.wasPressedThisFrame)
             {
