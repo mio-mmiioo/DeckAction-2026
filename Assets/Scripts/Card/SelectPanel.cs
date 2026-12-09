@@ -1,7 +1,8 @@
 using UnityEngine;
-using static UnityEditor.PlayerSettings;
+using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
-public class SelectPanel : MonoBehaviour
+public class SelectPanel : MonoBehaviour,IPointerClickHandler
 {
     [HideInInspector] public bool isSelectTurn;
 
@@ -9,10 +10,16 @@ public class SelectPanel : MonoBehaviour
 
     private float panelHeight;
 
+    private RectTransform rectTransform;
+
+    private float fallSpeed;
+
     void Start()
     {
-        originPos = this.transform.position;
-        panelHeight = 230;
+        panelHeight = 70;
+        rectTransform = GetComponent<RectTransform>();
+        originPos = rectTransform.position;
+        fallSpeed =2500;
     }
 
     
@@ -30,21 +37,32 @@ public class SelectPanel : MonoBehaviour
 
     private void FallPane()
     {
-        if (this.transform.position.y > panelHeight)
+        Vector2 pos= rectTransform.anchoredPosition;
+
+        if (pos.y > panelHeight)
         {
-            Vector3 pos = this.transform.position;
-            this.transform.position = new Vector3(pos.x, pos.y - 3, pos.z);
+            pos.y = pos.y - (fallSpeed * Time.deltaTime);
         }
 
-        if(this.transform.position.y < panelHeight)
+        if(pos.y < panelHeight)
         {
-            Vector3 pos = this.transform.position;
-            this.transform.position = new Vector3(pos.x, panelHeight, pos.z);
+            pos.y = panelHeight;
         }
+
+        rectTransform.anchoredPosition = pos;
     }
 
     private void ResetPos()
     {
-        this.transform.position = originPos;
+        rectTransform.position= originPos;
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        BaseCard baseCard = GetComponentInChildren<BaseCard>();
+        if(baseCard)
+        {
+            baseCard.isSelect = true;
+        }
     }
 }
