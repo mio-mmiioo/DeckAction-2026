@@ -62,10 +62,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ade1e152ad3c674389f733b3add5dcb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FireBall
-  chaseTime: 5
-  moveSpeed: 500
-  rotateSpeed: 120
-  offsetY: 0.32
+  tileCount: 2
+  tileSize: 0.64
+  firePrefab: {fileID: 1024560051669170708, guid: f2e676ae79b9e0041a5dd2f2ab19b2e0, type: 3}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!114 &3398280728973075443
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -85,6 +85,17 @@ public class Boss2StateMove : IBoss2State
                 boss2.Attack6();
             }
         }
+        else
+        {
+            // ターンが切り替わった瞬間に攻撃を消す
+            if (attackTurn.GetIsChangeTurn() == true)
+            {
+                Debug.Log("火の玉を消した");
+                // 生き残りの火の玉をすべて消す
+                FireBallManager fireBallManager = boss2.GetComponentInChildren<FireBallManager>();
+                fireBallManager.DestroyFireBall();
+            }
+        }
     }
 
     public void Exit()

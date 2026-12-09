@@ -158,4 +158,27 @@ public class FireBallManager : MonoBehaviour
     {
         fireBalls.Remove(fireBall);
     }
+
+    public int GetFireBallCount()
+    {
+        return fireBalls.Count;
+    }
+
+    public void DestroyFireBall()
+    {
+        if (fireBalls.Count <= 0)
+        {
+            return;
+        }
+
+        while (true)
+        {
+            Destroy(fireBalls[0]);
+            if (fireBalls.Count == 0)
+            {
+                break;
+            }
+        }
+
+    }
 }
