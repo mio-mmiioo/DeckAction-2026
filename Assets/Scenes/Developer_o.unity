@@ -1608,7 +1608,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurnManager
   playerTurnTime: 20
-  enemyTurnTime: 20
+  enemyTurnTime: 500
 --- !u!114 &418631691
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2870,7 +2870,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 544924ffde00e8344a1618a06fa67fcc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharaSetAttackTurn
-  isAttackTurn: 0
 --- !u!114 &1383645162
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3174,7 +3173,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 544924ffde00e8344a1618a06fa67fcc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharaSetAttackTurn
-  isAttackTurn: 0
 --- !u!114 &1405169778
 MonoBehaviour:
   m_ObjectHideFlags: 0
