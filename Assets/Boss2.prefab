@@ -410,7 +410,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 544924ffde00e8344a1618a06fa67fcc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharaSetAttackTurn
-  isAttackTurn: 0
 --- !u!114 &6188536534581557582
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -423,7 +422,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d3430c84b1d91048b03a5db8bc9509b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss2Float
-  afterImagePrefab: {fileID: 8360593422998305051, guid: 3850476e52044224882878be56c544bd, type: 3}
+  afterImagePrefab: {fileID: 7327284554109232333, guid: e48d5c175a863bc4ab3c5e696b778574, type: 3}
   afterImageInterval: 0.05
   floatHeight: 0.3
   floatWidth: 0.2

@@ -161,6 +161,6 @@ public class Boss2Float : MonoBehaviour
     {
         SpriteRenderer original = GetComponent<SpriteRenderer>();
         GameObject obj = Instantiate(afterImagePrefab);
-        obj.GetComponent<Boss2FadeImage>().Init(original);
+        obj.GetComponent<FadeImage>().Init(original);
     }
 }

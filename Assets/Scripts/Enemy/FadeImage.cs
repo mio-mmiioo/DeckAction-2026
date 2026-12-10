@@ -1,7 +1,7 @@
-using System.Collections;
 using UnityEngine;
+using System.Collections;
 
-public class Boss2FadeImage : MonoBehaviour
+public class FadeImage : MonoBehaviour
 {
     [Tooltip("フェードアウトする時間")]
     [SerializeField] private float fadeTime = 0.3f;
@@ -38,7 +38,7 @@ public class Boss2FadeImage : MonoBehaviour
     {
         Color color = sr.color;
         float timer = 0.0f;
-        while(timer < fadeTime)
+        while (timer < fadeTime)
         {
             timer += Time.deltaTime;
             color.a = Mathf.Lerp(initialAlpha, 0.0f, timer / fadeTime);
