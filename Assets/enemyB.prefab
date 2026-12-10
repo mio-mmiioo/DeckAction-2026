@@ -238,6 +238,7 @@ GameObject:
   - component: {fileID: 2548726601810120818}
   - component: {fileID: 1511840703884551539}
   - component: {fileID: 8456626700541708807}
+  - component: {fileID: 8703501744373313136}
   - component: {fileID: 4733073210850983993}
   - component: {fileID: 8075215425237060437}
   - component: {fileID: 2422512490891821892}
@@ -346,6 +347,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60b9d12f6a7312a4d9e95e6e722bcd75, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharaColor
+--- !u!114 &8703501744373313136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8323969748718769506}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e7ac86093c6f1742949fdaab08ee01b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCheckFlipX
 --- !u!212 &4733073210850983993
 SpriteRenderer:
   serializedVersion: 2
