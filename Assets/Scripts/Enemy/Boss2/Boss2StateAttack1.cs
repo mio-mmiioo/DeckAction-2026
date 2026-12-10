@@ -36,7 +36,6 @@ public class Boss2StateAttack1 : IBoss2State
         Vector3 targetPosition = new Vector3(GetDirection() * ENTRY_TARGET_X, boss2.transform.position.y, 0.0f);
         Vector3 startPosition = new Vector3((GetDirection() * -1.0f) * ENTRY_START_X, boss2.transform.position.y, 0.0f);
         boss2Float.Move1(targetPosition, startPosition);
-
     }
 
     public void Update()
@@ -52,7 +51,7 @@ public class Boss2StateAttack1 : IBoss2State
     }
 
     /// <summary>
-    /// 現在地をもとに向かう方向を取得する
+    /// 現在地をもとに、向かう方向を取得する
     /// </summary>
     /// <returns>xが正の場合、負の値-1.0fを返す</returns>
     private float GetDirection()

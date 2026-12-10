@@ -27,9 +27,9 @@ public class Boss2StateAttack4 : IBoss2State
 
     public void Entry()
     {
-        Boss2CreateEnemy create = boss2Attack.GetComponent<Boss2CreateEnemy>();
-        create.CreateEnemyB(boss2.transform.position + offset1, boss2.transform.parent);
-        create.CreateEnemyB(boss2.transform.position + offset2, boss2.transform.parent);
+        Boss2EnemyManager manager = boss2Attack.GetComponent<Boss2EnemyManager>();
+        manager.CreateEnemyB(boss2.transform.position + offset1);
+        manager.CreateEnemyB(boss2.transform.position + offset2);
         timer = WAIT_TIME;
     }
 
