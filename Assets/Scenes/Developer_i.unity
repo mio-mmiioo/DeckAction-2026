@@ -464,7 +464,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
-  m_sharedMaterial: {fileID: 8794037331241161812, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
+  m_sharedMaterial: {fileID: 4338850570578586441, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -667,7 +667,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 544924ffde00e8344a1618a06fa67fcc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharaSetAttackTurn
-  isAttackTurn: 0
 --- !u!114 &152249663
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -836,7 +835,7 @@ GameObject:
   - component: {fileID: 293592269}
   m_Layer: 6
   m_Name: Ground1
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1568,7 +1567,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 544924ffde00e8344a1618a06fa67fcc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharaSetAttackTurn
-  isAttackTurn: 0
 --- !u!114 &467050457
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2340,7 +2338,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
-  m_sharedMaterial: {fileID: 8794037331241161812, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
+  m_sharedMaterial: {fileID: 4338850570578586441, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5392,7 +5390,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
-  m_sharedMaterial: {fileID: 8794037331241161812, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
+  m_sharedMaterial: {fileID: 4338850570578586441, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

@@ -15,6 +15,7 @@ TagManager:
   - PlayerTurn_UI
   - GameManager_UI
   - Ground
+  - Tutorial
   layers:
   - Default
   - TransparentFX
