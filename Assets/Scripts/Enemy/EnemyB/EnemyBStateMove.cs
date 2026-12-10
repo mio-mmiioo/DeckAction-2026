@@ -27,6 +27,10 @@ public class EnemyBStateMove : IEnemyBState
 
     public void Update()
     {
+        if (attackTurn.GetIsAttackTurn() == true)
+        {
+            enemyB.Attack1();
+        }
         // 上下の揺れ
         float y = Mathf.Sin(Time.time * MOVE_SPEED) * FLOAT_HEIGHT;
         float x = Mathf.Sin(Time.time * MOVE_SPEED * HORIZONTAL_SPEED_FACTOR) * FLOAT_WIDTH;

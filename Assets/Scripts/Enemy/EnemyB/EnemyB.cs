@@ -14,4 +14,9 @@ public class EnemyB : MonoBehaviour
     {
         stateContext.ChangeState(ENEMY_B_STATE.E_B_STATE_MOVE);
     }
+
+    public void Attack1()
+    {
+        stateContext.ChangeState(ENEMY_B_STATE.E_B_STATE_ATTACK1);
+    }
 }

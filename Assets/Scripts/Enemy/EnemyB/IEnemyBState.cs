@@ -17,5 +17,6 @@ public interface IEnemyBState
 public enum ENEMY_B_STATE
 {
     E_B_STATE_MOVE,
+    E_B_STATE_ATTACK1,
     MAX_E_B_STATE
 }

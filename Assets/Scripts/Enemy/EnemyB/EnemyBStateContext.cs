@@ -20,7 +20,8 @@ public class EnemyBStateContext : MonoBehaviour
 
         Dictionary<ENEMY_B_STATE, IEnemyBState> table = new()
         {
-            { ENEMY_B_STATE.E_B_STATE_MOVE, new EnemyBStateMove(enemyB) }
+            { ENEMY_B_STATE.E_B_STATE_MOVE, new EnemyBStateMove(enemyB) },
+            { ENEMY_B_STATE.E_B_STATE_ATTACK1, new EnemyBStateAttack1(enemyB) }
         };
         stateTable = table;
 
