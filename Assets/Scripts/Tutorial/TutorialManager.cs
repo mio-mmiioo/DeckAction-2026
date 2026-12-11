@@ -18,6 +18,8 @@ public class TutorialManager : MonoBehaviour
     [SerializeField]
     [Tooltip("チュートリアル用の説明文")] private TextMeshProUGUI tutorialText;
     [SerializeField]
+    [Tooltip("チュートリアルのページ番号表記")] private TextMeshProUGUI tutorialPage;
+    [SerializeField]
     [Tooltip("チュートリアル用の画像")] private Image tutorialImage;
      
 
@@ -33,21 +35,24 @@ public class TutorialManager : MonoBehaviour
 
     void Start()
     {
-        tutorialText = GetComponentInChildren<TextMeshProUGUI>();
         tutorialCurtain = GetComponent<Image>();
         SetPlayMode();
+        currentPage = 0;
+        prevPage = 0;
     }
 
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.G))
         {
+            isEnemyTutorial = true;
             SetTutorialMode();
         }
 
         if (Input.GetKeyDown(KeyCode.H))
         {
-            SetTutorialMode();
+            isEnemyTutorial = false;
+            SetPlayMode();
         }
 
 
@@ -85,7 +90,7 @@ public class TutorialManager : MonoBehaviour
 
     private void SetData(int i)
     {
-        if(isEnemyTutorial)
+        if(isEnemyTutorial&&i< tutorialData.enemyTutorialDatas.Count)
         {
             SetImage(tutorialData.enemyTutorialDatas[i].image);
             SetText(tutorialData.enemyTutorialDatas[i].Text);
@@ -121,7 +126,7 @@ public class TutorialManager : MonoBehaviour
             text.enabled = true;
         }
 
-        
+        SetData(currentPage);
 
     }
 
@@ -146,7 +151,7 @@ public class TutorialManager : MonoBehaviour
 
         foreach (TextMeshProUGUI text in texts)
         {
-            text.enabled = true;
+            text.enabled = false;
         }
 
     }
@@ -158,7 +163,7 @@ public class TutorialManager : MonoBehaviour
     {
         if(isEnemyTutorial)
         {
-            if(tutorialData.enemyTutorialDatas.Count>currentPage)
+            if(tutorialData.enemyTutorialDatas.Count>=currentPage)
             {
                 currentPage++;
                 SetData(currentPage);
