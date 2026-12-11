@@ -1,0 +1,18 @@
+using UnityEngine;
+
+public interface IBoss4P2State
+{
+    BOSS_4P2_STATE state { get; }
+    void Entry();
+    void Update();
+    void Exit();
+}
+
+/// <summary>
+/// ボス4第二形態の状態
+/// </summary>
+public enum BOSS_4P2_STATE
+{
+    B_4P2_STATE_MOVE,
+    MAX_B_4P2_STATE
+}
