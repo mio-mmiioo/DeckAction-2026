@@ -13,7 +13,7 @@ public class Boss4StateContext : MonoBehaviour
         // 初期化されている場合は戻る
         if (stateTable != null)
         {
-            Debug.Log("ボス2のステートの初期化がすでに行われている");
+            Debug.Log("ボス4のステートの初期化がすでに行われている");
             return;
         }
 

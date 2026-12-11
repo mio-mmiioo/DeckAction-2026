@@ -12,7 +12,7 @@ public class Boss4StateMove : IBoss4State
     /// <summary>
     /// 敵を設定
     /// </summary>
-    /// <param name="e">Boss2</param>
+    /// <param name="e">Boss4</param>
     public Boss4StateMove(Boss4 e)
     {
         boss4 = e;
