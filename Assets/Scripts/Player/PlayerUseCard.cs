@@ -52,6 +52,8 @@ public class PlayerUseCard : MonoBehaviour
 
     private int usedCard;//このターンに使ったカードの枚数
 
+    private Animator animator;
+
     void Start()
     {
         playerAttackType = GetComponent<PlayerAttackType>();
@@ -60,6 +62,7 @@ public class PlayerUseCard : MonoBehaviour
         charaHp = GetComponent<CharaHp>();
         attackTarget = GetComponent<AttackTarget>();
         charaSetAttackTurn = GetComponent<CharaSetAttackTurn>();
+        animator = GetComponent<Animator>();
 
         currentCombo = 0;
         nextStamina = 0;
@@ -103,6 +106,8 @@ public class PlayerUseCard : MonoBehaviour
                         attackTarget.GetTargetHP().TakeDamage(CalculationPower());
 
                     comboCount.SetComboCount(currentCombo);
+
+                    AnimationPlay(cardParameterData.cardType, currentCombo);
 
                     nextStamina = 0;
 
@@ -167,6 +172,18 @@ public class PlayerUseCard : MonoBehaviour
         comboCount.SetComboCount(0);
     }
     
+    private void AnimationPlay(int cardType,int combo)
+    {
+        if(cardType==(int)CardType.PHYSICAL)
+        {
+            animator.SetTrigger("Attack");
+        }
+        else if(cardType==(int)CardType.MAGIC)
+        {
+            animator.SetTrigger("Magic");
+        }
+
+    }
 
 
 }
