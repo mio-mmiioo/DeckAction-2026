@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.Mathematics;
 using UnityEngine;
 
 public class Boss2Float : MonoBehaviour
@@ -149,7 +150,7 @@ public class Boss2Float : MonoBehaviour
     /// 移動処理がIdleか否かを返す
     /// </summary>
     /// <returns>Idleならtrue</returns>
-    public bool IsGetIdleMove()
+    public bool GetIsIdleMove()
     {
         return isIdleMove;
     }

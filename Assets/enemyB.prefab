@@ -234,11 +234,11 @@ GameObject:
   - component: {fileID: 3364334482586323492}
   - component: {fileID: 6523044582968040843}
   - component: {fileID: 9214796736519019517}
-  - component: {fileID: 5437342009680072197}
   - component: {fileID: 2548726601810120818}
   - component: {fileID: 1511840703884551539}
   - component: {fileID: 8456626700541708807}
   - component: {fileID: 8703501744373313136}
+  - component: {fileID: 1896431803128896800}
   - component: {fileID: 4733073210850983993}
   - component: {fileID: 8075215425237060437}
   - component: {fileID: 2422512490891821892}
@@ -291,22 +291,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c61f3adb3d642094788c6b3ee6c1316a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyB
---- !u!114 &5437342009680072197
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8323969748718769506}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a618b0fbcd9e0db439fec503df2b9f6a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyBFloat
-  floatHeight: 0.3
-  floatWidth: 0.2
-  moveSpeed: 1.5
-  horizontalSpeedFactor: 0.7
 --- !u!114 &2548726601810120818
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -359,6 +343,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e7ac86093c6f1742949fdaab08ee01b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCheckFlipX
+  isRight: 0
+--- !u!114 &1896431803128896800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8323969748718769506}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b79b6569047baf44b3706e00734258a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyFloat
+  afterImagePrefab: {fileID: 7327284554109232333, guid: e48d5c175a863bc4ab3c5e696b778574, type: 3}
+  afterImageInterval: 0.05
+  floatHeight: 0.3
+  floatWidth: 0.2
+  moveSpeed: 1.5
+  horizontalSpeedFactor: 0.7
+  moveTime: 3
+  moveFloatHeight: 1
 --- !u!212 &4733073210850983993
 SpriteRenderer:
   serializedVersion: 2

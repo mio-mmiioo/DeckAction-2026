@@ -54,10 +54,10 @@ public class Boss2StateAttack1 : IBoss2State
     /// 現在地をもとに、向かう方向を取得する
     /// </summary>
     /// <returns>xが正の場合、負の値-1.0fを返す</returns>
-    private float GetDirection()
+    public float GetDirection()
     {
         float direction = 0.0f;
-        if(boss2.transform.position.x > 0.0f)
+        if (boss2.transform.position.x > 0.0f)
         {
             direction = -1.0f;
         }

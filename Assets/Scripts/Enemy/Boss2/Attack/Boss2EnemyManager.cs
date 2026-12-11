@@ -6,13 +6,26 @@ public class Boss2EnemyManager : MonoBehaviour
     [Tooltip("EnemyBのプレハブを設定してください")]
     [SerializeField] private GameObject enemyBPrefab;
 
+    [Header("敵の生成位置")]
+    [SerializeField] private Vector3 createPos1 = new Vector3( 1.0f,  1.0f, 1.0f);
+    [SerializeField] private Vector3 createPos2 = new Vector3(-1.0f, -1.0f, 1.0f);
+    [SerializeField] private Vector3 target1 = new Vector3(6.0f, 3.0f, 0.0f);
+    [SerializeField] private Vector3 target2;
+
     private List<GameObject> enemies = new List<GameObject>(); // 生成した敵を管理する
 
-    public void CreateEnemyB(Vector3 position)
+    public void CreateEnemyB()
     {
         Transform parent = GetComponentInParent<Boss2>().transform.parent;
-        GameObject obj = Instantiate(enemyBPrefab, position, Quaternion.identity, parent);
+        GameObject obj = Instantiate(enemyBPrefab, transform.parent.position + createPos1, Quaternion.identity, parent);
         enemies.Add(obj);
+        obj = Instantiate(enemyBPrefab, transform.parent.position + createPos2, Quaternion.identity, parent);
+        enemies.Add(obj);
+    }
+
+    public void MoveEnemyB()
+    {
+        enemies[0].GetComponent<EnemyFloat>().Move1(target1, enemies[0].transform.position);
     }
 
     /// <summary>
@@ -33,5 +46,16 @@ public class Boss2EnemyManager : MonoBehaviour
                 break;
             }
         }
+    }
+
+    public bool GetIsEndEnemyMove()
+    {
+        bool ret = false;
+        if (enemies[0].GetComponent<EnemyFloat>().GetIsIdleMove() == true)
+        {
+            ret = true;
+        }
+
+        return ret;
     }
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class Boss2StateAttack4 : IBoss2State
@@ -9,11 +10,19 @@ public class Boss2StateAttack4 : IBoss2State
     public BOSS_2_STATE state => BOSS_2_STATE.B_2_STATE_ATTACK_4;
 
     private GameObject boss2Attack;
-    private Vector3 offset1 = new Vector3(-2.0f, -2.0f, 0.0f);
-    private Vector3 offset2 = new Vector3(-2.5f, -2.5f, 0.0f);
+    private Boss2Float boss2Float;
+    private Vector3 targetPosition;
+
+    private float START_X = 0.0f;
+    private float START_Y = 0.0f;
+
+    private float END_X = 4.0f;
+    private float END_Y = 2.3f;
 
     private const float WAIT_TIME = 2.0f; // 生成後の待ち時間
     private float timer = 0.0f; // タイマー
+    private bool isCreateEnemy = false; // 敵を生成した場合true
+    private float direction; // 移動方向
 
     /// <summary>
     /// 敵を設定
@@ -23,22 +32,43 @@ public class Boss2StateAttack4 : IBoss2State
     {
         boss2 = e;
         boss2Attack = GameObject.Find("Boss2Attack");
+        boss2Float = boss2.GetComponent<Boss2Float>();
     }
 
     public void Entry()
     {
-        Boss2EnemyManager manager = boss2Attack.GetComponent<Boss2EnemyManager>();
-        manager.CreateEnemyB(boss2.transform.position + offset1);
-        manager.CreateEnemyB(boss2.transform.position + offset2);
+        if (boss2.transform.position.x > 0.0f)
+        {
+            direction = -1.0f;
+        }
+        else
+        {
+            direction = 1.0f;
+        }
+        targetPosition = new Vector3(direction * START_X, START_Y, 0.0f);
+        boss2Float.Move1(targetPosition, boss2.transform.position);
         timer = WAIT_TIME;
     }
 
     public void Update()
     {
-        timer -= Time.deltaTime;
-        if (timer <= 0.0f)
+        if (boss2Float.GetIsIdleMove() == true)
         {
-            boss2.Move();
+            if (isCreateEnemy == false)
+            {
+                Boss2EnemyManager manager = boss2Attack.GetComponent<Boss2EnemyManager>();
+                manager.CreateEnemyB();
+                isCreateEnemy = true;
+                targetPosition = new Vector3(direction * END_X, END_Y, 0.0f);
+                boss2Float.Move1(targetPosition, boss2.transform.position);
+            }
+
+
+            timer -= Time.deltaTime;
+            if (timer <= 0.0f)
+            {
+                boss2.Move();
+            }
         }
     }
 

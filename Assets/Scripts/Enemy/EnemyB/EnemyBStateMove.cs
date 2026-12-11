@@ -7,18 +7,18 @@ public class EnemyBStateMove : IEnemyBState
     public ENEMY_B_STATE state => ENEMY_B_STATE.E_B_STATE_MOVE;
 
     private CharaSetAttackTurn attackTurn; // ターン管理
-    private EnemyBFloat enemyBFloat;
+    private EnemyFloat enemyFloat;
 
     public EnemyBStateMove(EnemyB e)
     {
         enemyB = e;
         attackTurn = e.GetComponent<CharaSetAttackTurn>();
-        enemyBFloat = e.GetComponent<EnemyBFloat>();
+        enemyFloat = e.GetComponent<EnemyFloat>();
     }
 
     public void Entry()
     {
-        enemyBFloat.SetStartPosition(enemyB.transform.position);
+        enemyFloat.SetStartPosition(enemyB.transform.position);
     }
 
     public void Update()

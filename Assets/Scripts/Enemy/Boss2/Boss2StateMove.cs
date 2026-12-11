@@ -12,7 +12,7 @@ public class Boss2StateMove : IBoss2State
 
     private const float ATTACK_INTERVAL_TIME = 0.0f; // 攻撃に間隔を持たせたい場合は使用する
     private float attackIntervalTimer;
-    private const int ATTACK_PATTERN_COUNT = 3;
+    private const int ATTACK_PATTERN_COUNT = 4; // 攻撃の種類の数
     private bool isFirstAttack = true;
 
     /// <summary>
@@ -34,7 +34,6 @@ public class Boss2StateMove : IBoss2State
         {
             attackIntervalTimer = 2.0f;
         }
-        //isFirstAttack = true;
     }
 
     public void Update()
@@ -51,7 +50,7 @@ public class Boss2StateMove : IBoss2State
                 int randomNumber = Random.Range(0, ATTACK_PATTERN_COUNT);
                 if (isFirstAttack == true)
                 {
-                    randomNumber = 1;
+                    randomNumber = 3;
                     isFirstAttack = false;
                 }
                 if (randomNumber == 0)
@@ -65,6 +64,10 @@ public class Boss2StateMove : IBoss2State
                 if (randomNumber == 2)
                 {
                     boss2.Attack3();
+                }
+                if (randomNumber == 3)
+                {
+                    boss2.Attack4();
                 }
             }
 

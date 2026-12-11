@@ -6,7 +6,7 @@ public class EnemyBStateAttack1 : IEnemyBState
     public ENEMY_B_STATE state => ENEMY_B_STATE.E_B_STATE_ATTACK1;
 
     private GameObject enemyBAttack;
-    private EnemyBFloat enemyBFloat;
+    private EnemyFloat enemyFloat;
     private const float CHANGE_TIME = 2.0f;
     private float timer;
 
@@ -14,13 +14,13 @@ public class EnemyBStateAttack1 : IEnemyBState
     {
         enemyB = e;
         enemyBAttack = GameObject.Find("EnemyBAttack");
-        enemyBFloat = e.GetComponent<EnemyBFloat>();
+        enemyFloat = e.GetComponent<EnemyFloat>();
         timer = CHANGE_TIME;
     }
 
     public void Entry()
     {
-        enemyBFloat.SetStartPosition(enemyB.transform.position);
+        enemyFloat.SetStartPosition(enemyB.transform.position);
         enemyBAttack.GetComponent<MagicBulletManager>().CreateMagicBullet1();
         timer = CHANGE_TIME;
     }
