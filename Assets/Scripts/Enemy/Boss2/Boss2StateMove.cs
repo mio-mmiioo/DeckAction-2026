@@ -7,7 +7,7 @@ public class Boss2StateMove : IBoss2State
     public BOSS_2_STATE state => BOSS_2_STATE.B_2_STATE_MOVE;
 
 
-    private Boss2Float boss2Float;
+    private EnemyFloat boss2Float;
     private CharaSetAttackTurn attackTurn; // ターン管理
 
     private const float ATTACK_INTERVAL_TIME = 0.0f; // 攻撃に間隔を持たせたい場合は使用する
@@ -23,12 +23,12 @@ public class Boss2StateMove : IBoss2State
     {
         boss2 = e;
         attackTurn = e.GetComponent<CharaSetAttackTurn>();
-        boss2Float = e.GetComponent<Boss2Float>();
+        boss2Float = e.GetComponent<EnemyFloat>();
     }
 
     public void Entry()
     {
-        boss2Float.Init(boss2.transform.position);
+        boss2Float.SetStartPosition(boss2.transform.position);
         attackIntervalTimer = ATTACK_INTERVAL_TIME;
         if (isFirstAttack == true)
         {

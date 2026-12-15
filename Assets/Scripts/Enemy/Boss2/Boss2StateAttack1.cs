@@ -7,7 +7,7 @@ public class Boss2StateAttack1 : IBoss2State
     public BOSS_2_STATE state => BOSS_2_STATE.B_2_STATE_ATTACK_1;
 
     private GameObject boss2Attack;
-    private Boss2Float boss2Float;
+    private EnemyFloat boss2Float;
 
     // 最初の移動
     private const float ENTRY_TARGET_X = 4.0f; // 移動後のx座標
@@ -25,13 +25,13 @@ public class Boss2StateAttack1 : IBoss2State
     {
         boss2 = e;
         boss2Attack = GameObject.Find("Boss2Attack");
-        boss2Float = boss2.GetComponent<Boss2Float>();
+        boss2Float = boss2.GetComponent<EnemyFloat>();
     }
 
     public void Entry()
     {
         boss2Attack.GetComponent<SwordManager>().CreateSword();
-        boss2Float.Init(boss2.transform.position);
+        boss2Float.SetStartPosition(boss2.transform.position);
 
         Vector3 targetPosition = new Vector3(GetDirection() * ENTRY_TARGET_X, boss2.transform.position.y, 0.0f);
         Vector3 startPosition = new Vector3((GetDirection() * -1.0f) * ENTRY_START_X, boss2.transform.position.y, 0.0f);

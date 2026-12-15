@@ -10,22 +10,24 @@ public class Boss2EnemyManager : MonoBehaviour
     [SerializeField] private Vector3 createPos1 = new Vector3( 1.0f,  1.0f, 1.0f);
     [SerializeField] private Vector3 createPos2 = new Vector3(-1.0f, -1.0f, 1.0f);
     [SerializeField] private Vector3 target1 = new Vector3(6.0f, 3.0f, 0.0f);
-    [SerializeField] private Vector3 target2;
+    [SerializeField] private Vector3 target2 = new Vector3(-6.0f, 3.0f, 0.0f);
 
     private List<GameObject> enemies = new List<GameObject>(); // 生成した敵を管理する
 
     public void CreateEnemyB()
     {
-        Transform parent = GetComponentInParent<Boss2>().transform.parent;
-        GameObject obj = Instantiate(enemyBPrefab, transform.parent.position + createPos1, Quaternion.identity, parent);
+        //Transform parent = GetComponentInParent<Boss2>().transform.parent;
+        GameObject obj = Instantiate(enemyBPrefab, transform.parent.position + createPos1, Quaternion.identity);
         enemies.Add(obj);
-        obj = Instantiate(enemyBPrefab, transform.parent.position + createPos2, Quaternion.identity, parent);
+        obj = Instantiate(enemyBPrefab, transform.parent.position + createPos2, Quaternion.identity);
         enemies.Add(obj);
+        Debug.Log("enemies.Count:" + enemies.Count);
     }
 
     public void MoveEnemyB()
     {
-        enemies[0].GetComponent<EnemyFloat>().Move1(target1, enemies[0].transform.position);
+        enemies[1].GetComponent<EnemyFloat>().Move3(target1, enemies[0].transform.position);
+        enemies[0].GetComponent<EnemyFloat>().Move3(target2, enemies[1].transform.position);
     }
 
     /// <summary>

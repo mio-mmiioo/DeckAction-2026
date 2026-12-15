@@ -20,9 +20,7 @@ public class EnemyBStateAttack1 : IEnemyBState
 
     public void Entry()
     {
-        enemyFloat.SetStartPosition(enemyB.transform.position);
-        enemyBAttack.GetComponent<MagicBulletManager>().CreateMagicBullet1();
-        timer = CHANGE_TIME;
+        Attack();
     }
 
     public void Update()
@@ -30,11 +28,18 @@ public class EnemyBStateAttack1 : IEnemyBState
         timer -= Time.deltaTime;
         if (timer <= 0.0f)
         {
-            enemyB.Move();
+            Attack();
         }
     }
 
     public void Exit()
     {
+    }
+
+    private void Attack()
+    {
+        enemyFloat.SetStartPosition(enemyB.transform.position);
+        enemyBAttack.GetComponent<MagicBulletManager>().CreateMagicBullet1();
+        timer += CHANGE_TIME;
     }
 }
