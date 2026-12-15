@@ -9,6 +9,14 @@ using UnityEngine.UI;
 
 public class TutorialManager : MonoBehaviour
 {
+    public enum TUTORIAL_TYPE
+    { 
+        ENEMY_TUTORIAL,
+        PLAYER_TUTORAL,
+        MAX_TUTORIAL
+    }
+
+
     [SerializeField]
     [Tooltip("エネミーのチュートリアルの説明枚数")]private int enemyTutorialPage;
     [SerializeField]
@@ -46,7 +54,7 @@ public class TutorialManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.G))
         {
             isEnemyTutorial = true;
-            SetTutorialMode();
+            SetTutorialMode(TUTORIAL_TYPE.ENEMY_TUTORIAL);
         }
 
         if (Input.GetKeyDown(KeyCode.H))
@@ -72,6 +80,17 @@ public class TutorialManager : MonoBehaviour
         tutorialImage.sprite = sp;
     }
 
+    private void SetPage(int current,int max)
+    {
+        current += 1;
+        string cu = current.ToString();
+        string maxPage = max.ToString();
+
+        string page = cu + "/" + maxPage;
+
+        tutorialPage.text = page;
+    }
+
     /// <summary>
     /// ボタンを押された時の処理
     /// </summary>
@@ -94,22 +113,31 @@ public class TutorialManager : MonoBehaviour
         {
             SetImage(tutorialData.enemyTutorialDatas[i].image);
             SetText(tutorialData.enemyTutorialDatas[i].Text);
+            SetPage(currentPage, tutorialData.enemyTutorialDatas.Count);
         }
-        else if(isPlayerTutorial)
+        else if(isPlayerTutorial&&i < tutorialData.playerTutorialDatas.Count)
         {
             SetImage(tutorialData.playerTutorialDatas[i].image);
             SetText(tutorialData.playerTutorialDatas[i].Text);
+            SetPage(currentPage, tutorialData.playerTutorialDatas.Count);
         }
+
+        TutorialButton[] buttons = GetComponentsInChildren<TutorialButton>();
+
+        foreach(TutorialButton tutorialButton in buttons )
+        {
+            tutorialButton.SetEnable(i);
+        }
+
     }
 
     /// <summary>
     /// チュートリアルに入った際の演出
     /// </summary>
-    private void SetTutorialMode()
+    private void SetTutorialMode(TUTORIAL_TYPE type)
     {
         Image[] images = GetComponentsInChildren<Image>();
-        TextMeshProUGUI[] texts= GetComponentsInChildren<TextMeshProUGUI>(); 
-
+        TextMeshProUGUI[] texts = GetComponentsInChildren<TextMeshProUGUI>();
 
         foreach (Image image in images)
         {
@@ -125,6 +153,22 @@ public class TutorialManager : MonoBehaviour
         {
             text.enabled = true;
         }
+
+        currentPage = 0;
+
+
+        if (type==TUTORIAL_TYPE.ENEMY_TUTORIAL)
+        {
+            isEnemyTutorial = true;
+        }
+
+        else if (type == TUTORIAL_TYPE.PLAYER_TUTORAL)
+        {
+            isEnemyTutorial = true;
+        }
+
+
+
 
         SetData(currentPage);
 
@@ -153,7 +197,8 @@ public class TutorialManager : MonoBehaviour
         {
             text.enabled = false;
         }
-
+        isEnemyTutorial = false;
+        isPlayerTutorial = false;
     }
 
     /// <summary>
@@ -163,12 +208,14 @@ public class TutorialManager : MonoBehaviour
     {
         if(isEnemyTutorial)
         {
-            if(tutorialData.enemyTutorialDatas.Count>=currentPage)
+            if(tutorialData.enemyTutorialDatas.Count>currentPage)
             {
                 currentPage++;
                 SetData(currentPage);
             }
-            else
+
+
+            if(currentPage>= tutorialData.enemyTutorialDatas.Count)
             {
                 SetPlayMode();
             }
@@ -180,7 +227,8 @@ public class TutorialManager : MonoBehaviour
                 currentPage++;
                 SetData(currentPage);
             }
-            else
+
+            if (currentPage >= tutorialData.playerTutorialDatas.Count)
             {
                 SetPlayMode();
             }

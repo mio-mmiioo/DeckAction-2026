@@ -14,5 +14,5 @@ public class TutorialDatas
 {
     [Header("イメージ")] public Sprite image;
     [Header("説明文")] public string Text;
-    [Header("どこのチュートリアルか")] public bool isEnemy;
+    //[Header("どこのチュートリアルか")] public bool isEnemy;
 }

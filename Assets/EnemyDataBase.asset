@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71225d87ce1f19b4fa3cff4248e67108, type: 3}
+  m_Name: EnemyDataBase
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDataBase
+  enemyData:
+  - gameObject: {fileID: 2527810663538078344, guid: a6d8a822d9a78f74ababb394d3040ce9, type: 3}
+    name: EnemyA
+  - gameObject: {fileID: 8323969748718769506, guid: 0e210e9dc505ffc4280ae2ab78c61fdd, type: 3}
+    name: EnemyB
+  bossData:
+  - gameObject: {fileID: 7776218361723070463, guid: a0e9ddd186182d346b821423d39ac68a, type: 3}
+    name: Boss1
+  - gameObject: {fileID: 8571534523261014355, guid: 3cf642356184d9440a4be5fd2a49bb89, type: 3}
+    name: Boss2
