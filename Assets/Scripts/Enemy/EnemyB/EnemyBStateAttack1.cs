@@ -7,7 +7,8 @@ public class EnemyBStateAttack1 : IEnemyBState
 
     private GameObject enemyBAttack;
     private EnemyFloat enemyFloat;
-    private const float CHANGE_TIME = 2.0f;
+    private const float INTERVAL_TIME = 3.0f; // 次の攻撃を出現させるまでの時間
+    private Vector3 createOffset = new Vector3(0.0f, 0.0f, 0.0f);
     private float timer;
 
     public EnemyBStateAttack1(EnemyB e)
@@ -15,12 +16,11 @@ public class EnemyBStateAttack1 : IEnemyBState
         enemyB = e;
         enemyBAttack = GameObject.Find("EnemyBAttack");
         enemyFloat = e.GetComponent<EnemyFloat>();
-        timer = CHANGE_TIME;
     }
 
     public void Entry()
     {
-        Attack();
+        timer = INTERVAL_TIME;
     }
 
     public void Update()
@@ -38,8 +38,8 @@ public class EnemyBStateAttack1 : IEnemyBState
 
     private void Attack()
     {
-        enemyFloat.SetStartPosition(enemyB.transform.position);
-        enemyBAttack.GetComponent<MagicBulletManager>().CreateMagicBullet1();
-        timer += CHANGE_TIME;
+        //enemyFloat.SetStartPosition(enemyB.transform.position);
+        enemyBAttack.GetComponent<MagicBulletManager>().CreateMagicBullet1(enemyB.transform.position + createOffset);
+        timer += INTERVAL_TIME;
     }
 }

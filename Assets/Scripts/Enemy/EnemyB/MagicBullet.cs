@@ -25,9 +25,9 @@ public class MagicBullet : MonoBehaviour
         manager = magicBulletManager;
     }
 
-    public void Init(Vector3 targetPosition)
+    public void Init(Vector3 targetPosition, Vector3 startPosition)
     {
-        direction = (targetPosition - transform.position).normalized;
+        direction = (targetPosition - startPosition).normalized;
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg + 90.0f; // 向きを進行方向に合わせる
         Quaternion.Euler(0, 0, angle);
     }

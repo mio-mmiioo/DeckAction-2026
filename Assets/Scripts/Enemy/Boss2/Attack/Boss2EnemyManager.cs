@@ -14,6 +14,9 @@ public class Boss2EnemyManager : MonoBehaviour
 
     private List<GameObject> enemies = new List<GameObject>(); // 生成した敵を管理する
 
+    /// <summary>
+    /// 敵を生成する
+    /// </summary>
     public void CreateEnemyB()
     {
         //Transform parent = GetComponentInParent<Boss2>().transform.parent;
@@ -21,13 +24,21 @@ public class Boss2EnemyManager : MonoBehaviour
         enemies.Add(obj);
         obj = Instantiate(enemyBPrefab, transform.parent.position + createPos2, Quaternion.identity);
         enemies.Add(obj);
-        Debug.Log("enemies.Count:" + enemies.Count);
     }
 
+    /// <summary>
+    /// 生成した敵を動かす
+    /// </summary>
     public void MoveEnemyB()
     {
         enemies[1].GetComponent<EnemyFloat>().Move3(target1, enemies[0].transform.position);
         enemies[0].GetComponent<EnemyFloat>().Move3(target2, enemies[1].transform.position);
+    }
+
+    public void AttackEnemyB()
+    {
+        enemies[0].GetComponent<EnemyB>().Attack1();
+        enemies[1].GetComponent<EnemyB>().Attack1();
     }
 
     /// <summary>
