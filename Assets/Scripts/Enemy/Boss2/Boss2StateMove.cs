@@ -14,6 +14,7 @@ public class Boss2StateMove : IBoss2State
     private float attackIntervalTimer;
     private const int ATTACK_PATTERN_COUNT = 4; // 攻撃の種類の数
     private bool isFirstAttack = true;
+    private bool isAttack4 = false;
 
     /// <summary>
     /// 敵を設定
@@ -34,6 +35,7 @@ public class Boss2StateMove : IBoss2State
         {
             attackIntervalTimer = 2.0f;
         }
+        isAttack4 = false;
     }
 
     public void Update()
@@ -65,9 +67,10 @@ public class Boss2StateMove : IBoss2State
                 {
                     boss2.Attack3();
                 }
-                if (randomNumber == 3)
+                if (randomNumber == 3 && isAttack4 == false)
                 {
                     boss2.Attack4();
+                    isAttack4 = true;
                 }
             }
 
@@ -97,6 +100,8 @@ public class Boss2StateMove : IBoss2State
                 // 生き残りの火の玉をすべて消す
                 FireBallManager fireBallManager = boss2.GetComponentInChildren<FireBallManager>();
                 fireBallManager.DestroyFireBall();
+                Boss2EnemyManager enemyManager = boss2.GetComponentInChildren<Boss2EnemyManager>();
+                enemyManager.DestroyEnemies();
             }
         }
     }

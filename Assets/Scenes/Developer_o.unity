@@ -1608,7 +1608,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurnManager
   playerTurnTime: 20
-  enemyTurnTime: 500
+  enemyTurnTime: 20
 --- !u!114 &418631691
 MonoBehaviour:
   m_ObjectHideFlags: 0

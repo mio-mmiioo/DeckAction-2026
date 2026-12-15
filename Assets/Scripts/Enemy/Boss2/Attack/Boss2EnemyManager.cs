@@ -31,8 +31,8 @@ public class Boss2EnemyManager : MonoBehaviour
     /// </summary>
     public void MoveEnemyB()
     {
-        enemies[1].GetComponent<EnemyFloat>().Move3(target1, enemies[0].transform.position);
-        enemies[0].GetComponent<EnemyFloat>().Move3(target2, enemies[1].transform.position);
+        enemies[0].GetComponent<EnemyFloat>().Move3(target1, enemies[0].transform.position);
+        enemies[1].GetComponent<EnemyFloat>().Move3(target2, enemies[1].transform.position);
     }
 
     public void AttackEnemyB()
@@ -46,19 +46,19 @@ public class Boss2EnemyManager : MonoBehaviour
     /// </summary>
     public void DestroyEnemies()
     {
-        if (enemies.Count <= 0)
-        {
-            return;
-        }
+        //if (enemies.Count <= 0)
+        //{
+        //    return;
+        //}
 
-        while (true)
-        {
-            Destroy(enemies[0]);
-            if (enemies.Count == 0)
-            {
-                break;
-            }
-        }
+        //while (true)
+        //{
+        //    Destroy(enemies[0]);
+        //    if (enemies.Count == 0)
+        //    {
+        //        break;
+        //    }
+        //}
     }
 
     public bool GetIsEndEnemyMove()

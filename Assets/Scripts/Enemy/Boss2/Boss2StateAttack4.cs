@@ -14,15 +14,15 @@ public class Boss2StateAttack4 : IBoss2State
     private Vector3 targetPosition;
 
     private float START_X = 0.0f;
-    private float START_Y = 0.0f;
+    private float START_Y = 1.5f;
 
     private float END_X = 4.0f;
     private float END_Y = 2.3f;
 
-    private const float WAIT_TIME = 0.0f; // 生成後の待ち時間
+    private const float CREATE_WAIT_TIME = 2.0f; // 敵の生成後の待ち時間
+    private const float MOVE_WAIT_TIME = 3.0f; // 移動後に余裕を持たせる
+    private const float ENTRY_WAIT_TIME = 0.0f; // 生成後の待ち時間
     private float timer = 0.0f; // タイマー
-    private bool isCreateEnemy = false; // 敵を生成した場合true
-    private bool isMoveEnemy = false;
     private float direction; // 移動方向
     Boss2EnemyManager manager;
 
@@ -73,27 +73,13 @@ public class Boss2StateAttack4 : IBoss2State
             targetPosition = new Vector3(direction * END_X, END_Y, 0.0f);
         }
         boss2Float.Move1(targetPosition, boss2.transform.position);
-        timer = WAIT_TIME;
+        timer = ENTRY_WAIT_TIME;
     }
 
     public void Update()
     {
         if (boss2Float.GetIsIdleMove() == true)
         {
-            //if (isCreateEnemy == false)
-            //{
-            //    manager.CreateEnemyB();
-            //    isCreateEnemy = true;
-            //    targetPosition = new Vector3(direction * END_X, END_Y, 0.0f);
-            //    boss2Float.Move1(targetPosition, boss2.transform.position);
-            //}
-
-            //if (isCreateEnemy == true && isMoveEnemy == false)
-            //{
-            //    manager.MoveEnemyB();
-            //    isMoveEnemy = true;
-            //}
-
             timer -= Time.deltaTime;
             if (timer <= 0.0f)
             {
@@ -102,15 +88,17 @@ public class Boss2StateAttack4 : IBoss2State
                     case B2_ATTACK_4.B2_ATTACK_4_CREATE:
                         manager.CreateEnemyB();
                         attack4State = B2_ATTACK_4.B2_ATTACK_4_MOVE;
-                        targetPosition = new Vector3(direction * END_X, END_Y, 0.0f);
-                        boss2Float.Move1(targetPosition, boss2.transform.position);
+                        timer = CREATE_WAIT_TIME;
                         break;
                     case B2_ATTACK_4.B2_ATTACK_4_MOVE:
                         manager.MoveEnemyB();
                         attack4State = B2_ATTACK_4.B2_ATTACK_4_ATTACK;
+                        timer = MOVE_WAIT_TIME;
                         break;
                     case B2_ATTACK_4.B2_ATTACK_4_ATTACK:
                         manager.AttackEnemyB();
+                        targetPosition = new Vector3(direction * END_X, END_Y, 0.0f);
+                        boss2Float.Move1(targetPosition, boss2.transform.position);
                         attack4State = B2_ATTACK_4.B2_ATTACK_4_END;
                         break;
                     case B2_ATTACK_4.B2_ATTACK_4_END:

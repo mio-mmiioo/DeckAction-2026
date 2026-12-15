@@ -144,8 +144,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss2EnemyBManager
   enemyBPrefab: {fileID: 8323969748718769506, guid: 0e210e9dc505ffc4280ae2ab78c61fdd, type: 3}
-  createPos1: {x: 0.5, y: -1, z: 1}
-  createPos2: {x: -0.5, y: -1, z: 1}
+  createPos1: {x: 1, y: -1, z: 1}
+  createPos2: {x: -1, y: -1, z: 1}
   target1: {x: 6, y: 3, z: 0}
   target2: {x: -6, y: 3, z: 0}
 --- !u!114 &8159331118970530987

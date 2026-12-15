@@ -14,5 +14,6 @@ public interface IBoss4P2State
 public enum BOSS_4P2_STATE
 {
     B_4P2_STATE_MOVE,
+    B_4P2_STATE_ATTACK1,
     MAX_B_4P2_STATE
 }
