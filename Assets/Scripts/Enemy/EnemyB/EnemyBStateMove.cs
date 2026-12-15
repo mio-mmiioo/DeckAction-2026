@@ -23,10 +23,10 @@ public class EnemyBStateMove : IEnemyBState
 
     public void Update()
     {
-        if (attackTurn.GetIsAttackTurn() == true)
-        {
-            enemyB.Attack1();
-        }
+        //if (attackTurn.GetIsAttackTurn() == true)
+        //{
+        //    enemyB.Attack1();
+        //}
     }
 
     public void Exit()

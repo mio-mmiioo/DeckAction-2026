@@ -144,6 +144,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss2EnemyBManager
   enemyBPrefab: {fileID: 8323969748718769506, guid: 0e210e9dc505ffc4280ae2ab78c61fdd, type: 3}
+  createPos1: {x: 0.5, y: -1, z: 1}
+  createPos2: {x: -0.5, y: -1, z: 1}
+  target1: {x: 6, y: 3, z: 0}
+  target2: {x: -6, y: 3, z: 0}
 --- !u!114 &8159331118970530987
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -315,7 +319,7 @@ GameObject:
   - component: {fileID: 8114025956792932950}
   - component: {fileID: 6596383521352057769}
   - component: {fileID: 3940324242568075052}
-  - component: {fileID: 6188536534581557582}
+  - component: {fileID: 7003773126781957961}
   - component: {fileID: 7006109661562789035}
   - component: {fileID: 8047517889835214459}
   - component: {fileID: 1862051885318700426}
@@ -411,7 +415,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 544924ffde00e8344a1618a06fa67fcc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharaSetAttackTurn
---- !u!114 &6188536534581557582
+--- !u!114 &7003773126781957961
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -420,9 +424,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 8571534523261014355}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6d3430c84b1d91048b03a5db8bc9509b, type: 3}
+  m_Script: {fileID: 11500000, guid: 8b79b6569047baf44b3706e00734258a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Boss2Float
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyFloat
   afterImagePrefab: {fileID: 7327284554109232333, guid: e48d5c175a863bc4ab3c5e696b778574, type: 3}
   afterImageInterval: 0.05
   floatHeight: 0.3

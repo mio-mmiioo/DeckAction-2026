@@ -40,7 +40,7 @@ public class EnemyFloat : MonoBehaviour
 
     private Vector3 startPosition; // 初期位置
 
-    void Start()
+    void Awake()
     {
         enemyTransform = GetComponent<Transform>();
         isIdleMove = true;
@@ -70,7 +70,7 @@ public class EnemyFloat : MonoBehaviour
     }
 
     /// <summary>
-    /// 放物線上に移動する
+    /// 放物線上に移動する( 上に凸 )
     /// </summary>
     /// <param name="targetPosition">移動後の位置</param>
     /// <param name="startPosition">開始の位置</param>
@@ -89,6 +89,16 @@ public class EnemyFloat : MonoBehaviour
         StartCoroutine(Move2Coroutine(targetPosition, startPosition, false));
     }
 
+    /// <summary>
+    /// 放物線上に移動する( 下に凸 )
+    /// </summary>
+    /// <param name="targetPosition">移動後の位置</param>
+    /// <param name="startPosition">開始の位置</param>
+    public void Move3(Vector3 targetPosition, Vector3 startPosition)
+    {
+        StartCoroutine(Move1Coroutine(targetPosition, startPosition, false));
+    }
+
 
     /// <summary>
     /// 放物線上に移動する
@@ -100,6 +110,8 @@ public class EnemyFloat : MonoBehaviour
     {
         isIdleMove = false;
         float afterImageTimer = 0.0f;
+        
+        // 放物線の凸の方向を確認する
         float direction = 0.0f;
         if (isUpwardConvex == true)
         {
@@ -109,6 +121,7 @@ public class EnemyFloat : MonoBehaviour
         {
             direction = -1.0f;
         }
+
         float t = 0;
         while (t < 1.0f)
         {

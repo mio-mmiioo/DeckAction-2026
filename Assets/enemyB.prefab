@@ -358,10 +358,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyFloat
   afterImagePrefab: {fileID: 7327284554109232333, guid: e48d5c175a863bc4ab3c5e696b778574, type: 3}
   afterImageInterval: 0.05
-  floatHeight: 0.3
-  floatWidth: 0.2
-  moveSpeed: 1.5
-  horizontalSpeedFactor: 0.7
+  floatHeight: 0.15
+  floatWidth: 0.1
+  moveSpeed: 0.7
+  horizontalSpeedFactor: 0.35
   moveTime: 3
   moveFloatHeight: 1
 --- !u!212 &4733073210850983993
