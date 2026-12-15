@@ -53,6 +53,17 @@ public class Player : MonoBehaviour
             return;
         }
 
+        if(Input.GetKeyDown(KeyCode.Z))
+         {
+            playerAnimator.Play("Magic");
+        }
+
+        if (Input.GetKeyDown(KeyCode.X))
+        {
+            playerAnimator.Play("Attack");
+        }
+
+
         else
         {
             Walk();

@@ -15,6 +15,9 @@ public class PlayerAttackManager : MonoBehaviour
 
     private TurnManager turnManager;
 
+    private AnimatorStateInfo animator;
+
+
     private float ATTACK_START_TIME = 1.0f;
 
     [SerializeField] private float attackStartTime;
@@ -29,6 +32,7 @@ public class PlayerAttackManager : MonoBehaviour
         playerUseCard = FindAnyObjectByType<PlayerUseCard>();
         cardManager = FindAnyObjectByType<CardManager>();
         turnManager = FindAnyObjectByType<TurnManager>();
+        animator = GetComponent<Animator>().GetCurrentAnimatorStateInfo(0);
         attackStartTime = ATTACK_START_TIME;
         isPlayerAttack = false;
         isAttackStart = false;

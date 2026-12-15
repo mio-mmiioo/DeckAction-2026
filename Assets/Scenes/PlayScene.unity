@@ -285,7 +285,7 @@ MonoBehaviour:
 '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
-  m_sharedMaterial: {fileID: 4338850570578586441, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
+  m_sharedMaterial: {fileID: 8794037331241161812, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -676,7 +676,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
-  m_sharedMaterial: {fileID: 4338850570578586441, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
+  m_sharedMaterial: {fileID: 8794037331241161812, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1120,7 +1120,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
-  m_sharedMaterial: {fileID: 4338850570578586441, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
+  m_sharedMaterial: {fileID: 8794037331241161812, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7121,7 +7121,7 @@ MonoBehaviour:
   m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
-  m_sharedMaterial: {fileID: 4338850570578586441, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
+  m_sharedMaterial: {fileID: 8794037331241161812, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7554,7 +7554,7 @@ MonoBehaviour:
 '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
-  m_sharedMaterial: {fileID: 4338850570578586441, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
+  m_sharedMaterial: {fileID: 8794037331241161812, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8394,6 +8394,7 @@ GameObject:
   - component: {fileID: 1214154774}
   - component: {fileID: 1214154768}
   - component: {fileID: 1214154773}
+  - component: {fileID: 1214154787}
   - component: {fileID: 1214154772}
   - component: {fileID: 1214154771}
   - component: {fileID: 1214154770}
@@ -8789,6 +8790,21 @@ Transform:
   - {fileID: 266050555}
   m_Father: {fileID: 1186781293}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1214154787
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1214154767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dcf24de7de811643a0dac0068f95c50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerEffect
+  swordEffectPrefab: {fileID: 235402257513828369, guid: 60d7a824df86cf543b0e97c96ceceec0, type: 3}
+  magicEffectPrefab: {fileID: 7063996651527846862, guid: 5fb721c43db928d42abc8d3388981548, type: 3}
+  effectOffset: {x: 1, y: 0, z: 0}
 --- !u!1 &1223421166
 GameObject:
   m_ObjectHideFlags: 0
@@ -9908,7 +9924,7 @@ MonoBehaviour:
   m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
-  m_sharedMaterial: {fileID: 4338850570578586441, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
+  m_sharedMaterial: {fileID: 8794037331241161812, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -10520,7 +10536,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
-  m_sharedMaterial: {fileID: 4338850570578586441, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
+  m_sharedMaterial: {fileID: 8794037331241161812, guid: b83e642be14bf2e4ca4d467b6668f2ad, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

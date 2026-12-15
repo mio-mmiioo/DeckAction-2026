@@ -1,13 +1,23 @@
+using NUnit.Framework;
 using System.Linq;
 using UnityEngine;
+using System.Collections.Generic;
 
 public class WaveManager : MonoBehaviour
 {
+    [SerializeField]
+    [Tooltip("エネミーのデータベース")] EnemyDataBase enemyDataBase;
+
+
     [SerializeField] GameObject enemyAPrefab;
     [SerializeField] GameObject enemyBPrefab;
+    [SerializeField] GameObject boss1Prefab;
     [SerializeField] GameObject boss2Prefab;
+    
 
     private EnemySetTarget enemySetTarget;
+
+    List<CharaHp> waveEnemy=new List<CharaHp>();
 
     public struct SpawnEnemyData
     {
@@ -34,14 +44,9 @@ public class WaveManager : MonoBehaviour
         };
     }
 
-    /// <summary>
-    /// ウェーブ2を生成
-    /// </summary>
-    /// <returns>敵の数</returns>
-    public int CreateWave2()
+    public void CreateWave()
     {
-        CreateEnemy(wave2);
-        return wave2.Length;
+
     }
 
     public GameObject CreateWave2Boss()
