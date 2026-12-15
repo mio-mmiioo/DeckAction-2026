@@ -5,20 +5,21 @@ using System.Collections.Generic;
 public class EnemyDataBase : ScriptableObject
 {
     public List<EnemyData> enemyData;
-    public List<EnemyData> bossData;
+    public List<BossData> bossData;
 }
 
 [System.Serializable]
 public struct EnemyData
 {
     [Header("ゲームオブジェクト")] public GameObject gameObject;
-    [Header("名前")]               public string     name;
+    [Header("敵のタイプ")]         public ENEMY_TYPE type;
 }
 
+[System.Serializable]
 public struct BossData
 {
     [Header("ゲームオブジェクト")] public GameObject gameObject;
-    [Header("ボスのタイプ")] public BOSS_TYPE type;
+    [Header("ボスのタイプ")]       public BOSS_TYPE type;
 }
 
 public enum ENEMY_TYPE
