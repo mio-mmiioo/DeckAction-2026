@@ -45,7 +45,7 @@ public class GameManager : MonoBehaviour
         //if (character.transform.childCount == 1 && isCreateBoss == false)
         //{
         //    Debug.Log("ボスの生成");
-            waveBoss = waveManager.CreateWave(BOSS_TYPE.BOSS_2);
+        //    waveBoss = waveManager.CreateWave2Boss();
         //    isCreateBoss = true;
         //}
 

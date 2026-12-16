@@ -22,20 +22,38 @@ public class WaveManager : MonoBehaviour
     /// </summary>
     /// <param name="type"></param>
     /// <param name="pos"></param>
-    public GameObject CreateWave(BOSS_TYPE type)
+    public void CreateWave(BOSS_TYPE type)
     {
-        GameObject ret;
+        
         for (int i=0;i<enemyDataBase.bossData.Count;i++)
         {
             if (enemyDataBase.bossData[i].type==type)
             {
-                
-                ret = Instantiate(enemyDataBase.bossData[i].gameObject, enemyDataBase.bossData[i].position, Quaternion.identity);
-                waveEnemyList.Add(ret);
-                return ret;
+                GameObject boss;
+                boss = Instantiate(enemyDataBase.bossData[i].gameObject, enemyDataBase.bossData[i].position, Quaternion.identity);
+                waveEnemyList.Add(boss);
             }
         }
-        return ret;
+    }
+
+    /// <summary>
+    /// ウェーブをクリアしているか返す
+    /// true:クリア
+    /// false:未クリア
+    /// </summary>
+    /// <returns></returns>
+    public bool GetWaveClear()
+    {
+        for(int i=0;i<waveEnemyList.Count();i++)
+        {
+            CharaHp hp = waveEnemyList[i].gameObject.GetComponent<CharaHp>();
+            if (hp.GetHP()>0)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
 
