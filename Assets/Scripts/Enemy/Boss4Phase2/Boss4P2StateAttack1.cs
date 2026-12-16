@@ -21,7 +21,7 @@ public class Boss4P2StateAttack1 : IBoss4P2State
     public void Entry()
     {
         Debug.Log("ボス4攻撃開始");
-        manager.CreateIceUnderPlayer();
+        manager.CreateIce();
     }
 
     public void Update()

@@ -91,11 +91,4 @@ public class B4P2Ice : MonoBehaviour
             charaHp.TakeDamage(attackPower);
         }
     }
-
-    private void SetLocalScaleX(float scaleX)
-    {
-        Vector3 scale = transform.localScale;
-        scale.x = scaleX;
-        transform.localScale = scale;
-    }
 }

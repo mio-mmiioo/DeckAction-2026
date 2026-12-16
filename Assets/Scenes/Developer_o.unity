@@ -1608,7 +1608,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurnManager
   playerTurnTime: 20
-  enemyTurnTime: 500
+  enemyTurnTime: 20
 --- !u!114 &418631691
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3343,7 +3343,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   moveSpeed: 5
-  jumpForce: 6.5
+  jumpForce: 5
   isFalling: 0
 --- !u!4 &1405169789
 Transform:
@@ -3526,7 +3526,7 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0}
+    pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 1.06, y: 1.06}
     newSize: {x: 2.65, y: 2.65}
     adaptiveTilingThreshold: 0.5
