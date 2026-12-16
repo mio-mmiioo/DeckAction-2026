@@ -28,6 +28,11 @@ public class ItemCard : MonoBehaviour
         isEnter = false;
     }
 
+    public void Initialize()
+    {
+
+    }
+
     void Update()
     {
         // タイマーが過ぎたら消去

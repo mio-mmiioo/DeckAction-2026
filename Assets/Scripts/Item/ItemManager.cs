@@ -35,6 +35,15 @@ public class ItemManager : MonoBehaviour
 
     private TurnManager turnManager;
 
+    public enum ITEM_TYPE
+    { 
+        ITEM_1,
+        ITEM_2,
+        ITEM_3,
+        ITEM_4,
+        MAX_ITEM
+    }
+
     void Start()
     {
         maxItem = 4;

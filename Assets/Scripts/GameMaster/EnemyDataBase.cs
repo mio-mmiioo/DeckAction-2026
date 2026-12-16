@@ -13,6 +13,7 @@ public struct EnemyData
 {
     [Header("ゲームオブジェクト")] public GameObject gameObject;
     [Header("敵のタイプ")]         public ENEMY_TYPE type;
+    [Header("初期位置")]           public Vector3 position;
 }
 
 [System.Serializable]
@@ -20,6 +21,7 @@ public struct BossData
 {
     [Header("ゲームオブジェクト")] public GameObject gameObject;
     [Header("ボスのタイプ")]       public BOSS_TYPE type;
+    [Header("初期位置")]           public Vector3 position;
 }
 
 public enum ENEMY_TYPE
