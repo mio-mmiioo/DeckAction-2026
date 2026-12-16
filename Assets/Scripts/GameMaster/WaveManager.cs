@@ -30,7 +30,7 @@ public class WaveManager : MonoBehaviour
             if (enemyDataBase.bossData[i].type==type)
             {
                 GameObject boss;
-                boss = Instantiate(enemyDataBase.bossData[i].gameObject, enemyDataBase.bossData[i].position, Quaternion.identity);
+                boss = Instantiate(enemyDataBase.bossData[i].gameObject, enemyDataBase.bossData[i].position, Quaternion.identity,transform);
                 waveEnemyList.Add(boss);
             }
         }
