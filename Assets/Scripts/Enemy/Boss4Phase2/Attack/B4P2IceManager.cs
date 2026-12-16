@@ -23,6 +23,9 @@ public class B4P2IceManager : MonoBehaviour
     [Tooltip("氷の生成位置")]
     [SerializeField] private List<IcePattern> icePatterns = new List<IcePattern>();
 
+    [Tooltip("氷生成の高さ")]
+    [SerializeField] private float spawnHeight = -3.0f;
+
     private Vector3 centerPosition;
 
     private List<GameObject> ices = new List<GameObject>(); // 氷を管理する
@@ -44,16 +47,16 @@ public class B4P2IceManager : MonoBehaviour
         Vector3 spawnPosition;
         foreach (int position in pattern.position)
         {
-            spawnPosition = new Vector3(position * tileSize - centerPosition.x, 0.0f, 0.0f);
+            spawnPosition = new Vector3(centerPosition.x - ((tileCount - 1) * tileSize / 2.0f) + position * tileSize, spawnHeight, 0.0f);
             GameObject ice = Instantiate(icePrefab, spawnPosition, Quaternion.identity);
+            ice.GetComponent<B4P2Ice>().SetManager(this);
             ices.Add(ice);
+        }
+
+        foreach (GameObject ice in ices)
+        {
             ice.GetComponent<B4P2Ice>().StartGrow();
         }
-        
-        //foreach(GameObject ice in ices)
-        //{
-        //    ice.GetComponent<B4P2Ice>().StartGrow();
-        //}
     }
 
     public void Remove(GameObject ice)

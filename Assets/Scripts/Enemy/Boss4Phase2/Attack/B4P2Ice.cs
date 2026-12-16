@@ -4,23 +4,26 @@ using UnityEngine;
 
 public class B4P2Ice : MonoBehaviour
 {
+    [Tooltip("攻撃力を指定してください")]
+    [SerializeField] private int attackPower = 5;
+
     [Tooltip("1段階目から2段階目へ移るときの待ち時間")]
     [SerializeField] private float firstWaitTime = 2.0f;
 
     [Tooltip("2段階目から小さくしていく前の待ち時間")]
-    [SerializeField] private float secondWaitTime = 0.5f;
+    [SerializeField] private float secondWaitTime = 3.0f;
 
     [Tooltip("氷の各段階の成長時間")]
     [SerializeField] private float[] growIntervals = { 1.0f, 0.3f, 2.0f };
 
     [Tooltip("氷の各段階のy方向の拡縮率")]
-    [SerializeField] private float[] growScales = { 0.3f, 1.0f, 0.0f };
+    [SerializeField] private float[] growScales = { 0.3f, 5.0f, 0.0f };
 
     private B4P2IceManager iceManager;
 
     void Awake()
     {
-        transform.localScale = Vector3.zero;
+        transform.localScale = new Vector3(0.5f, 0.0f, 0.0f);
     }
 
     public void StartGrow()
@@ -28,27 +31,20 @@ public class B4P2Ice : MonoBehaviour
         StartCoroutine(Grow());
     }
 
-    //public void Grow1(float growInterval, float growScale)
-    //{
-    //    StartCoroutine(ScaleChange(growInterval, growScale));
-    //}
-
-    //public void Grow2(float growInterval, float growScale)
-    //{
-    //    StartCoroutine(ScaleChange(growInterval, growScale));
-    //}
-
     private IEnumerator Grow()
     {
-        yield return ScaleChange(growIntervals[0], growScales[0]); // 1段階目の成長
+        Debug.Log("1段階目");
+        yield return StartCoroutine(ScaleChange(growScales[0], growIntervals[0])); // 1段階目の成長
         yield return new WaitForSeconds(firstWaitTime);
 
-        // 攻撃判定を有効にする
+        GetComponent<BoxCollider2D>().enabled = true; // 攻撃判定を有効にする
 
-        yield return ScaleChange(growIntervals[1], growScales[1]); // 2段階目の成長
+        Debug.Log("2段階目");
+        yield return StartCoroutine(ScaleChange(growScales[1], growIntervals[1])); // 2段階目の成長
         yield return new WaitForSeconds(secondWaitTime);
 
-        yield return ScaleChange(growIntervals[2], growScales[2]); // 小さくする
+        Debug.Log("3段階目");
+        yield return StartCoroutine(ScaleChange(growScales[2], growIntervals[2])); // 小さくする
 
         iceManager.Remove(gameObject);
         Destroy(gameObject);
@@ -67,10 +63,21 @@ public class B4P2Ice : MonoBehaviour
             yield return null;
         }
         transform.localScale = targetScale;
+        //Debug.Log($"ScaleChange 終了: {targetScaleY}");
     }
 
     public void SetManager(B4P2IceManager manager)
     {
         iceManager = manager;
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            CharaHp charaHp = other.GetComponent<CharaHp>();
+            Debug.Log($"プレイヤーは{this.name}から" + attackPower + "の攻撃を受けた");
+            charaHp.TakeDamage(attackPower);
+        }
     }
 }

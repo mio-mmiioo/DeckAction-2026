@@ -9,6 +9,7 @@ public class Boss4P2 : MonoBehaviour
     {
         stateContext = GetComponent<Boss4P2StateContext>();
         currentState = BOSS_4P2_STATE.B_4P2_STATE_MOVE;
+        stateContext.Init(this, currentState);
     }
 
     void Update()
