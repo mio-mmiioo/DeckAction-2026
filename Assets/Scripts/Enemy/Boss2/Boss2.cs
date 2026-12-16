@@ -24,7 +24,7 @@ public class Boss2 : MonoBehaviour
     void Update()
     {
         stateContext.Update();
-        SetIsAttaking();
+        SetIsAttacking();
     }
 
     /// <summary>
@@ -93,7 +93,7 @@ public class Boss2 : MonoBehaviour
     /// <summary>
     /// 攻撃中か否かを設定する
     /// </summary>
-    private void SetIsAttaking()
+    private void SetIsAttacking()
     {
         bool flag = true;
         switch (currentState)

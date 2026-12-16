@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 
@@ -26,6 +27,8 @@ public class B4P2IceManager : MonoBehaviour
     [Tooltip("氷生成の高さ")]
     [SerializeField] private float spawnHeight = -3.0f;
 
+    [SerializeField] private float spawnScaleWidth = 3.0f; 
+
     private Vector3 centerPosition;
 
     private List<GameObject> ices = new List<GameObject>(); // 氷を管理する
@@ -40,7 +43,7 @@ public class B4P2IceManager : MonoBehaviour
     /// </summary>
     public void CreateIce()
     {
-        int patternIndex = UnityEngine.Random.Range(0, icePatterns.Count - 1);
+        int patternIndex = UnityEngine.Random.Range(0, icePatterns.Count);
         IcePattern pattern = icePatterns[patternIndex];
 
 
@@ -57,6 +60,20 @@ public class B4P2IceManager : MonoBehaviour
         {
             ice.GetComponent<B4P2Ice>().StartGrow();
         }
+    }
+
+    public void CreateIceUnderPlayer()
+    {
+        Vector3 spawnPosition = GameObject.Find("Player").transform.position;
+        spawnPosition.y = spawnHeight;
+        GameObject ice = Instantiate(icePrefab, spawnPosition, Quaternion.identity);
+        ice.GetComponent<B4P2Ice>().SetManager(this);
+        Vector3 localScale = ice.transform.localScale;
+        localScale.x = spawnScaleWidth;
+        ice.transform.localScale = localScale;
+        ices.Add(ice);
+
+        ice.GetComponent<B4P2Ice>().StartGrow();
     }
 
     public void Remove(GameObject ice)

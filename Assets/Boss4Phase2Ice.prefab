@@ -46,12 +46,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6ee37798250b644b88653249de10c3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::B4P2Ice
-  firstWaitTime: 2
+  attackPower: 5
+  firstWaitTime: 1
   secondWaitTime: 1
   growIntervals:
-  - 1
-  - 0.3
-  - 1
+  - 0.5
+  - 0.1
+  - 0.5
   growScales:
   - 0.2
   - 4
