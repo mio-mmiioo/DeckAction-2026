@@ -32,7 +32,6 @@ public class TutorialManager : MonoBehaviour
      
 
     private int currentPage; // 現在のページ
-    private int prevPage; // 直前のページ
 
     private bool isEnemyTutorial; // エネミーのチュートリアル中ならtrue
     private bool isPlayerTutorial;// プレイヤーのチュートリアル中ならtrue
@@ -46,7 +45,6 @@ public class TutorialManager : MonoBehaviour
         tutorialCurtain = GetComponent<Image>();
         SetPlayMode();
         currentPage = 0;
-        prevPage = 0;
     }
 
     void Update()

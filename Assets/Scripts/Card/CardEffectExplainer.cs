@@ -38,9 +38,9 @@ public class CardEffectExplainer : MonoBehaviour
         background.enabled = true;
 
         cardParameterData = cardParameter;
-        explain.text = cardAbilityTable.CardAbilityList[cardParameterData.cardRarity].CardAbilities[cardParameterData.cardAbility].explation;
+        explain.text = cardAbilityTable.CardAbilityList[(int)cardParameterData.cardRarity].CardAbilities[cardParameterData.cardAbility].explation;
         damage.text = ("攻撃:") + cardParameterData.cardDamage;
-        rarity.text = ("☆") + (cardParameterData.cardRarity + 1);
+        rarity.text = ("☆") + (((int)cardParameterData.cardRarity) + 1);
         cardName.text = cardDataBase.CardData[cardParameterData.cardType].cardName;
 
         color[0] = cardDataBase.CardData[cardParameterData.cardType].RGB[0];

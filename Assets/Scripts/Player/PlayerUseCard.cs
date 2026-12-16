@@ -98,7 +98,7 @@ public class PlayerUseCard : MonoBehaviour
                     currentCombo = playerCombo.ComboJudge(cardParameterData.cardType);
 
                     //コンボの判定
-                    CardAbility cardAbility = cardAbilityTable.CardAbilityList[cardParameterData.cardRarity].CardAbilities[cardParameterData.cardAbility];//カードの効果を発動
+                    CardAbility cardAbility = cardAbilityTable.CardAbilityList[(int)cardParameterData.cardRarity].CardAbilities[cardParameterData.cardAbility];//カードの効果を発動
                     cardAbility.Execute(this, cardManager);
                     stamina.UseStamina(cardDataBase.CardData[cardParameterData.cardType].stamina - nextStamina);//ｽﾀﾐﾅを消費        
 

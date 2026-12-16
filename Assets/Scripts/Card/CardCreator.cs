@@ -1,4 +1,4 @@
-using System.Runtime.InteropServices.WindowsRuntime;
+
 using UnityEngine;
 
 /// <summary>
@@ -78,8 +78,8 @@ public class CardCreator : MonoBehaviour
         CardParameterData data=new CardParameterData();
         data.cardType = DetermineCardType();
         data.cardDamage = SetCardRandomDamage(data.cardType);
-        data.cardRarity = DetermineCardRarity();
-        data.cardAbility = DetermineCardAbility(data.cardType, data.cardRarity);
+        data.cardRarity = (CardRarity.RARE_TYPE)DetermineCardRarity();
+        data.cardAbility = DetermineCardAbility(data.cardType, (int)data.cardRarity);
         return data;
     }
 
@@ -189,8 +189,8 @@ public class CardCreator : MonoBehaviour
         BaseCard obj = new BaseCard();
         cardParameterData.cardType = (int)i;
         cardParameterData.cardDamage = SetCardRandomDamage(cardParameterData.cardType);
-        cardParameterData.cardRarity = DetermineCardRarity();
-        cardParameterData.cardAbility = DetermineCardAbility(cardParameterData.cardType, cardParameterData.cardRarity);
+        cardParameterData.cardRarity = (CardRarity.RARE_TYPE)DetermineCardRarity();
+        cardParameterData.cardAbility = DetermineCardAbility(cardParameterData.cardType, (int)cardParameterData.cardRarity);
         obj.Initialize(cardParameterData);
         return obj;
     }

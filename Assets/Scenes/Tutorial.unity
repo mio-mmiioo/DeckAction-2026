@@ -6535,7 +6535,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fa60f169220ba84ba3a4ef855b92888, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveManager
-  enemyDataBase: {fileID: 0}
+  enemyDataBase: {fileID: 11400000, guid: ef4d5d878cb8c9146ae3d2506447341a, type: 2}
 --- !u!114 &745849720
 MonoBehaviour:
   m_ObjectHideFlags: 0

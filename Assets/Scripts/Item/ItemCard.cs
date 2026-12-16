@@ -28,7 +28,7 @@ public class ItemCard : MonoBehaviour
         isEnter = false;
     }
 
-    public void Initialize()
+    public void Initialize(CardRarity.RARE_TYPE type)
     {
 
     }
@@ -52,9 +52,9 @@ public class ItemCard : MonoBehaviour
 
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
+    void OnTriggerEnter2D(Collider2D collision)
     {
-        if(collision.gameObject.tag==("Player")&&!isEnter)
+        if(collision.CompareTag("Player")&&!isEnter)
         {
             isEnter = true;
             cardSelect.enemyTurnDrawCard += 1;

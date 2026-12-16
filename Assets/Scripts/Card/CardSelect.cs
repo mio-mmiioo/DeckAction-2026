@@ -1,12 +1,8 @@
-using NUnit.Framework;
-using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
-using static Unity.VisualScripting.Metadata;
+
 
 /// <summary>
 /// 拾ったカードを選ぶ
@@ -25,7 +21,7 @@ public class CardSelect : MonoBehaviour
 
     private bool isSelectTurn = false;
     public int enemyTurnDrawCard;// 敵ターンで引くカードの枚数
-
+    //private List<> enemyTurnDrawCard;// 敵ターンで引くカードの枚数
     [SerializeField] List<RectTransform> panelList=new List<RectTransform>();// カードを表示するパネルのリスト
 
     [SerializeField] private CardAbilityTable cardAbilityTable;
@@ -125,7 +121,7 @@ public class CardSelect : MonoBehaviour
     {
         TextMeshProUGUI text = panelList[i].GetComponentInChildren<TextMeshProUGUI>();
         CardParameterData data = panelList[i].GetComponentInChildren<BaseCard>().GetCardParameter();
-        text.text= cardAbilityTable.CardAbilityList[data.cardRarity].CardAbilities[data.cardAbility].explation;
+        text.text= cardAbilityTable.CardAbilityList[(int)data.cardRarity].CardAbilities[data.cardAbility].explation;
     }
 
 
