@@ -22,12 +22,12 @@ public class UIManager : MonoBehaviour
     
     void Update()
     {
-        if(turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN)
+        if(turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.PLAYER_TURN&&!isPlayerTurn)
         {
             SetPlayerUI(true);
             isPlayerTurn = true;
         }
-        else if(turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.ENEMY_TURN)
+        else if(turnManager.GetCurrentTurn() == TurnManager.TURN_TYPE.ENEMY_TURN&&isPlayerTurn)
         {
             SetPlayerUI(false);
             isPlayerTurn = false;

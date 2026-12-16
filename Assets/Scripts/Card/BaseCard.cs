@@ -57,11 +57,7 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
 
     private CardOut cardOut;
 
-    private bool isEnemyTurnStart;
-
     private bool isTurnStart;
-
-    private float enemyTurnHeight;
 
     void Awake()
     {
@@ -87,7 +83,6 @@ public class BaseCard : MonoBehaviour, IPointerClickHandler,IPointerEnterHandler
         isUsed = false;
         isPassive = false;
         isTrash = false;
-        isEnemyTurnStart = false;
         isTurnStart = false;
         Debug.Log("BaseCard OK");// 確認用ログ
         turnManager = FindAnyObjectByType<TurnManager>();

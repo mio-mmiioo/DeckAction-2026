@@ -24,7 +24,6 @@ public class WaveManager : MonoBehaviour
     /// <param name="pos"></param>
     public void CreateWave(BOSS_TYPE type)
     {
-        
         for (int i=0;i<enemyDataBase.bossData.Count;i++)
         {
             if (enemyDataBase.bossData[i].type==type)
@@ -32,6 +31,7 @@ public class WaveManager : MonoBehaviour
                 GameObject boss;
                 boss = Instantiate(enemyDataBase.bossData[i].gameObject, enemyDataBase.bossData[i].position, Quaternion.identity,transform);
                 waveEnemyList.Add(boss);
+                return;
             }
         }
     }
