@@ -8559,7 +8559,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   moveSpeed: 5
-  jumpForce: 5
+  jumpForce: 6.25
   isFalling: 0
 --- !u!4 &1462842347
 Transform:
