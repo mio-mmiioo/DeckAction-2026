@@ -1,4 +1,6 @@
+using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Boss4P2StateMove : IBoss4P2State
 {
@@ -25,6 +27,13 @@ public class Boss4P2StateMove : IBoss4P2State
 
     public void Update()
     {
+        if (attackTurn.GetIsAttackTurn() == true)
+        {
+            if (Keyboard.current.nKey.wasPressedThisFrame)
+            {
+                boss4P2.Attack1();
+            }
+        }
     }
 
     public void Exit()

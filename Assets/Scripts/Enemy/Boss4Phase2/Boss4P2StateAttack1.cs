@@ -5,6 +5,7 @@ public class Boss4P2StateAttack1 : IBoss4P2State
     private Boss4P2 boss4P2;
     public BOSS_4P2_STATE state => BOSS_4P2_STATE.B_4P2_STATE_ATTACK1;
     private CharaSetAttackTurn attackTurn; // ターン管理
+    private B4P2IceManager manager;
 
     /// <summary>
     /// 敵を設定
@@ -13,16 +14,19 @@ public class Boss4P2StateAttack1 : IBoss4P2State
     public Boss4P2StateAttack1(Boss4P2 e)
     {
         boss4P2 = e;
-        attackTurn = e.GetComponent<CharaSetAttackTurn>();
+        attackTurn = boss4P2.GetComponent<CharaSetAttackTurn>();
+        manager = boss4P2.GetComponentInChildren<B4P2IceManager>();
     }
 
     public void Entry()
     {
-        Debug.Log("ボス4第二形態の移動処理開始");
+        Debug.Log("ボス4攻撃開始");
+        manager.CreateIce();
     }
 
     public void Update()
     {
+        boss4P2.Move();
     }
 
     public void Exit()
