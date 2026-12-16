@@ -8,7 +8,6 @@ public class WaveManager : MonoBehaviour
     [SerializeField]
     [Tooltip("エネミーのデータベース")] EnemyDataBase enemyDataBase;
 
-
     private EnemySetTarget enemySetTarget;
 
     List<GameObject> waveEnemyList=new List<GameObject>();
@@ -23,17 +22,20 @@ public class WaveManager : MonoBehaviour
     /// </summary>
     /// <param name="type"></param>
     /// <param name="pos"></param>
-    public void CreateWave(BOSS_TYPE type,Vector3 pos)
+    public GameObject CreateWave(BOSS_TYPE type)
     {
-        for(int i=0;i<enemyDataBase.bossData.Count;i++)
+        GameObject ret;
+        for (int i=0;i<enemyDataBase.bossData.Count;i++)
         {
             if (enemyDataBase.bossData[i].type==type)
             {
-                GameObject ret;
-                ret = Instantiate(enemyDataBase.bossData[i].gameObject, pos, Quaternion.identity);
+                
+                ret = Instantiate(enemyDataBase.bossData[i].gameObject, enemyDataBase.bossData[i].position, Quaternion.identity);
                 waveEnemyList.Add(ret);
+                return ret;
             }
         }
+        return ret;
     }
 
 
