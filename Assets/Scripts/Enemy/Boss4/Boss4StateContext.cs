@@ -19,7 +19,8 @@ public class Boss4StateContext : MonoBehaviour
 
         Dictionary<BOSS_4_STATE, IBoss4State> table = new()
         {
-            { BOSS_4_STATE.B_4_STATE_MOVE, new Boss4StateMove(boss4) }
+            { BOSS_4_STATE.B_4_STATE_MOVE, new Boss4StateMove(boss4) },
+            { BOSS_4_STATE.B_4_STATE_ATTACK1, new Boss4StateAttack1(boss4) }
         };
         stateTable = table;
         var nextState = stateTable[initState];

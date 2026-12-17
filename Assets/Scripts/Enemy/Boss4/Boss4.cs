@@ -21,4 +21,10 @@ public class Boss4 : MonoBehaviour
         currentState = BOSS_4_STATE.B_4_STATE_MOVE;
         stateContext.ChangeState(currentState);
     }
+
+    public void Attack1()
+    {
+        currentState = BOSS_4_STATE.B_4_STATE_ATTACK1;
+        stateContext.ChangeState(currentState);
+    }
 }
