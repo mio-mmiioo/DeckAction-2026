@@ -10,7 +10,7 @@ public class BossInfo
     public GameObject bossPrefab;
 }
 
-public class Boss4EnemyManager : MonoBehaviour
+public class Boss4BossManager : MonoBehaviour
 {
     [Tooltip("生成したい敵の情報をセットしてください")]
     [SerializeField] private List<BossInfo> bossesInfo = new List<BossInfo>();
@@ -27,6 +27,8 @@ public class Boss4EnemyManager : MonoBehaviour
         // ボスの生成
         Vector3 spawnPosition = createPosition;
         GameObject boss = Instantiate(bossInfo.bossPrefab, spawnPosition, Quaternion.identity);
+        boss.GetComponent<BossInfoHandler>().SetBossManager(this);
+        boss.GetComponent<BossInfoHandler>().Init();
         bosses.Add(boss);
     }
 
