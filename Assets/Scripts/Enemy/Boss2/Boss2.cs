@@ -114,4 +114,12 @@ public class Boss2 : MonoBehaviour
         }
         return false;
     }
+
+    // 破棄の直前にしたい処理
+    void OnDestroy()
+    {
+        // 各攻撃のオブジェクトを消す
+        GetComponentInChildren<FireBallManager>().DestroyFireBalls();
+        GetComponentInChildren<Boss2EnemyManager>().DestroyEnemies();
+    }
 }

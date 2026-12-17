@@ -98,7 +98,7 @@ public class Boss2StateMove : IBoss2State
             {
                 // 生き残りの火の玉をすべて消す
                 FireBallManager fireBallManager = boss2.GetComponentInChildren<FireBallManager>();
-                fireBallManager.DestroyFireBall();
+                fireBallManager.DestroyFireBalls();
 
                 Boss2EnemyManager enemyManager = boss2.GetComponentInChildren<Boss2EnemyManager>();
                 enemyManager.DestroyEnemies();

@@ -18,5 +18,6 @@ public class BossInfoHandler : MonoBehaviour
     public void SetBossManager(Boss4BossManager manager)
     {
         bossManager = manager;
+        GetComponent<CharaSetAttackTurn>().SetIsAttackTurn(true); // 現在のターンを設定
     }
 }

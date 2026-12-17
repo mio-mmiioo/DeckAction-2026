@@ -19,4 +19,9 @@ public class EnemyB : MonoBehaviour
     {
         stateContext.ChangeState(ENEMY_B_STATE.E_B_STATE_ATTACK1);
     }
+
+    void OnDestroy()
+    {
+        GetComponentInChildren<MagicBulletManager>().DestroyMagicBullets();
+    }
 }

@@ -40,6 +40,38 @@ public class Boss4BossManager : MonoBehaviour
     {
         bosses.Remove(boss);
     }
+
+    /// <summary>
+    /// ボスが攻撃中かを取得する
+    /// </summary>
+    /// <returns>攻撃中ならtrue</returns>
+    public bool GetIsAttacking()
+    {
+        bool ret = false;
+
+        foreach(GameObject boss in bosses)
+        {
+            if (boss.GetComponent<CharaState>().GetIsAttackingState() == true)
+            {
+                ret = true;
+                break;
+            }
+        }
+
+        return ret;
+    }
+
+    public void DestroyBosses()
+    {
+        foreach (GameObject boss in bosses)
+        {
+            if (boss != null)
+            {
+                Destroy(boss);
+            }
+        }
+        bosses.Clear();
+    }
 }
 
 

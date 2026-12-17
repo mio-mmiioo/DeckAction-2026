@@ -27,10 +27,24 @@ public class Boss4StateMove : IBoss4State
 
     public void Update()
     {
-        if (Keyboard.current.nKey.wasPressedThisFrame)
+        if (attackTurn.GetIsAttackTurn() == true)
         {
-            Debug.Log("ボスを生成する");
-            boss4.Attack1();
+            if (Keyboard.current.nKey.wasPressedThisFrame)
+            {
+                Debug.Log("ボスを生成する");
+                boss4.Attack1();
+            }
+        }
+        else
+        {
+            // ターンが切り替わった瞬間に攻撃を消す
+            if (attackTurn.GetIsChangeTurn() == true)
+            {
+                // 各ボスが生成した攻撃をすべて消す
+
+                // 生成されている敵をすべて消す
+                boss4.GetComponentInChildren<Boss4BossManager>().DestroyBosses();
+            }
         }
     }
 

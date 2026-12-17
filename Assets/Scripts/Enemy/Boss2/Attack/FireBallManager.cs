@@ -164,7 +164,7 @@ public class FireBallManager : MonoBehaviour
         return fireBalls.Count;
     }
 
-    public void DestroyFireBall()
+    public void DestroyFireBalls()
     {
         foreach (GameObject fireBall in fireBalls)
         {
