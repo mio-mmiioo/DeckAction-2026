@@ -1108,7 +1108,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c44d61d0954d1b46b122b13da0c3b18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardSelect
-  enemyTurnDrawCard: 0
   panelList: []
   cardAbilityTable: {fileID: 11400000, guid: c03eb6658d489b14894c836ad06c02ed, type: 2}
 --- !u!114 &250760241
@@ -1298,6 +1297,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 311490992}
+  - component: {fileID: 311490993}
   - component: {fileID: 311490991}
   - component: {fileID: 311490990}
   m_Layer: 6
@@ -1427,6 +1427,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &311490993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 311490989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9d19141efc355a468b79a26143ea610, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemFactory
+  isFix: 0
+  itemPosition: {x: 0, y: 0, z: 0}
+  rarityFlags:
+    isRare_1: 1
+    isRare_2: 0
+    isRare_3: 0
+    isRare_4: 0
 --- !u!1 &317834704
 GameObject:
   m_ObjectHideFlags: 0
