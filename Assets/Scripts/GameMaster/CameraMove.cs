@@ -1,5 +1,7 @@
 using System.Collections;
+using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class CameraMove : MonoBehaviour
 {
@@ -21,6 +23,9 @@ public class CameraMove : MonoBehaviour
     [Tooltip("カメラ拡縮にかける時間")]
     [SerializeField] private float zoomDurationTime = 0.5f;
 
+    [Tooltip("EKeyとPKeyで各ターンの画面サイズに切り替える場合はtrueにしてください")]
+    [SerializeField] private bool isUseKey = false;
+
     private Camera targetCamera;
     private Vector3 defaultPosition; // カメラの初期位置
     private Vector3 targetPosition; // 移動先の位置
@@ -36,16 +41,30 @@ public class CameraMove : MonoBehaviour
 
     void Update()
     {
-        // 各ターンに合わせて目的地を設定
-        if (playerAttackTurn.GetIsAttackTurn() == true)
+        if (isUseKey == false)
         {
-            //targetPosition = defaultPosition;
-            ChangeCameraSize(playerSize);
+            // 各ターンに合わせて目的地を設定
+            if (playerAttackTurn.GetIsAttackTurn() == true)
+            {
+                //targetPosition = defaultPosition;
+                ChangeCameraSize(playerSize);
+            }
+            else
+            {
+                //targetPosition = defaultPosition + new Vector3(0.0f, enemyTurnHeight, 0);
+                ChangeCameraSize(enemySize);
+            }
         }
         else
         {
-            //targetPosition = defaultPosition + new Vector3(0.0f, enemyTurnHeight, 0);
-            ChangeCameraSize(enemySize);
+            if (Keyboard.current.eKey.wasPressedThisFrame)
+            {
+                ChangeCameraSize(enemySize);
+            }
+            else if (Keyboard.current.pKey.wasPressedThisFrame)
+            {
+                ChangeCameraSize(playerSize);
+            }
         }
 
         //transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);

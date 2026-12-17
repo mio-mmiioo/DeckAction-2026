@@ -475,6 +475,7 @@ MonoBehaviour:
   playerSize: 6
   enemySize: 4.3
   zoomDurationTime: 0.03
+  isUseKey: 0
 --- !u!114 &143468813
 MonoBehaviour:
   m_ObjectHideFlags: 0
