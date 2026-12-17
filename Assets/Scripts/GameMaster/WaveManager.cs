@@ -3,6 +3,9 @@ using System.Linq;
 using UnityEngine;
 using System.Collections.Generic;
 
+/// <summary>
+/// 敵を作成、管理する
+/// </summary>
 public class WaveManager : MonoBehaviour
 {
     [SerializeField]
