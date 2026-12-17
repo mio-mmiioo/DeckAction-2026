@@ -69,6 +69,20 @@ public class CardCreator : MonoBehaviour
         return obj;
     }
 
+    /// <summary>
+    /// レア度を指定して生成する
+    /// </summary>
+    /// <param name="transform"></param>
+    /// <param name="type"></param>
+    /// <returns></returns>
+    public BaseCard CreateCard(RectTransform transform,CardRarity.RARE_TYPE type)
+    {
+        BaseCard obj = Instantiate(baseCard, transform, false);
+        cardParameterData = SetCardParametor(type);
+        obj.Initialize(cardParameterData);
+        return obj;
+    }
+
 
     /// <summary>
     /// カードのパラメーターを決める
@@ -79,6 +93,21 @@ public class CardCreator : MonoBehaviour
         data.cardType = DetermineCardType();
         data.cardDamage = SetCardRandomDamage(data.cardType);
         data.cardRarity = (CardRarity.RARE_TYPE)DetermineCardRarity();
+        data.cardAbility = DetermineCardAbility(data.cardType, (int)data.cardRarity);
+        return data;
+    }
+
+    /// <summary>
+    /// レア度指定
+    /// </summary>
+    /// <param name="type"></param>
+    /// <returns></returns>
+    private CardParameterData SetCardParametor(CardRarity.RARE_TYPE type)
+    {
+        CardParameterData data = new CardParameterData();
+        data.cardType = DetermineCardType();
+        data.cardDamage = SetCardRandomDamage(data.cardType);
+        data.cardRarity = type;
         data.cardAbility = DetermineCardAbility(data.cardType, (int)data.cardRarity);
         return data;
     }

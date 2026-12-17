@@ -29,12 +29,6 @@ public class ItemManager : MonoBehaviour
 
         turnManager = FindAnyObjectByType<TurnManager>();
 
-
-        Vector3 bottomLeft = Camera.main.ViewportToWorldPoint(new Vector3(0, 0, Camera.main.nearClipPlane));
-        Vector3 topRight = Camera.main.ViewportToWorldPoint(new Vector3(1, 1, Camera.main.nearClipPlane));
-
-
-
     }
 
     void Update()
@@ -57,14 +51,14 @@ public class ItemManager : MonoBehaviour
     /// <summary>
     /// アイテムカードの生成をする関数
     /// </summary>
-    public void ItemCardCreator(Vector3 pos, CardRarity.RARE_TYPE type, Transform transform)
+    public ItemCard ItemCardCreator(Vector3 pos, CardRarity.RARE_TYPE type, Transform transform)
     {
         // アイテムを生成してリストに入れる
         ItemCard item = Instantiate(itemCard, pos, Quaternion.identity);
+        item.transform.SetParent(this.transform, true);
         item.Initialize(type);
         itemCardList.Add(item);
-        return;
-
+        return item;
     }
 }
 
