@@ -46,19 +46,14 @@ public class Boss2EnemyManager : MonoBehaviour
     /// </summary>
     public void DestroyEnemies()
     {
-        //if (enemies.Count <= 0)
-        //{
-        //    return;
-        //}
-
-        //while (true)
-        //{
-        //    Destroy(enemies[0]);
-        //    if (enemies.Count == 0)
-        //    {
-        //        break;
-        //    }
-        //}
+        foreach(GameObject enemy in enemies)
+        {
+            if (enemy != null)
+            {
+                Destroy(enemy);
+            }
+        }
+        enemies.Clear();
     }
 
     public bool GetIsEndEnemyMove()

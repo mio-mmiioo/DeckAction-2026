@@ -9,6 +9,7 @@ public class Boss4 : MonoBehaviour
     {
         stateContext = GetComponent<Boss4StateContext>();
         currentState = BOSS_4_STATE.B_4_STATE_MOVE;
+        stateContext.Init(this, currentState);
     }
 
     void Update()
@@ -19,6 +20,12 @@ public class Boss4 : MonoBehaviour
     public void Move()
     {
         currentState = BOSS_4_STATE.B_4_STATE_MOVE;
+        stateContext.ChangeState(currentState);
+    }
+
+    public void Attack1()
+    {
+        currentState = BOSS_4_STATE.B_4_STATE_ATTACK1;
         stateContext.ChangeState(currentState);
     }
 }

@@ -1,3 +1,4 @@
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -26,6 +27,11 @@ public class Boss4StateMove : IBoss4State
 
     public void Update()
     {
+        if (Keyboard.current.nKey.wasPressedThisFrame)
+        {
+            Debug.Log("ボスを生成する");
+            boss4.Attack1();
+        }
     }
 
     public void Exit()

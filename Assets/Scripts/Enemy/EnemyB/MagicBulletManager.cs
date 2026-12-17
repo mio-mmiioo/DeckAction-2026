@@ -30,18 +30,13 @@ public class MagicBulletManager : MonoBehaviour
 
     public void DestroyMagicBullets()
     {
-        if (magicBullets.Count <= 0)
+        foreach (GameObject bullet in magicBullets)
         {
-            return;
-        }
-
-        while (true)
-        {
-            Destroy(magicBullets[0]);
-            if (magicBullets.Count == 0)
+            if (bullet != null)
             {
-                break;
+                Destroy(bullet);
             }
         }
+        magicBullets.Clear();
     }
 }
