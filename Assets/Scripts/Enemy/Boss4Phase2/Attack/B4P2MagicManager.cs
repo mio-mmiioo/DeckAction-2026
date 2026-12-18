@@ -1,3 +1,5 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class B4P2MagicManager : MonoBehaviour
@@ -7,4 +9,16 @@ public class B4P2MagicManager : MonoBehaviour
 
     [Tooltip("次の攻撃を生成するまでの時間")]
     [SerializeField] private float attackInterval;
+
+    private List<GameObject> magics = new List<GameObject>();
+
+    void CreateIces()
+    {
+
+    }
+
+    void CreateIce()
+    {
+
+    }
 }

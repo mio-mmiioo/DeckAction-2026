@@ -6,10 +6,12 @@ public class Boss1 : MonoBehaviour
     private Boss1StateContext stateContext;//Boss1のStateを管理する
     private BOSS_1_STATE currentState;
     private CharaState boss1State;
+    private TurnManager turnManager;
     private Animator animator;
 
     void Start()
     {
+        turnManager = FindAnyObjectByType<TurnManager>();
         stateContext = GetComponent<Boss1StateContext>();
         boss1State = GetComponent<CharaState>();
         currentState = BOSS_1_STATE.B_1_STATE_IDLE;
@@ -49,7 +51,7 @@ public class Boss1 : MonoBehaviour
 
     public bool IsAttackTimeRemaining()
     {
-        if (GetComponentInParent<TurnManager>().GetTimer() > 0.0f)
+        if (turnManager.GetTimer() > 0.0f)
         {
             return true;
         }

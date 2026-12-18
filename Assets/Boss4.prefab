@@ -102,7 +102,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharaHp
   maxHP: 100
   currentHP: 0
-  invincibleTime: 4
+  invincibleTime: 0.01
   invincibleTimer: 0
 --- !u!114 &7272069806717717413
 MonoBehaviour:
