@@ -42,10 +42,11 @@ public class MagicAttack : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D other)
     {
+        Destroy(gameObject);
+
         if (other.gameObject.CompareTag("Enemy"))
         {
-            CharaHp charaHp = other.gameObject.GetComponent<CharaHp>();
-            charaHp.TakeDamage(attackPower.GetAttackPower());
+
             Destroy(gameObject);
         }
     }

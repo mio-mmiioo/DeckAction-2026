@@ -97,7 +97,8 @@ public class GameManager : MonoBehaviour
         {
             turnManager.Init();
             Debug.Log("ウェーブ作成");
-            waveBoss = waveManager.CreateWave2Boss();
+            waveManager.CreateWave(BOSS_TYPE.BOSS_4);
+            //waveBoss = waveManager.CreateWave2Boss();
             //waveManager.CreateWave2();
             SetTurn();
         }

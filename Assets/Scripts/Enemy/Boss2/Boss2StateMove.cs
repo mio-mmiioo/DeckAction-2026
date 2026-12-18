@@ -7,13 +7,14 @@ public class Boss2StateMove : IBoss2State
     public BOSS_2_STATE state => BOSS_2_STATE.B_2_STATE_MOVE;
 
 
-    private Boss2Float boss2Float;
+    private EnemyFloat boss2Float;
     private CharaSetAttackTurn attackTurn; // ターン管理
 
     private const float ATTACK_INTERVAL_TIME = 0.0f; // 攻撃に間隔を持たせたい場合は使用する
     private float attackIntervalTimer;
-    private const int ATTACK_PATTERN_COUNT = 3;
+    private const int ATTACK_PATTERN_COUNT = 4; // 攻撃の種類の数
     private bool isFirstAttack = true;
+    private bool isAttack4 = false;
 
     /// <summary>
     /// 敵を設定
@@ -23,18 +24,18 @@ public class Boss2StateMove : IBoss2State
     {
         boss2 = e;
         attackTurn = e.GetComponent<CharaSetAttackTurn>();
-        boss2Float = e.GetComponent<Boss2Float>();
+        boss2Float = e.GetComponent<EnemyFloat>();
     }
 
     public void Entry()
     {
-        boss2Float.Init(boss2.transform.position);
+        boss2Float.SetStartPosition(boss2.transform.position);
         attackIntervalTimer = ATTACK_INTERVAL_TIME;
         if (isFirstAttack == true)
         {
             attackIntervalTimer = 2.0f;
         }
-        //isFirstAttack = true;
+        isAttack4 = false;
     }
 
     public void Update()
@@ -51,7 +52,7 @@ public class Boss2StateMove : IBoss2State
                 int randomNumber = Random.Range(0, ATTACK_PATTERN_COUNT);
                 if (isFirstAttack == true)
                 {
-                    randomNumber = 1;
+                    randomNumber = 3;
                     isFirstAttack = false;
                 }
                 if (randomNumber == 0)
@@ -65,6 +66,11 @@ public class Boss2StateMove : IBoss2State
                 if (randomNumber == 2)
                 {
                     boss2.Attack3();
+                }
+                if (randomNumber == 3 && isAttack4 == false)
+                {
+                    boss2.Attack4();
+                    isAttack4 = true;
                 }
             }
 
@@ -90,10 +96,12 @@ public class Boss2StateMove : IBoss2State
             // ターンが切り替わった瞬間に攻撃を消す
             if (attackTurn.GetIsChangeTurn() == true)
             {
-                Debug.Log("火の玉を消した");
                 // 生き残りの火の玉をすべて消す
                 FireBallManager fireBallManager = boss2.GetComponentInChildren<FireBallManager>();
-                fireBallManager.DestroyFireBall();
+                fireBallManager.DestroyFireBalls();
+
+                Boss2EnemyManager enemyManager = boss2.GetComponentInChildren<Boss2EnemyManager>();
+                enemyManager.DestroyEnemies();
             }
         }
     }

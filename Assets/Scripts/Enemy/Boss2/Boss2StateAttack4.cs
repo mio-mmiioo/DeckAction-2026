@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class Boss2StateAttack4 : IBoss2State
@@ -9,11 +10,35 @@ public class Boss2StateAttack4 : IBoss2State
     public BOSS_2_STATE state => BOSS_2_STATE.B_2_STATE_ATTACK_4;
 
     private GameObject boss2Attack;
-    private Vector3 offset1 = new Vector3(-2.0f, -2.0f, 0.0f);
-    private Vector3 offset2 = new Vector3(-2.5f, -2.5f, 0.0f);
+    private EnemyFloat boss2Float;
+    private Vector3 targetPosition;
 
-    private const float WAIT_TIME = 2.0f; // 生成後の待ち時間
+    private float START_X = 0.0f;
+    private float START_Y = 1.5f;
+
+    private float END_X = 4.0f;
+    private float END_Y = 2.3f;
+
+    private const float CREATE_WAIT_TIME = 2.0f; // 敵の生成後の待ち時間
+    private const float MOVE_WAIT_TIME = 3.0f; // 移動後に余裕を持たせる
+    private const float ENTRY_WAIT_TIME = 0.0f; // 生成後の待ち時間
     private float timer = 0.0f; // タイマー
+    private float direction; // 移動方向
+    Boss2EnemyManager manager;
+
+    /// <summary>
+    /// 敵Bの状態
+    /// </summary>
+    private enum B2_ATTACK_4
+    {
+        B2_ATTACK_4_CREATE,
+        B2_ATTACK_4_MOVE,
+        B2_ATTACK_4_ATTACK,
+        B2_ATTACK_4_END,
+        MAX_B2_ATTACK_4
+    }
+
+    private B2_ATTACK_4 attack4State; // 敵Bの状態
 
     /// <summary>
     /// 敵を設定
@@ -23,22 +48,64 @@ public class Boss2StateAttack4 : IBoss2State
     {
         boss2 = e;
         boss2Attack = GameObject.Find("Boss2Attack");
+        manager = boss2Attack.GetComponent<Boss2EnemyManager>();
+        boss2Float = boss2.GetComponent<EnemyFloat>();
+        attack4State = B2_ATTACK_4.B2_ATTACK_4_CREATE;
     }
 
     public void Entry()
     {
-        Boss2EnemyManager manager = boss2Attack.GetComponent<Boss2EnemyManager>();
-        manager.CreateEnemyB(boss2.transform.position + offset1);
-        manager.CreateEnemyB(boss2.transform.position + offset2);
-        timer = WAIT_TIME;
+        if (boss2.transform.position.x > 0.0f)
+        {
+            direction = -1.0f;
+        }
+        else
+        {
+            direction = 1.0f;
+        }
+
+        if (attack4State == B2_ATTACK_4.B2_ATTACK_4_CREATE)
+        {
+            targetPosition = new Vector3(direction * START_X, START_Y, 0.0f);
+        }
+        else
+        {
+            targetPosition = new Vector3(direction * END_X, END_Y, 0.0f);
+        }
+        boss2Float.Move1(targetPosition, boss2.transform.position);
+        timer = ENTRY_WAIT_TIME;
     }
 
     public void Update()
     {
-        timer -= Time.deltaTime;
-        if (timer <= 0.0f)
+        if (boss2Float.GetIsIdleMove() == true)
         {
-            boss2.Move();
+            timer -= Time.deltaTime;
+            if (timer <= 0.0f)
+            {
+                switch (attack4State)
+                {
+                    case B2_ATTACK_4.B2_ATTACK_4_CREATE:
+                        manager.CreateEnemyB();
+                        attack4State = B2_ATTACK_4.B2_ATTACK_4_MOVE;
+                        timer = CREATE_WAIT_TIME;
+                        break;
+                    case B2_ATTACK_4.B2_ATTACK_4_MOVE:
+                        manager.MoveEnemyB();
+                        attack4State = B2_ATTACK_4.B2_ATTACK_4_ATTACK;
+                        timer = MOVE_WAIT_TIME;
+                        break;
+                    case B2_ATTACK_4.B2_ATTACK_4_ATTACK:
+                        manager.AttackEnemyB();
+                        targetPosition = new Vector3(direction * END_X, END_Y, 0.0f);
+                        boss2Float.Move1(targetPosition, boss2.transform.position);
+                        attack4State = B2_ATTACK_4.B2_ATTACK_4_END;
+                        break;
+                    case B2_ATTACK_4.B2_ATTACK_4_END:
+                        boss2.Move();
+                        break;
+                }
+            }
         }
     }
 

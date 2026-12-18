@@ -10,28 +10,17 @@ public class MagicBulletManager : MonoBehaviour
     private Transform player;
     private List<GameObject> magicBullets = new List<GameObject>();
 
-    void Start()
+    void Awake()
     {
         player = FindAnyObjectByType<Player>().GetComponent<Transform>();
     }
 
-    public void CreateMagicBullet1()
+    public void CreateMagicBullet1(Vector3 spawnPosition)
     {
-        Vector3 spawnPosition = GetComponentInParent<Transform>().position;
         GameObject magicBullet = Instantiate(magicBulletPrefab, spawnPosition, Quaternion.identity);
         magicBullets.Add(magicBullet);
-        magicBullet.GetComponent<MagicBullet>().Init(player.position);
+        magicBullet.GetComponent<MagicBullet>().Init(player.position, spawnPosition);
         magicBullet.GetComponent<MagicBullet>().SetManager(this);
-    }
-
-    private IEnumerator MagicBullet1()
-    {
-        Vector3 spawnPosition = GetComponentInParent<Transform>().position;
-        GameObject magicBullet = Instantiate(magicBulletPrefab, spawnPosition, Quaternion.identity);
-        magicBullets.Add(magicBullet);
-        magicBullet.GetComponent<MagicBullet>().Init(player.position);
-
-        yield return null;
     }
 
     public void Remove(GameObject obj)
@@ -41,18 +30,13 @@ public class MagicBulletManager : MonoBehaviour
 
     public void DestroyMagicBullets()
     {
-        if (magicBullets.Count <= 0)
+        foreach (GameObject bullet in magicBullets)
         {
-            return;
-        }
-
-        while (true)
-        {
-            Destroy(magicBullets[0]);
-            if (magicBullets.Count == 0)
+            if (bullet != null)
             {
-                break;
+                Destroy(bullet);
             }
         }
+        magicBullets.Clear();
     }
 }

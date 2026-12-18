@@ -3,39 +3,56 @@ using UnityEngine.Rendering;
 
 public class Boss1 : MonoBehaviour
 {
-    private SpriteRenderer spriteRenderer; // 描画関連の情報が
-    private Rigidbody2D rb; // Rigidbody2Dの情報を取得するための変数
-    private CheckOnGround checkOnGround; // 地面との当たり判定をする
-    private Animator animator;
     private Boss1StateContext stateContext;//Boss1のStateを管理する
+    private BOSS_1_STATE currentState;
+    private CharaState boss1State;
+    private Animator animator;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
-        rb = GetComponent<Rigidbody2D>();
-        checkOnGround = GetComponent<CheckOnGround>();
         stateContext = GetComponent<Boss1StateContext>();
-        stateContext.Init(this, BOSS_1_STATE.B_1_STATE_IDLE);
+        boss1State = GetComponent<CharaState>();
+        currentState = BOSS_1_STATE.B_1_STATE_IDLE;
+        stateContext.Init(this, currentState);
         animator = GetComponent<Animator>();
         animator.Play("Idle");
 
     }
 
-    // Update is called once per frame
     void Update()
     {
         stateContext.Update();
+        SetIsAttacking();
     }
 
     public void Jump()
     {
-        stateContext.ChangeState(BOSS_1_STATE.B_1_STATE_JUMP);
+        currentState = BOSS_1_STATE.B_1_STATE_JUMP;
+        stateContext.ChangeState(currentState);
     }
 
     public void Idle()
     {
-        stateContext.ChangeState(BOSS_1_STATE.B_1_STATE_IDLE);
+        currentState = BOSS_1_STATE.B_1_STATE_IDLE;
+        stateContext.ChangeState(currentState);
     }
 
+    private void SetIsAttacking()
+    {
+        bool flag = true;
+        if (currentState == BOSS_1_STATE.B_1_STATE_IDLE)
+        {
+            flag = false;
+        }
+        boss1State.SetIsAttackingState(flag);
+    }
+
+    public bool IsAttackTimeRemaining()
+    {
+        if (GetComponentInParent<TurnManager>().GetTimer() > 0.0f)
+        {
+            return true;
+        }
+        return false;
+    }
 }

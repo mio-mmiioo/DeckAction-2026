@@ -630,7 +630,7 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
+    pivot: {x: 0.5, y: 0}
     oldSize: {x: 1.06, y: 1.06}
     newSize: {x: 2.65, y: 2.65}
     adaptiveTilingThreshold: 0.5
@@ -6061,7 +6061,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TutorialTextManager
   enemyTutorialPage: 0
   playerTutorialPage: 0
-  tutorialImage: {fileID: 0}
+  tutorialData: {fileID: 11400000, guid: c1237fe54e2bfb741ba9567b0c2dea0a, type: 2}
+  tutorialText: {fileID: 734932407}
+  tutorialPage: {fileID: 1998166398}
+  tutorialImage: {fileID: 485668100}
 --- !u!114 &476770502
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6069,7 +6072,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 476770499}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -6112,7 +6115,7 @@ GameObject:
   - component: {fileID: 485668101}
   - component: {fileID: 485668100}
   m_Layer: 5
-  m_Name: Image
+  m_Name: 'TutorialImage '
   m_TagString: Tutorial
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6144,7 +6147,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 485668098}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -6361,7 +6364,7 @@ GameObject:
   - component: {fileID: 734932408}
   - component: {fileID: 734932407}
   m_Layer: 0
-  m_Name: Message
+  m_Name: TutorialMessage
   m_TagString: Tutorial
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6393,7 +6396,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 734932405}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
@@ -6532,9 +6535,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fa60f169220ba84ba3a4ef855b92888, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveManager
-  enemyAPrefab: {fileID: 2527810663538078344, guid: a6d8a822d9a78f74ababb394d3040ce9, type: 3}
-  enemyBPrefab: {fileID: 8323969748718769506, guid: 0e210e9dc505ffc4280ae2ab78c61fdd, type: 3}
-  boss2Prefab: {fileID: 8571534523261014355, guid: 3cf642356184d9440a4be5fd2a49bb89, type: 3}
+  enemyDataBase: {fileID: 11400000, guid: ef4d5d878cb8c9146ae3d2506447341a, type: 2}
 --- !u!114 &745849720
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7036,6 +7037,7 @@ GameObject:
   - component: {fileID: 878658199}
   - component: {fileID: 878658198}
   - component: {fileID: 878658197}
+  - component: {fileID: 878658215}
   m_Layer: 10
   m_Name: Player
   m_TagString: Player
@@ -7418,7 +7420,7 @@ Transform:
   m_GameObject: {fileID: 878658195}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.78, y: -3.67, z: 0}
+  m_LocalPosition: {x: 3.78, y: -3.833, z: 0}
   m_LocalScale: {x: 0.64, y: 0.64, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -7427,6 +7429,21 @@ Transform:
   - {fileID: 243794077}
   m_Father: {fileID: 745849718}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &878658215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 878658195}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dcf24de7de811643a0dac0068f95c50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerEffect
+  swordEffectPrefab: {fileID: 235402257513828369, guid: 60d7a824df86cf543b0e97c96ceceec0, type: 3}
+  magicEffectPrefab: {fileID: 7063996651527846862, guid: 5fb721c43db928d42abc8d3388981548, type: 3}
+  effectOffset: {x: 1, y: 0, z: 0}
 --- !u!1 &930250682
 GameObject:
   m_ObjectHideFlags: 0
@@ -8863,7 +8880,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c44d61d0954d1b46b122b13da0c3b18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardSelect
-  enemyTurnDrawCard: 0
   panelList: []
   cardAbilityTable: {fileID: 11400000, guid: c03eb6658d489b14894c836ad06c02ed, type: 2}
 --- !u!114 &1314888426
@@ -8991,8 +9007,9 @@ GameObject:
   - component: {fileID: 1358044500}
   - component: {fileID: 1358044499}
   - component: {fileID: 1358044498}
+  - component: {fileID: 1358044501}
   m_Layer: 0
-  m_Name: Button
+  m_Name: NextPageButton
   m_TagString: Tutorial
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9080,7 +9097,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1358044496}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -9111,6 +9128,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1358044496}
   m_CullTransparentMesh: 1
+--- !u!114 &1358044501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1358044496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27fd81dbcc760cb499f3298f364cad6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialButton
+  isPrevButton: 0
+  isNextButton: 1
 --- !u!1 &1380666309
 GameObject:
   m_ObjectHideFlags: 0
@@ -9137,7 +9168,7 @@ Transform:
   m_GameObject: {fileID: 1380666309}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.32256007, y: 1.06423, z: 0}
+  m_LocalPosition: {x: 0.32256007, y: -6.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10225,7 +10256,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurnManager
   playerTurnTime: 20
-  enemyTurnTime: 20
+  enemyTurnTime: 500
 --- !u!114 &1753297111
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10287,8 +10318,9 @@ GameObject:
   - component: {fileID: 1796975418}
   - component: {fileID: 1796975417}
   - component: {fileID: 1796975416}
+  - component: {fileID: 1796975419}
   m_Layer: 0
-  m_Name: Button (1)
+  m_Name: PrevPageButton
   m_TagString: Tutorial
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10376,7 +10408,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1796975414}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -10407,6 +10439,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1796975414}
   m_CullTransparentMesh: 1
+--- !u!114 &1796975419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1796975414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27fd81dbcc760cb499f3298f364cad6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialButton
+  isPrevButton: 1
+  isNextButton: 0
 --- !u!1 &1857607896
 GameObject:
   m_ObjectHideFlags: 0
@@ -11115,7 +11161,7 @@ GameObject:
   - component: {fileID: 1998166399}
   - component: {fileID: 1998166398}
   m_Layer: 0
-  m_Name: Page
+  m_Name: PageNum
   m_TagString: Tutorial
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11147,7 +11193,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1998166396}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 

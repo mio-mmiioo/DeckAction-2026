@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 9138030605794113689}
   - component: {fileID: 4817509420302588152}
   m_Layer: 9
-  m_Name: Fire
+  m_Name: Boss2Fire
   m_TagString: EnemyAttack
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

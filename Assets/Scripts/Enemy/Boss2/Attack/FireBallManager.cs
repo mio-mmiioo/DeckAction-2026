@@ -164,21 +164,15 @@ public class FireBallManager : MonoBehaviour
         return fireBalls.Count;
     }
 
-    public void DestroyFireBall()
+    public void DestroyFireBalls()
     {
-        if (fireBalls.Count <= 0)
+        foreach (GameObject fireBall in fireBalls)
         {
-            return;
-        }
-
-        while (true)
-        {
-            Destroy(fireBalls[0]);
-            if (fireBalls.Count == 0)
+            if (fireBall != null)
             {
-                break;
+                Destroy(fireBall);
             }
         }
-
+        fireBalls.Clear();
     }
 }

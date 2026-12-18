@@ -1,4 +1,4 @@
-using System.Runtime.InteropServices.WindowsRuntime;
+
 using UnityEngine;
 
 /// <summary>
@@ -69,6 +69,20 @@ public class CardCreator : MonoBehaviour
         return obj;
     }
 
+    /// <summary>
+    /// レア度を指定して生成する
+    /// </summary>
+    /// <param name="transform"></param>
+    /// <param name="type"></param>
+    /// <returns></returns>
+    public BaseCard CreateCard(RectTransform transform,CardRarity.RARE_TYPE type)
+    {
+        BaseCard obj = Instantiate(baseCard, transform, false);
+        cardParameterData = SetCardParametor(type);
+        obj.Initialize(cardParameterData);
+        return obj;
+    }
+
 
     /// <summary>
     /// カードのパラメーターを決める
@@ -78,8 +92,23 @@ public class CardCreator : MonoBehaviour
         CardParameterData data=new CardParameterData();
         data.cardType = DetermineCardType();
         data.cardDamage = SetCardRandomDamage(data.cardType);
-        data.cardRarity = DetermineCardRarity();
-        data.cardAbility = DetermineCardAbility(data.cardType, data.cardRarity);
+        data.cardRarity = (CardRarity.RARE_TYPE)DetermineCardRarity();
+        data.cardAbility = DetermineCardAbility(data.cardType, (int)data.cardRarity);
+        return data;
+    }
+
+    /// <summary>
+    /// レア度指定
+    /// </summary>
+    /// <param name="type"></param>
+    /// <returns></returns>
+    private CardParameterData SetCardParametor(CardRarity.RARE_TYPE type)
+    {
+        CardParameterData data = new CardParameterData();
+        data.cardType = DetermineCardType();
+        data.cardDamage = SetCardRandomDamage(data.cardType);
+        data.cardRarity = type;
+        data.cardAbility = DetermineCardAbility(data.cardType, (int)data.cardRarity);
         return data;
     }
 
@@ -189,8 +218,8 @@ public class CardCreator : MonoBehaviour
         BaseCard obj = new BaseCard();
         cardParameterData.cardType = (int)i;
         cardParameterData.cardDamage = SetCardRandomDamage(cardParameterData.cardType);
-        cardParameterData.cardRarity = DetermineCardRarity();
-        cardParameterData.cardAbility = DetermineCardAbility(cardParameterData.cardType, cardParameterData.cardRarity);
+        cardParameterData.cardRarity = (CardRarity.RARE_TYPE)DetermineCardRarity();
+        cardParameterData.cardAbility = DetermineCardAbility(cardParameterData.cardType, (int)cardParameterData.cardRarity);
         obj.Initialize(cardParameterData);
         return obj;
     }

@@ -2,6 +2,7 @@ using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using UnityEngine.UI;
 
 /// <summary>
 /// エネミターン中に拾うカード
@@ -19,6 +20,8 @@ public class ItemCard : MonoBehaviour
     private float updownSpeed;//上下の速度
 
     private bool isEnter;// プレイヤーと接触していたらtrue:
+
+    private CardRarity.RARE_TYPE rareType;
     void Start()
     {
         cardSelect = FindAnyObjectByType<CardSelect>();
@@ -26,6 +29,29 @@ public class ItemCard : MonoBehaviour
         startPos = transform.position.y;
         updownSpeed = 2.0f;
         isEnter = false;
+    }
+
+    public void Initialize(CardRarity.RARE_TYPE type)
+    {
+        SpriteRenderer sprite  = GetComponent<SpriteRenderer>();
+        rareType = type;
+        if (rareType == CardRarity.RARE_TYPE.RARE_1) 
+        {
+            sprite.color = Color.blue;
+        }
+        else if(rareType == CardRarity.RARE_TYPE.RARE_2)
+        {
+            sprite.color = Color.darkMagenta;
+        }
+        else if(rareType == CardRarity.RARE_TYPE.RARE_3)
+        {
+            sprite.color = Color.orange;
+        }
+        else if(rareType == CardRarity.RARE_TYPE.RARE_4)
+        {
+            sprite.color = Color.green;
+        }
+
     }
 
     void Update()
@@ -47,12 +73,12 @@ public class ItemCard : MonoBehaviour
 
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
+    void OnTriggerEnter2D(Collider2D collision)
     {
-        if(collision.gameObject.tag==("Player")&&!isEnter)
+        if(collision.CompareTag("Player")&&!isEnter)
         {
             isEnter = true;
-            cardSelect.enemyTurnDrawCard += 1;
+            cardSelect.SetQueue(rareType);
 
             Destroy(gameObject);
         }

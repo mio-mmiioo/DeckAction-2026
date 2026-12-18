@@ -1,12 +1,8 @@
-using NUnit.Framework;
-using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
-using static Unity.VisualScripting.Metadata;
+
 
 /// <summary>
 /// 拾ったカードを選ぶ
@@ -24,9 +20,9 @@ public class CardSelect : MonoBehaviour
     private Image curtain;// カード選択中のカーテン
 
     private bool isSelectTurn = false;
-    public int enemyTurnDrawCard;// 敵ターンで引くカードの枚数
+    private Queue<CardRarity.RARE_TYPE> pickCardQueue = new Queue<CardRarity.RARE_TYPE>();// 敵ターンで拾ったカード
 
-    [SerializeField] List<RectTransform> panelList=new List<RectTransform>();// カードを表示するパネルのリスト
+    [SerializeField] private List<RectTransform> panelList=new List<RectTransform>();// カードを表示するパネルのリスト
 
     [SerializeField] private CardAbilityTable cardAbilityTable;
 
@@ -78,7 +74,7 @@ public class CardSelect : MonoBehaviour
             }
 
 
-            if (enemyTurnDrawCard <= 0 && !isSetCard)
+            if (pickCardQueue.Count <= 0 && !isSetCard)
             {
                 curtain.enabled = false;
                 isSelectTurn = false;
@@ -94,7 +90,7 @@ public class CardSelect : MonoBehaviour
 
         if(Input.GetKeyDown(KeyCode.J)&&!isSetCard)
         {
-            enemyTurnDrawCard++;
+            SetQueue(CardRarity.RARE_TYPE.RARE_1);
             CreateSelectCard();
             isSelectTurn = true;
             curtain.enabled = true;
@@ -106,11 +102,12 @@ public class CardSelect : MonoBehaviour
 
     private bool CreateSelectCard()
     {
-        if (enemyTurnDrawCard > 0)
+        if (pickCardQueue.Count > 0)
         {
+            CardRarity.RARE_TYPE type = pickCardQueue.Dequeue();
             for (int i = 0; i < 3; i++)
             {
-                BaseCard obj = cardCreator.CreateCard(panelList[i]);
+                BaseCard obj = cardCreator.CreateCard(panelList[i],type);
                 obj.isSelectTime = true;
                 obj.SelectScale();
                 CreateSelectText(i);
@@ -125,9 +122,8 @@ public class CardSelect : MonoBehaviour
     {
         TextMeshProUGUI text = panelList[i].GetComponentInChildren<TextMeshProUGUI>();
         CardParameterData data = panelList[i].GetComponentInChildren<BaseCard>().GetCardParameter();
-        text.text= cardAbilityTable.CardAbilityList[data.cardRarity].CardAbilities[data.cardAbility].explation;
+        text.text= cardAbilityTable.CardAbilityList[(int)data.cardRarity].CardAbilities[data.cardAbility].explation;
     }
-
 
     private void DestroySelectCard()
     {
@@ -145,20 +141,16 @@ public class CardSelect : MonoBehaviour
 
     private bool CheckSelectCard()
     {
-        if(enemyTurnDrawCard>=0)
+        for (int i = 0; i < panelList.Count; i++)
         {
-            for (int i = 0; i < panelList.Count; i++)
+            BaseCard selectCard = panelList[i].GetComponentInChildren<BaseCard>();
+            if (selectCard.isSelect && selectCard)
             {
-                BaseCard selectCard = panelList[i].GetComponentInChildren<BaseCard>();
-                if (selectCard.isSelect&&selectCard)
-                {
-                    selectCard.isSelectTime = false;
-                    selectCard.HandScale();
-                    cardManager.AddHands(selectCard);
-                    DestroySelectCard();
-                    enemyTurnDrawCard--;
-                    return false;
-                }
+                selectCard.isSelectTime = false;
+                selectCard.HandScale();
+                cardManager.AddHands(selectCard);
+                DestroySelectCard();
+                return false;
             }
         }
 
@@ -175,5 +167,10 @@ public class CardSelect : MonoBehaviour
             setTimer = SET_TIME;
         }
         
+    }
+
+    public void SetQueue(CardRarity.RARE_TYPE type)
+    {
+        pickCardQueue.Enqueue(type);
     }
 }
