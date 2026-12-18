@@ -5,6 +5,9 @@ public class B4P2Magic : MonoBehaviour
     [Tooltip("移動速度")]
     [SerializeField] private float moveSpeed = 3.0f;
 
+    [Tooltip("攻撃力")]
+    [SerializeField] private int attackPower = 5;
+
     private Rigidbody2D rb;
     private Vector2 direction;
 

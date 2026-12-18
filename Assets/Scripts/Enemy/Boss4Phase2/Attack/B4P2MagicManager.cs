@@ -12,11 +12,17 @@ public class B4P2MagicManager : MonoBehaviour
 
     private List<GameObject> magics = new List<GameObject>();
 
+    /// <summary>
+    ///  魔法攻撃を複数個生成する
+    /// </summary>
     void CreateIces()
     {
 
     }
 
+    /// <summary>
+    /// 魔法攻撃を一つ生成
+    /// </summary>
     void CreateIce()
     {
 
