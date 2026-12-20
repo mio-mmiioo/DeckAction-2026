@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class B4P2Ice : MonoBehaviour
 {
-    [Tooltip("攻撃力を指定してください")]
+    [Tooltip("攻撃力")]
     [SerializeField] private int attackPower = 5;
 
     [Tooltip("1段階目から2段階目へ移るときの待ち時間")]
