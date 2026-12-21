@@ -21,6 +21,11 @@ public class B4P2Magic : MonoBehaviour
         rb.linearVelocity = direction * moveSpeed;
     }
 
+    void CreateMagic(Vector2 dir)
+    {
+        direction = dir;
+    }
+
     /// <summary>
     /// 飛ばす方向を指定する
     /// </summary>

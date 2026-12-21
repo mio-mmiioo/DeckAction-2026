@@ -31,7 +31,7 @@ public class Boss4P2StateMove : IBoss4P2State
         {
             if (Keyboard.current.nKey.wasPressedThisFrame)
             {
-                boss4P2.Attack3();
+                boss4P2.Attack1();
             }
         }
     }

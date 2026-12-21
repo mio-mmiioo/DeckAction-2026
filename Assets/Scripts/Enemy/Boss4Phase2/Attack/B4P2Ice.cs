@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
@@ -13,19 +14,15 @@ public class B4P2Ice : MonoBehaviour
     [Tooltip("2段階目から小さくしていく前の待ち時間")]
     [SerializeField] private float secondWaitTime = 3.0f;
 
-    [Tooltip("氷の各段階の成長時間")]
-    [SerializeField] private float[] growIntervals = { 1.0f, 0.3f, 2.0f };
-
-    [Tooltip("氷の各段階のy方向の拡縮率")]
-    [SerializeField] private float[] growScales = { 0.3f, 5.0f, 0.0f };
-
     private float defaultScaleX = 0.5f; // 初期のxのスケール
 
+    private EnemyGrowInterval grow;
     private B4P2IceManager iceManager;
 
     void Awake()
     {
         transform.localScale = new Vector3(defaultScaleX, 0.0f, 0.0f);
+        grow = GetComponent<EnemyGrowInterval>();
     }
 
     /// <summary>
@@ -41,40 +38,22 @@ public class B4P2Ice : MonoBehaviour
     /// </summary>
     private IEnumerator Grow()
     {
-        yield return StartCoroutine(ScaleChange(growScales[0], growIntervals[0])); // 1段階目の成長
-        yield return new WaitForSeconds(firstWaitTime);
-
-        GetComponent<BoxCollider2D>().enabled = true; // 攻撃判定を有効にする
-
-        yield return StartCoroutine(ScaleChange(growScales[1], growIntervals[1])); // 2段階目の成長
-        yield return new WaitForSeconds(secondWaitTime);
-
-        yield return StartCoroutine(ScaleChange(growScales[2], growIntervals[2])); // 小さくする
-
+        for (int count = 0; count < grow.scales.Count(); count++)
+        {
+            yield return StartCoroutine(grow.ChangeScaleY(grow.scales[count], grow.intervals[count]));
+            if (count == 0)
+            {
+                yield return new WaitForSeconds(firstWaitTime);
+                GetComponent<BoxCollider2D>().enabled = true; // 攻撃判定を有効にする
+            }
+            else if (count == 1)
+            {
+                yield return new WaitForSeconds(secondWaitTime);
+            }
+        }
         // 小さくし終えたら削除する
         iceManager.Remove(gameObject);
         Destroy(gameObject);
-    }
-
-    /// <summary>
-    /// 指定の拡縮率に変更する
-    /// </summary>
-    /// <param name="targetScaleY">変更後のyの値</param>
-    /// <param name="interval">変更にかける時間</param>
-    private IEnumerator ScaleChange(float targetScaleY, float interval)
-    {
-        Vector3 startScale = transform.localScale;
-        Vector3 targetScale = new Vector3(startScale.x, targetScaleY, startScale.z);
-        float timer = interval;
-        while (timer > 0.0f)
-        {
-            timer -= Time.deltaTime;
-            float t = Mathf.Clamp01(1 - timer / interval);
-            transform.localScale = Vector3.Lerp(startScale, targetScale, t);
-            yield return null;
-        }
-        transform.localScale = targetScale;
-        //Debug.Log($"ScaleChange 終了: {targetScaleY}");
     }
 
     public void SetManager(B4P2IceManager manager)

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9779132468234567}
   - component: {fileID: 3270710693723581906}
+  - component: {fileID: 5629507950890102747}
   - component: {fileID: 1845063117691790620}
   - component: {fileID: 8510139623237958013}
   - component: {fileID: 7967596133567728992}
@@ -49,19 +50,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::B4P2Water
   attackPower: 5
   moveSpeed: 5
-  growIntervals:
+  fallWaitTime: 0.5
+--- !u!114 &5629507950890102747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8703946051829731751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7b30299a22a7f84a97fb8191d564e21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyGrowInterval
+  intervals:
   - 0.1
   - 0.1
   - 0.1
   - 0.1
   - 0.1
-  growScales:
-  - 0.2
-  - 0.5
+  scales:
+  - 0.1
+  - 0.4
   - 0.7
   - 0.9
   - 1
-  fallWaitTime: 0.5
 --- !u!212 &1845063117691790620
 SpriteRenderer:
   serializedVersion: 2

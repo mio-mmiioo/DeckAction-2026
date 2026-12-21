@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7859644477312642394}
   - component: {fileID: 6932715041437704300}
+  - component: {fileID: 1054332793058691322}
   - component: {fileID: 2920709511664134117}
   - component: {fileID: -7986367447088752807}
   m_Layer: 9
@@ -46,6 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6ee37798250b644b88653249de10c3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::B4P2Ice
+  attackPower: 5
   firstWaitTime: 2
   secondWaitTime: 1
   growIntervals:
@@ -53,6 +55,26 @@ MonoBehaviour:
   - 0.3
   - 1
   growScales:
+  - 0.2
+  - 4
+  - 0
+--- !u!114 &1054332793058691322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5937756022883152274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7b30299a22a7f84a97fb8191d564e21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyGrowInterval
+  intervals:
+  - 1
+  - 0.3
+  - 1
+  scales:
   - 0.2
   - 4
   - 0
