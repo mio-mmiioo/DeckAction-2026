@@ -1,6 +1,6 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.UIElements;
+//using UnityEngine.UIElements;
 
 // 拡縮に使用する
 public class EnemyGrowInterval : MonoBehaviour

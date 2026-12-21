@@ -50,14 +50,6 @@ MonoBehaviour:
   attackPower: 5
   firstWaitTime: 2
   secondWaitTime: 1
-  growIntervals:
-  - 1
-  - 0.3
-  - 1
-  growScales:
-  - 0.2
-  - 4
-  - 0
 --- !u!114 &1054332793058691322
 MonoBehaviour:
   m_ObjectHideFlags: 0

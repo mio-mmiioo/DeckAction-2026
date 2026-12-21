@@ -8,8 +8,10 @@ public class B4P2Magic : MonoBehaviour
     [Tooltip("攻撃力")]
     [SerializeField] private int attackPower = 5;
 
+    private B4P2MagicManager magicManager;
     private Rigidbody2D rb;
     private Vector2 direction;
+    private bool isMove = false;
 
     void Awake()
     {
@@ -18,12 +20,16 @@ public class B4P2Magic : MonoBehaviour
 
     void Update()
     {
-        rb.linearVelocity = direction * moveSpeed;
+        if (isMove == true)
+        {
+            rb.linearVelocity = direction * moveSpeed;
+        }
     }
 
-    void CreateMagic(Vector2 dir)
+    public void CreateMagic(Vector2 dir)
     {
         direction = dir;
+        isMove = true;
     }
 
     /// <summary>
@@ -35,4 +41,24 @@ public class B4P2Magic : MonoBehaviour
         direction = d;
     }
 
+    public void SetManager(B4P2MagicManager manager)
+    {
+        magicManager = manager;
+    }
+    private void OnCollisionEnter2D(Collision2D other)
+    {
+        if (other.gameObject.CompareTag("Player"))
+        {
+            CharaHp charaHp = other.gameObject.GetComponent<CharaHp>();
+            Debug.Log($"プレイヤーは{this.name}から" + attackPower + "の攻撃を受けた");
+            charaHp.TakeDamage(attackPower);
+            magicManager.Remove(gameObject);
+            Destroy(gameObject);
+        }
+        if (other.gameObject.CompareTag("Ground"))
+        {
+            magicManager.Remove(gameObject);
+            Destroy(gameObject);
+        }
+    }
 }
