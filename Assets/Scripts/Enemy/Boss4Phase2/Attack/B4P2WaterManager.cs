@@ -31,7 +31,7 @@ public class B4P2WaterManager : MonoBehaviour
         Vector3 localScale = water.transform.localScale;
         water.transform.localScale = localScale;
         waters.Add(water);
-        water.GetComponent<B4P2Water>().StartFall(); // 落下開始
+        water.GetComponent<B4P2Water>().CreateWater(); // 落下開始
     }
 
     public void Remove(GameObject water)

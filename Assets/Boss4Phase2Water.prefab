@@ -48,7 +48,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::B4P2Water
   attackPower: 5
-  moveSpeed: 3
+  moveSpeed: 5
   growIntervals:
   - 0.1
   - 0.1
@@ -61,6 +61,7 @@ MonoBehaviour:
   - 0.7
   - 0.9
   - 1
+  fallWaitTime: 0.5
 --- !u!212 &1845063117691790620
 SpriteRenderer:
   serializedVersion: 2

@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Linq;
 using UnityEngine;
 
 public class B4P2Water : MonoBehaviour
@@ -14,7 +16,10 @@ public class B4P2Water : MonoBehaviour
     [Tooltip("水滴の各段階の拡縮率")]
     [SerializeField] private float[] growScales = { 0.2f, 0.5f, 0.7f, 0.9f, 1.0f };
 
-    private Vector2 defaultScale = new Vector2(1.0f, 1.0f); // 初期のスケール
+    [Tooltip("成長後落下するまでの待ち時間")]
+    [SerializeField] private float fallWaitTime = 0.5f;
+
+    private Vector2 defaultScale = new Vector2(0.0f, 0.0f); // 初期のスケール
 
     private B4P2WaterManager waterManager; // 管理者
     private Rigidbody2D rb;
@@ -34,14 +39,40 @@ public class B4P2Water : MonoBehaviour
         }
     }
 
-    public void StartFall()
+    public void CreateWater()
     {
-        isStartFall = true;
+        StartCoroutine(Grow());
     }
 
     public void SetManager(B4P2WaterManager manager)
     {
         waterManager = manager;
+    }
+
+    private IEnumerator Grow()
+    {
+        for(int count = 0; count < growIntervals.Count(); count++)
+        {
+            yield return StartCoroutine(ScaleChange(growScales[count], growIntervals[count]));
+        }
+        yield return new WaitForSeconds(fallWaitTime);
+        isStartFall = true;
+
+    }
+
+    private IEnumerator ScaleChange(float scale, float interval)
+    {
+        Vector3 startScale = transform.localScale;
+        Vector3 targetScale = new Vector2(1.0f, 1.0f) * scale;
+        float timer = interval;
+        while (timer > 0.0f)
+        {
+            timer -= Time.deltaTime;
+            float t = Mathf.Clamp01(1 - timer / interval);
+            transform.localScale = Vector3.Lerp(startScale, targetScale, t);
+            yield return null;
+        }
+        transform.localScale = targetScale;
     }
 
     private void OnCollisionEnter2D(Collision2D other)
