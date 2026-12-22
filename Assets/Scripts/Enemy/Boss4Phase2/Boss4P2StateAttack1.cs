@@ -6,6 +6,9 @@ public class Boss4P2StateAttack1 : IBoss4P2State
     public BOSS_4P2_STATE state => BOSS_4P2_STATE.B_4P2_STATE_ATTACK1;
     private B4P2IceManager manager;
 
+    private const float CHANGE_TIME = 2.0f;
+    private float timer;
+
     /// <summary>
     /// 敵を設定
     /// </summary>
@@ -19,11 +22,16 @@ public class Boss4P2StateAttack1 : IBoss4P2State
     public void Entry()
     {
         manager.CreateIceUnderPlayer();
+        timer = CHANGE_TIME;
     }
 
     public void Update()
     {
-        boss4P2.Move();
+        timer -= Time.deltaTime;
+        if (timer <= 0.0f)
+        {
+            boss4P2.Move();
+        }
     }
 
     public void Exit()

@@ -26,7 +26,10 @@ public class Boss4P2StateAttack2 : IBoss4P2State
 
     public void Update()
     {
-        boss4P2.Move();
+        if (manager.GetMagics() == 0)
+        {
+            boss4P2.Move();
+        }
     }
 
     public void Exit()

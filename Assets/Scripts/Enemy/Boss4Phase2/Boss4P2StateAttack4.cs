@@ -8,6 +8,9 @@ public class Boss4P2StateAttack4 : IBoss4P2State
 
     private B4P2FlowerManager manager;
 
+    private const float CHANGE_TIME = 1.0f;
+    private float timer;
+
     /// <summary>
     /// 敵を設定
     /// </summary>
@@ -21,11 +24,16 @@ public class Boss4P2StateAttack4 : IBoss4P2State
     public void Entry()
     {
         manager.CreateFlower();
+        timer = CHANGE_TIME;
     }
 
     public void Update()
     {
-        boss4P2.Move();
+        timer -= Time.deltaTime;
+        if (timer <= 0.0f)
+        {
+            boss4P2.Move();
+        }
     }
 
     public void Exit()
