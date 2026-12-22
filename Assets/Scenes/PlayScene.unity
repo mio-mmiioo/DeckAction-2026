@@ -400,7 +400,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -0.000061035156}
+  m_AnchoredPosition: {x: 0, y: -0.00012207031}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &184223567
@@ -415,7 +415,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c44d61d0954d1b46b122b13da0c3b18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardSelect
-  enemyTurnDrawCard: 0
   panelList: []
   cardAbilityTable: {fileID: 11400000, guid: c03eb6658d489b14894c836ad06c02ed, type: 2}
 --- !u!114 &184223568
@@ -425,7 +424,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 184223565}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -919,7 +918,7 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
+    pivot: {x: 0.5, y: 0}
     oldSize: {x: 1.06, y: 1.06}
     newSize: {x: 2.65, y: 2.65}
     adaptiveTilingThreshold: 0.5
@@ -1614,6 +1613,7 @@ MonoBehaviour:
   playerSize: 6
   enemySize: 4.3
   zoomDurationTime: 0.03
+  isUseKey: 0
 --- !u!114 &599324214
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8206,6 +8206,7 @@ GameObject:
   - component: {fileID: 1186781293}
   - component: {fileID: 1186781295}
   - component: {fileID: 1186781294}
+  - component: {fileID: 1186781296}
   m_Layer: 0
   m_Name: Character
   m_TagString: Untagged
@@ -8241,9 +8242,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fa60f169220ba84ba3a4ef855b92888, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveManager
-  enemyAPrefab: {fileID: 2527810663538078344, guid: a6d8a822d9a78f74ababb394d3040ce9, type: 3}
-  enemyBPrefab: {fileID: 8323969748718769506, guid: 0e210e9dc505ffc4280ae2ab78c61fdd, type: 3}
-  boss2Prefab: {fileID: 8571534523261014355, guid: 3cf642356184d9440a4be5fd2a49bb89, type: 3}
+  enemyDataBase: {fileID: 11400000, guid: ef4d5d878cb8c9146ae3d2506447341a, type: 2}
 --- !u!114 &1186781295
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8259,6 +8258,19 @@ MonoBehaviour:
   attackTarget: {fileID: 1214154779}
   enemyList: []
   currentTarget: 0
+--- !u!114 &1186781296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1186781292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8e784123cfd6664488f25fc186f4e08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SetEnemyPosition
+  playerTurnPosition: {x: 0, y: 0, z: 0}
 --- !u!1 &1193165545
 GameObject:
   m_ObjectHideFlags: 0
@@ -8781,7 +8793,7 @@ Transform:
   m_GameObject: {fileID: 1214154767}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.78, y: -3.67, z: 0}
+  m_LocalPosition: {x: 5.67, y: -3.82, z: 0}
   m_LocalScale: {x: 0.64, y: 0.64, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -8805,6 +8817,11 @@ MonoBehaviour:
   swordEffectPrefab: {fileID: 235402257513828369, guid: 60d7a824df86cf543b0e97c96ceceec0, type: 3}
   magicEffectPrefab: {fileID: 7063996651527846862, guid: 5fb721c43db928d42abc8d3388981548, type: 3}
   effectOffset: {x: 1, y: 0, z: 0}
+  playerAttackPos: {x: 0, y: 0, z: 0}
+  playerMagicPos: {x: 0, y: 0, z: 0}
+  playerDefaultPos: {x: 0, y: 0, z: 0}
+  attackDistance: 0
+  magicDistance: 0
 --- !u!1 &1223421166
 GameObject:
   m_ObjectHideFlags: 0
@@ -10087,6 +10104,7 @@ GameObject:
   - component: {fileID: 1865333582}
   - component: {fileID: 1865333581}
   - component: {fileID: 1865333580}
+  - component: {fileID: 1865333583}
   m_Layer: 6
   m_Name: Ground
   m_TagString: Ground
@@ -10208,12 +10226,31 @@ Transform:
   m_GameObject: {fileID: 1865333579}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.01, y: -2.41, z: 0}
-  m_LocalScale: {x: 15.899754, y: 1, z: 1}
+  m_LocalPosition: {x: 0.0067, y: -2.3934, z: 0}
+  m_LocalScale: {x: 14.26657, y: 1.0334023, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1865333583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1865333579}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9d19141efc355a468b79a26143ea610, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemFactory
+  isFix: 0
+  itemPosition: {x: 0, y: 0, z: 0}
+  rarityFlags:
+    isRare_1: 1
+    isRare_2: 1
+    isRare_3: 1
+    isRare_4: 1
 --- !u!1 &1867519805
 GameObject:
   m_ObjectHideFlags: 0

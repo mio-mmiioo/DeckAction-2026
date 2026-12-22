@@ -15,7 +15,7 @@ public class UIManager : MonoBehaviour
     void Start()
     {
         turnManager= GetComponent<TurnManager>();
-        isPlayerTurn = false;
+        isPlayerTurn = true;
         SetPlayerUI(false);
     }
 
