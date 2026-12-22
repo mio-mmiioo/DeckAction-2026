@@ -15,6 +15,8 @@ public class WaveManager : MonoBehaviour
 
     List<GameObject> waveEnemyList=new List<GameObject>();
 
+    private GameObject wavewBoss;
+
     void Start()
     {
 
@@ -34,6 +36,7 @@ public class WaveManager : MonoBehaviour
                 GameObject boss;
                 boss = Instantiate(enemyDataBase.bossData[i].gameObject, enemyDataBase.bossData[i].position, Quaternion.identity,transform);
                 waveEnemyList.Add(boss);
+                wavewBoss = boss;
                 return;
             }
         }
@@ -57,6 +60,11 @@ public class WaveManager : MonoBehaviour
         }
 
         return true;
+    }
+
+    public GameObject GetWaveBoss()
+    {
+        return wavewBoss;
     }
 
 

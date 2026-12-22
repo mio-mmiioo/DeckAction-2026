@@ -87,7 +87,7 @@ public class PlayerUseCard : MonoBehaviour
             // ターゲットがいないなら、手札に戻す
             if (!attackTarget.GetTargetHP())
             {
-                cardManager.UseCardReturn();                
+                //cardManager.UseCardReturn();              
             }
             else if (limitTime < 0)
             {
