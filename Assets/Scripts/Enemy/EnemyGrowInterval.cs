@@ -32,6 +32,26 @@ public class EnemyGrowInterval : MonoBehaviour
     }
 
     /// <summary>
+    /// xのスケールを変更する
+    /// </summary>
+    /// <param name="targetScaleX">変更後のスケール</param>
+    /// <param name="interval">変更にかける時間</param>
+    public IEnumerator ChangeScaleX(float targetScaleX, float interval)
+    {
+        Vector3 startScale = transform.localScale;
+        Vector3 targetScale = new Vector3(targetScaleX, startScale.x, startScale.z);
+        float timer = interval;
+        while (timer > 0.0f)
+        {
+            timer -= Time.deltaTime;
+            float t = Mathf.Clamp01(1.0f - timer / interval);
+            transform.localScale = Vector3.Lerp(startScale, targetScale, t);
+            yield return null;
+        }
+        transform.localScale = targetScale;
+    }
+
+    /// <summary>
     /// スケールを変更する
     /// </summary>
     /// <param name="scale">変更後のスケール</param>

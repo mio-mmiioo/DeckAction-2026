@@ -23,6 +23,7 @@ public class Boss4P2StateContext : MonoBehaviour
             { BOSS_4P2_STATE.B_4P2_STATE_ATTACK1, new Boss4P2StateAttack1(boss4P2) },
             { BOSS_4P2_STATE.B_4P2_STATE_ATTACK2, new Boss4P2StateAttack2(boss4P2) },
             { BOSS_4P2_STATE.B_4P2_STATE_ATTACK3, new Boss4P2StateAttack3(boss4P2) },
+            { BOSS_4P2_STATE.B_4P2_STATE_ATTACK4, new Boss4P2StateAttack4(boss4P2) },
         };
         stateTable = table;
         var nextState = stateTable[initState];

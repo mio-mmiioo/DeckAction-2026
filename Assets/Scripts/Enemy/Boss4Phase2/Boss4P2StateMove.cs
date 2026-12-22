@@ -9,6 +9,11 @@ public class Boss4P2StateMove : IBoss4P2State
 
     private CharaSetAttackTurn attackTurn; // ターン管理
 
+    private bool isDebug = false; // ボタンで攻撃を決めたい場合はtrue
+    private bool isFirstAttack = true; // 最初の攻撃を指定したい場合有効にする
+    private bool isAttack4 = false;
+    private const int ATTACK_PATTERN_COUNT = 4;
+
 
     /// <summary>
     /// 敵を設定
@@ -29,13 +34,50 @@ public class Boss4P2StateMove : IBoss4P2State
     {
         if (attackTurn.GetIsAttackTurn() == true)
         {
-            if (Keyboard.current.mKey.wasPressedThisFrame)
+            if (isDebug == true)
             {
-                boss4P2.Attack3();
+                if (Keyboard.current.mKey.wasPressedThisFrame)
+                {
+                    boss4P2.Attack3();
+                }
+                if (Keyboard.current.nKey.wasPressedThisFrame)
+                {
+                    boss4P2.Attack2();
+                }
+                if (Keyboard.current.bKey.wasPressedThisFrame)
+                {
+                    boss4P2.Attack4();
+                }
             }
-            if (Keyboard.current.nKey.wasPressedThisFrame)
+            else
             {
-                boss4P2.Attack2();
+                int randomNumber = UnityEngine.Random.Range(0, ATTACK_PATTERN_COUNT);
+                switch (randomNumber)
+                {
+                    case 0:
+                        boss4P2.Attack1();
+                        break;
+                    case 1:
+                        boss4P2.Attack2();
+                        break;
+                    case 2:
+                        boss4P2.Attack3();
+                        break;
+                    case 3:
+                        if (isAttack4 == false)
+                        {
+                            boss4P2.Attack4();
+
+                        }
+                        break;
+                }
+            }
+        }
+        else
+        {
+            if (attackTurn.GetIsChangeTurn() == true)
+            {
+                boss4P2.GetComponentInChildren<B4P2FlowerManager>().DestroyFlowers();
             }
         }
     }

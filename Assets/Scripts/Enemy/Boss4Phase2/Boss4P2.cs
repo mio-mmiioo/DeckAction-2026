@@ -40,4 +40,17 @@ public class Boss4P2 : MonoBehaviour
         currentState = BOSS_4P2_STATE.B_4P2_STATE_ATTACK3;
         stateContext.ChangeState(currentState);
     }
+
+    public void Attack4()
+    {
+        currentState = BOSS_4P2_STATE.B_4P2_STATE_ATTACK4;
+        stateContext.ChangeState(currentState);
+    }
+
+    // 破棄の直前にする処理
+    void OnDestroy()
+    {
+        // 生成していた攻撃のオブジェクトを消す
+        GetComponentInChildren<B4P2FlowerManager>().DestroyFlowers();
+    }
 }

@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class B4P2MagicManager : MonoBehaviour
@@ -16,6 +17,20 @@ public class B4P2MagicManager : MonoBehaviour
 
     [Tooltip("魔法攻撃を生成する間隔")]
     [SerializeField] private float secondCreateInterval = 0.5f;
+
+    [Header("飛ばす方向の設定")]
+
+    [Tooltip("xの最小の閾値")]
+    [SerializeField] private float minX = -0.5f;
+
+    [Tooltip("xの最大の閾値")]
+    [SerializeField] private float maxX = -1.0f;
+
+    [Tooltip("yの最小の閾値")]
+    [SerializeField] private float minY = -0.2f;
+
+    [Tooltip("yの最大の閾値")]
+    [SerializeField] private float maxY = -1.0f;
 
     private List<GameObject> magics = new List<GameObject>();
 
@@ -37,8 +52,8 @@ public class B4P2MagicManager : MonoBehaviour
             Vector3 spawnPosition = transform.parent.transform.position;
             GameObject magic = Instantiate(magicPrefab, spawnPosition, Quaternion.identity);
 
-            float x = Random.Range(-0.5f, -1.0f);
-            float y = Random.Range(-0.2f, -1.0f);
+            float x = Random.Range(minX, maxX);
+            float y = Random.Range(minY, maxY);
             Vector2 direction = new Vector2(x, y);
 
             magic.GetComponent<B4P2Magic>().SetManager(this);
@@ -48,24 +63,12 @@ public class B4P2MagicManager : MonoBehaviour
     }
 
     /// <summary>
-    /// 魔法攻撃を一つ生成
+    /// 魔法攻撃のオブジェクトの数を取得する
     /// </summary>
-    private IEnumerator CreateMagic()
+    /// <returns>オブジェクトの数</returns>
+    public int GetMagics()
     {
-        Vector3 spawnPosition = transform.parent.transform.position;
-        GameObject magic = Instantiate(magicPrefab, spawnPosition, Quaternion.identity);
-        Vector2 direction = new Vector2(-1.0f, -1.0f);
-        magic.GetComponent<B4P2Magic>().SetManager(this);
-        magic.GetComponent<B4P2Magic>().CreateMagic(direction);
-        yield return null;
-    }
-
-    private IEnumerator CreateMagic(Vector3 spawnPosition, Vector2 direction)
-    {
-        GameObject magic = Instantiate(magicPrefab, spawnPosition, Quaternion.identity);
-        magic.GetComponent<B4P2Magic>().SetManager(this);
-        magic.GetComponent<B4P2Magic>().CreateMagic(direction);
-        yield return null;
+        return magics.Count;
     }
 
     public void Remove(GameObject magic)

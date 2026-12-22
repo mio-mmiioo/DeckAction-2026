@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5465006364264656599}
   - component: {fileID: 5152366988256993126}
   - component: {fileID: 1211484513194868519}
+  - component: {fileID: 6107680092602217498}
   m_Layer: 9
   m_Name: Boss4Phase2Attack
   m_TagString: Untagged
@@ -83,6 +84,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::B4P2MagicManager
   magicPrefab: {fileID: 5214150336926630842, guid: 3b120f1c28e6c4a45a5ec0fad5fe6e1a, type: 3}
   attackInterval: 0
+  maxMagicCount: 20
+  secondCreateInterval: 0.5
+  minX: -0.5
+  maxX: -1
+  minY: -0.2
+  maxY: -1
+--- !u!114 &6107680092602217498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1110079807559337041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32becd76622dc064cb7bb7680ac0618d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::B4P2FlowerManager
+  flowerPrefab: {fileID: 2396627877196164263, guid: a121c48c04b136549a61eda415d36392, type: 3}
+  spawnPosition: {x: 3, y: -1, z: 0}
 --- !u!1 &8283096253090429617
 GameObject:
   m_ObjectHideFlags: 0

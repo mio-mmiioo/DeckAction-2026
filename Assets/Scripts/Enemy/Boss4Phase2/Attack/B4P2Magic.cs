@@ -32,15 +32,6 @@ public class B4P2Magic : MonoBehaviour
         isMove = true;
     }
 
-    /// <summary>
-    /// 飛ばす方向を指定する
-    /// </summary>
-    /// <param name="d">方向</param>
-    public void SetDirection(Vector2 d)
-    {
-        direction = d;
-    }
-
     public void SetManager(B4P2MagicManager manager)
     {
         magicManager = manager;
