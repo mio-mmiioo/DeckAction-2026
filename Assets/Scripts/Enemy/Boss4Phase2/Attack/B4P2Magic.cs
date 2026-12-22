@@ -47,18 +47,16 @@ public class B4P2Magic : MonoBehaviour
     }
     private void OnCollisionEnter2D(Collision2D other)
     {
+        if (other.gameObject.CompareTag("Ground") || other.gameObject.CompareTag("Player"))
+        {
+            magicManager.Remove(gameObject);
+            Destroy(gameObject);
+        }
         if (other.gameObject.CompareTag("Player"))
         {
             CharaHp charaHp = other.gameObject.GetComponent<CharaHp>();
             Debug.Log($"プレイヤーは{this.name}から" + attackPower + "の攻撃を受けた");
             charaHp.TakeDamage(attackPower);
-            magicManager.Remove(gameObject);
-            Destroy(gameObject);
-        }
-        if (other.gameObject.CompareTag("Ground"))
-        {
-            magicManager.Remove(gameObject);
-            Destroy(gameObject);
         }
     }
 }

@@ -10,7 +10,13 @@ public class B4P2MagicManager : MonoBehaviour
 
     [Tooltip("次の攻撃を生成するまでの時間")]
     [SerializeField] private float attackInterval;
-    
+
+    [Tooltip("生成する魔法攻撃の数")]
+    [SerializeField] private int maxMagicCount = 20;
+
+    [Tooltip("魔法攻撃を生成する間隔")]
+    [SerializeField] private float secondCreateInterval = 0.5f;
+
     private List<GameObject> magics = new List<GameObject>();
 
     /// <summary>
@@ -18,7 +24,27 @@ public class B4P2MagicManager : MonoBehaviour
     /// </summary>
     public void CreateMagics()
     {
-        StartCoroutine(CreateMagic());
+        StartCoroutine(FanCreateMagic());
+    }
+
+    /// <summary>
+    /// 扇状に魔法攻撃を複数個生成する
+    /// </summary>
+    public IEnumerator FanCreateMagic()
+    {
+        for (int count = 0; count < maxMagicCount; count++)
+        {
+            Vector3 spawnPosition = transform.parent.transform.position;
+            GameObject magic = Instantiate(magicPrefab, spawnPosition, Quaternion.identity);
+
+            float x = Random.Range(-0.5f, -1.0f);
+            float y = Random.Range(-0.2f, -1.0f);
+            Vector2 direction = new Vector2(x, y);
+
+            magic.GetComponent<B4P2Magic>().SetManager(this);
+            magic.GetComponent<B4P2Magic>().CreateMagic(direction);
+            yield return new WaitForSeconds(secondCreateInterval);
+        }
     }
 
     /// <summary>
@@ -34,13 +60,11 @@ public class B4P2MagicManager : MonoBehaviour
         yield return null;
     }
 
-    private IEnumerator CreateMagic(Vector3 spawnPosition, Vector2 direrction)
+    private IEnumerator CreateMagic(Vector3 spawnPosition, Vector2 direction)
     {
         GameObject magic = Instantiate(magicPrefab, spawnPosition, Quaternion.identity);
         magic.GetComponent<B4P2Magic>().SetManager(this);
-        Vector2 direction;
-        int x = Random.Range(1, 6);
-
+        magic.GetComponent<B4P2Magic>().CreateMagic(direction);
         yield return null;
     }
 

@@ -29,6 +29,10 @@ public class Boss4P2StateMove : IBoss4P2State
     {
         if (attackTurn.GetIsAttackTurn() == true)
         {
+            if (Keyboard.current.mKey.wasPressedThisFrame)
+            {
+                boss4P2.Attack3();
+            }
             if (Keyboard.current.nKey.wasPressedThisFrame)
             {
                 boss4P2.Attack2();

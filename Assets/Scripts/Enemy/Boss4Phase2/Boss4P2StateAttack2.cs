@@ -20,6 +20,7 @@ public class Boss4P2StateAttack2 : IBoss4P2State
 
     public void Entry()
     {
+        Debug.Log("ボス4の攻撃処理が呼ばれた");
         manager.CreateMagics();
     }
 

@@ -28,7 +28,7 @@ MonoBehaviour:
     position: {x: 0, y: 0, z: 0}
   - gameObject: {fileID: 2883514115174782502, guid: 7ff9514c04e6517469f20a6d39e6d478, type: 3}
     type: 3
-    position: {x: 0, y: 0, z: 0}
+    position: {x: 4, y: 2, z: 0}
   - gameObject: {fileID: 8283096253090429617, guid: 2cce54a09995d1f438aa0b2e84c1ae1b, type: 3}
     type: 4
-    position: {x: 0, y: 0, z: 0}
+    position: {x: 4, y: 2, z: 0}
