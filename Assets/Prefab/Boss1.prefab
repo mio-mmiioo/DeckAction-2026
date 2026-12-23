@@ -202,6 +202,7 @@ GameObject:
   - component: {fileID: 7623029187103484672}
   - component: {fileID: 8455052355170724738}
   - component: {fileID: 1056522937966081817}
+  - component: {fileID: 2283325135591961075}
   - component: {fileID: 4318081311516115150}
   - component: {fileID: 3075019810879703703}
   - component: {fileID: 3228676184613392333}
@@ -306,6 +307,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharaState
   isAttackingState: 0
+--- !u!114 &2283325135591961075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7776218361723070463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00a13246aecfbb449a7b2e6f008c6dc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharaTurnPosition
+  playerTurnPosition: {x: 0, y: 0, z: 0}
+  enemyTurnPosition: {x: 0, y: 0, z: 0}
 --- !u!212 &4318081311516115150
 SpriteRenderer:
   serializedVersion: 2

@@ -26,7 +26,7 @@ public class CharaTurnPosition : MonoBehaviour
         {
             if (tagName == "Player")
             {
-
+                Player();
             }
             else if (tagName == "Enemy" || tagName == "Boss")
             {
