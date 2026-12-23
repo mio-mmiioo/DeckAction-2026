@@ -38,17 +38,19 @@ public class EnemyFloat : MonoBehaviour
     private bool isIdleMove; // 動きをIdleにする場合true
 
 
+    private CharaSetAttackTurn attackTurn;
     private Vector3 startPosition; // 初期位置
 
     void Awake()
     {
         enemyTransform = GetComponent<Transform>();
+        attackTurn = GetComponent<CharaSetAttackTurn>();
         isIdleMove = true;
     }
 
     void Update()
     {
-        if (isIdleMove == true)
+        if (isIdleMove == true && attackTurn.GetIsAttackTurn() == true)
         {
             enemyTransform.position = GetIdleMovePosition();
         }

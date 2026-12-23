@@ -1491,7 +1491,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurnManager
   playerTurnTime: 20
-  enemyTurnTime: 500
+  enemyTurnTime: 20
 --- !u!114 &418631691
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4100,6 +4100,11 @@ MonoBehaviour:
   swordEffectPrefab: {fileID: 235402257513828369, guid: 60d7a824df86cf543b0e97c96ceceec0, type: 3}
   magicEffectPrefab: {fileID: 7063996651527846862, guid: 5fb721c43db928d42abc8d3388981548, type: 3}
   effectOffset: {x: 1, y: 0, z: 0}
+  playerAttackPos: {x: 0, y: 0, z: 0}
+  playerMagicPos: {x: 0, y: 0, z: 0}
+  playerDefaultPos: {x: 0, y: 0, z: 0}
+  attackDistance: 0
+  magicDistance: 0
 --- !u!1 &1436346210
 GameObject:
   m_ObjectHideFlags: 0
